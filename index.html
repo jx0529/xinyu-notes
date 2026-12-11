@@ -3,157 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>新语 Xinyu · 内容笔记</title>
-<meta name="description" content="新语 Xinyu 是一个安静的内容分享页，记录阅读、城市生活与写作的点滴想法。A quiet space for notes on reading, city life and writing.">
-<meta name="theme-color" content="#fbf9f5">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231c1b18'/%3E%3Ctext x='32' y='44' font-size='34' font-family='serif' fill='%23fbf9f5' text-anchor='middle'%3E%E8%AF%AD%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'none'; connect-src 'self'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>点亮这棵圣诞树 · Light Up the Tree</title>
+<meta name="description" content="一个可以点的圣诞夜景：飘雪、星空、灯串与铃音。A little interactive Christmas night.">
+<meta name="theme-color" content="#04070e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304070e'/%3E%3Cpath d='M32 12l6 14 15 1-11 10 3 15-13-8-13 8 3-15-11-10 15-1z' fill='%23ffd479'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/tree.css">
 </head>
 <body>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <span class="brand-mark">新语</span>
-      <span class="brand-latin">Xinyu Notes</span>
-    </a>
-    <nav class="nav">
-      <a href="#notes">笔记 Notes</a>
-      <a href="#about">关于 About</a>
-      <a href="#contact">联系 Contact</a>
-    </nav>
+<div class="sky-glow"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main class="page">
+  <p class="eyebrow">Merry Christmas · 圣诞快乐</p>
+  <h1 class="title">今晚，<em>把树点亮</em></h1>
+  <p class="subtitle">
+    点一下圣诞树，灯串会亮起来，铃声也会响。
+    <span class="en">Tap the tree — the lights come on and the bells start ringing.</span>
+  </p>
+
+  <div class="stage" id="stage">
+    <svg id="tree" class="tree" viewBox="0 0 420 520" role="img" aria-label="一棵等待点亮的圣诞树 / A Christmas tree waiting to be lit">
+      <title>圣诞树 Christmas Tree</title>
+      <defs>
+        <linearGradient id="tier1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2aa377"/>
+          <stop offset="100%" stop-color="#0d4030"/>
+        </linearGradient>
+        <linearGradient id="tier2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#249169"/>
+          <stop offset="100%" stop-color="#0b3628"/>
+        </linearGradient>
+        <linearGradient id="tier3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1e7d5b"/>
+          <stop offset="100%" stop-color="#092c21"/>
+        </linearGradient>
+        <radialGradient id="starGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fffbe6"/>
+          <stop offset="55%" stop-color="#ffd479"/>
+          <stop offset="100%" stop-color="#ffab3d"/>
+        </radialGradient>
+        <radialGradient id="ornRed" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#ff98a4"/>
+          <stop offset="55%" stop-color="#e8455c"/>
+          <stop offset="100%" stop-color="#8d1c2c"/>
+        </radialGradient>
+        <radialGradient id="ornGold" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fff2c4"/>
+          <stop offset="55%" stop-color="#f6c25a"/>
+          <stop offset="100%" stop-color="#a97519"/>
+        </radialGradient>
+        <radialGradient id="ornIce" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#eaf9ff"/>
+          <stop offset="55%" stop-color="#9ad7f5"/>
+          <stop offset="100%" stop-color="#4a86a8"/>
+        </radialGradient>
+      </defs>
+
+      <!-- 地面 -->
+      <ellipse class="ground" cx="210" cy="492" rx="152" ry="17"/>
+
+      <!-- 树干 -->
+      <rect class="trunk" x="192" y="442" width="36" height="50" rx="5"/>
+
+      <!-- 树冠三层 -->
+      <polygon points="210,278 72,452 348,452" fill="url(#tier3)"/>
+      <polygon points="210,186 100,352 320,352" fill="url(#tier2)"/>
+      <polygon points="210,104 132,252 288,252" fill="url(#tier1)"/>
+
+      <!-- 灯串 -->
+      <g class="lights">
+        <circle class="l-w" cx="175" cy="173" r="4.4" style="--d:-0.2s"/>
+        <circle class="l-r" cx="245" cy="173" r="4.4" style="--d:-0.9s"/>
+        <circle class="l-i" cx="151" cy="215" r="4.4" style="--d:-1.5s"/>
+        <circle class="l-g" cx="269" cy="215" r="4.4" style="--d:-0.6s"/>
+
+        <circle class="l-i" cx="178" cy="238" r="4.6" style="--d:-2.1s"/>
+        <circle class="l-w" cx="242" cy="238" r="4.6" style="--d:-1.1s"/>
+        <circle class="l-r" cx="145" cy="286" r="4.6" style="--d:-0.4s"/>
+        <circle class="l-g" cx="275" cy="286" r="4.6" style="--d:-1.8s"/>
+        <circle class="l-w" cx="118" cy="326" r="4.6" style="--d:-2.4s"/>
+        <circle class="l-i" cx="302" cy="326" r="4.6" style="--d:-0.7s"/>
+
+        <circle class="l-g" cx="176" cy="322" r="4.8" style="--d:-1.3s"/>
+        <circle class="l-r" cx="245" cy="322" r="4.8" style="--d:-2.2s"/>
+        <circle class="l-w" cx="141" cy="365" r="4.8" style="--d:-0.5s"/>
+        <circle class="l-i" cx="279" cy="365" r="4.8" style="--d:-1.6s"/>
+        <circle class="l-r" cx="107" cy="408" r="4.8" style="--d:-2.6s"/>
+        <circle class="l-g" cx="314" cy="408" r="4.8" style="--d:-0.9s"/>
+        <circle class="l-w" cx="83" cy="436" r="4.8" style="--d:-1.9s"/>
+        <circle class="l-i" cx="337" cy="436" r="4.8" style="--d:-1.2s"/>
+      </g>
+
+      <!-- 彩球 -->
+      <g>
+        <circle class="orn" cx="190" cy="216" r="9" fill="url(#ornRed)"/>
+        <circle class="orn" cx="234" cy="236" r="8" fill="url(#ornGold)"/>
+        <circle class="orn" cx="206" cy="266" r="7" fill="url(#ornIce)"/>
+        <circle class="orn" cx="170" cy="302" r="10" fill="url(#ornRed)"/>
+        <circle class="orn" cx="252" cy="308" r="9" fill="url(#ornIce)"/>
+        <circle class="orn" cx="210" cy="342" r="8" fill="url(#ornGold)"/>
+        <circle class="orn" cx="140" cy="394" r="9" fill="url(#ornGold)"/>
+        <circle class="orn" cx="282" cy="396" r="10" fill="url(#ornRed)"/>
+        <circle class="orn" cx="176" cy="430" r="7" fill="url(#ornRed)"/>
+        <circle class="orn" cx="246" cy="426" r="8" fill="url(#ornGold)"/>
+      </g>
+
+      <!-- 顶部星星 -->
+      <path class="star" d="M210,24 L218.2,46.7 L242.3,47.5 L223.3,62.3 L230,85.5 L210,72 L190,85.5 L196.7,62.3 L177.7,47.5 L201.8,46.7 Z"/>
+      <circle class="star-hit" cx="210" cy="58" r="42" fill="transparent" style="cursor:pointer"/>
+    </svg>
   </div>
-</header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Content Notes · 内容笔记</p>
-      <h1>把想到的事，<em>认真写下来</em>。</h1>
-      <p class="hero-en">Writing things down, carefully.</p>
-      <p class="lead">这里没有宏大的结论，只有一些在日常里反复想过的小事：如何读书，如何在城市里找到安静，如何把一个句子改到它该有的样子。</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#notes">开始阅读 Land on the notes</a>
-        <a class="btn btn-ghost" href="#about">关于本站 About</a>
-      </div>
-    </div>
-  </section>
+  <div class="controls">
+    <button class="btn" id="btnLight" type="button">点亮 · Light up</button>
+    <button class="btn on" id="btnBells" type="button">铃声 · Bells on</button>
+    <button class="btn on" id="btnSnow" type="button">下雪 · Snow on</button>
+  </div>
 
-  <section class="section" id="notes">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2>最新笔记</h2>
-          <div class="sub">Latest notes</div>
-        </div>
-        <p class="section-note">每两周更新一次，不定时，但一定认真。</p>
-      </div>
+  <p class="hint pulse" id="hint">↑ 空格键也可以点亮 · Space works too</p>
 
-      <a class="featured" href="notes/slow-reading.html">
-        <div class="featured-body">
-          <span class="tag">阅读 Reading</span>
-          <h3>把一本书读慢一点，会得到什么</h3>
-          <p class="title-en">What You Get From Reading a Book Slowly</p>
-          <p class="excerpt">速度带来数量，慢下来才带来质地。读书这件事，最容易被"读完几本"的进度条劫持。</p>
-          <div class="meta">
-            <span>2026 · 12 · 08</span>
-            <span class="dot"></span>
-            <span>约 6 分钟</span>
-          </div>
-        </div>
-        <div class="featured-art">
-          <span class="art-num">01</span>
-          <p class="art-quote">"慢不是慢，是让每一页都有地方落下。"</p>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="grid">
-        <a class="card" href="notes/city-quiet.html">
-          <span class="tag">生活 Life</span>
-          <h3>在城市里，找到属于自己的一平方米安静</h3>
-          <p class="title-en">One Square Meter of Quiet</p>
-          <p class="excerpt">安静不是没有声音，而是你终于不必对任何声音作出反应。</p>
-          <div class="meta">
-            <span>2026 · 11 · 26</span>
-            <span class="dot"></span>
-            <span>约 5 分钟</span>
-          </div>
-        </a>
-
-        <a class="card" href="notes/craft-of-writing.html">
-          <span class="tag">写作 Writing</span>
-          <h3>改句子，其实是在改自己的耐心</h3>
-          <p class="title-en">Editing Sentences, Editing Patience</p>
-          <p class="excerpt">删掉一个形容词比加上十个更难，因为删减意味着承认：原来那句话不成立。</p>
-          <div class="meta">
-            <span>2026 · 11 · 14</span>
-            <span class="dot"></span>
-            <span>约 4 分钟</span>
-          </div>
-        </a>
-
-        <a class="card" href="notes/three-blocks.html">
-          <span class="tag">方法 Method</span>
-          <h3>把一天切成三块，而不是二十四小时</h3>
-          <p class="title-en">Three Blocks Instead of 24 Hours</p>
-          <p class="excerpt">时间管理的失败，多半不是不够努力，而是刻度切得太细，细到无法坚持。</p>
-          <div class="meta">
-            <span>2026 · 11 · 02</span>
-            <span class="dot"></span>
-            <span>约 4 分钟</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="about">
-    <div class="wrap">
-      <div class="about">
-        <div>
-          <h2>关于本站</h2>
-          <div class="sub">About this site</div>
-          <p>新语是一个个人内容分享页。它存在的理由很简单：把散落在笔记软件、聊天窗口和脑子里的话，收拢到一个地方。</p>
-          <p class="hero-en" style="margin-top:-6px;">A personal space to collect scattered thoughts into one place.</p>
-        </div>
-        <div>
-          <p>这里的内容大致分成三类：读到的东西、生活里的事、以及关于怎么做事的方法。它们都不长，也不试图给出标准答案。</p>
-          <p>如果某一篇让你想起自己的某段经历，那这个站点就算完成了它该做的事。</p>
-          <ul class="facts">
-            <li><span>站点性质 Nature</span><span>个人内容分享 / Personal notes</span></li>
-            <li><span>更新频率 Update</span><span>约每两周 / Biweekly</span></li>
-            <li><span>文章长度 Length</span><span>800 – 1500 字</span></li>
-            <li><span>语言 Language</span><span>中文为主，附英文标题</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="contact" style="border-bottom:0;">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2>联系</h2>
-          <div class="sub">Get in touch</div>
-        </div>
-        <p class="section-note">欢迎写信，聊聊你读到的东西。</p>
-      </div>
-      <p style="color:var(--ink-soft);max-width:34em;margin:0;">邮件是最稳妥的方式：<a href="mailto:xinyu828.asia@example.com" style="color:var(--accent-ink);text-decoration:none;border-bottom:1px solid rgba(164,85,47,0.3);">xinyu828.asia@example.com</a>。如果你是来指出文中错误，请直接说，我很乐意改。</p>
-    </div>
-  </section>
+  <p class="foot">
+    © 2026 xinyu828.asia
+    <span class="sep">·</span>
+    <a href="/notes/slow-reading.html">旧笔记 Notes</a>
+  </p>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© 2026 新语 Xinyu · 内容分享</span>
-    <span>用文字留一点余量 · <a href="#notes">回到顶部 Back to top</a></span>
-  </div>
-</footer>
-
+<script src="assets/tree.js" defer></script>
 </body>
 </html>
