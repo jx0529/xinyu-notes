@@ -1,30 +1,9 @@
 {
     "by":  "电脑端",
-    "site":  "xinyu-signature",
+    "site":  "christmas",
     "files":  [
-                  "assets/export-BlKuYD9C.js",
-                  "assets/Geist-Latin-BNK-hTUD.woff2",
-                  "assets/gifenc-BgRG_TFA.js",
-                  "assets/gif-export-DBaVUbRv.js",
-                  "assets/index-Bk4-5kF0.css",
-                  "assets/index-p4dHkdIA.js",
-                  "assets/rolldown-runtime-WkwZ5CU-.js",
-                  "assets/src-Dfq57Y1G.js",
-                  "favicon.svg",
-                  "index.html",
-                  "LICENSE.txt",
-                  "licenses/Geist-OFL-1.1.txt",
-                  "licenses/gifenc-MIT.txt",
-                  "licenses/Mediabunny-MPL-2.0.txt",
-                  "licenses/Motion-Prompt-MIT.txt",
-                  "licenses/Phosphor-Icons-MIT.txt",
-                  "licenses/React-DOM-MIT.txt",
-                  "licenses/React-MIT.txt",
-                  "licenses/tyx-signature-MIT.txt",
-                  "licenses/Zod-MIT.txt",
-                  "THIRD_PARTY_NOTICES.md",
-                  "THIRD-PARTY-NOTICES.txt"
+                  "index.html"
               ],
-    "updated":  "2026-12-12T14:56:32Z",
-    "previous":  "xinyu-signature"
+    "updated":  "2026-12-12T15:06:29Z",
+    "previous":  "christmas"
 }
