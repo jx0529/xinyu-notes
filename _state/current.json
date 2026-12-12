@@ -1,9 +1,9 @@
 {
-    "by":  "电脑初始化",
-    "site":  "maintenance",
-    "files":  [
-                  "index.html"
-              ],
-    "updated":  "2026-12-12T03:37:33Z",
-    "previous":  "christmas"
+  "site": "christmas",
+  "files": [
+    "index.html"
+  ],
+  "previous": "christmas",
+  "updated": "2026-12-12T03:38:59.484Z",
+  "by": "自检"
 }
