@@ -476,19 +476,37 @@ async function readState(snap){
 
 function groupSites(blobs){
   const map = new Map();
+  const skip = new Set(['_state', '_sites', 'assets', 'licenses', 'console']);
   for(const b of blobs){
-    if(!b.path.startsWith('_sites/')) continue;
+    if(!b.path.includes('/')) continue;
     const parts = b.path.split('/');
-    if(parts.length < 3) continue;
-    const name = parts[1];
-    const rel = parts.slice(2).join('/');
+    const name = parts[0];
+    if(skip.has(name)) continue;
+    const rel = parts.slice(1).join('/');
     if(!map.has(name)) map.set(name, { name, files:[], size:0, hasIndex:false });
     const s = map.get(name);
     s.files.push(rel);
     s.size += (b.size || 0);
     if(rel === 'index.html') s.hasIndex = true;
   }
-  return [...map.values()].sort((a,b) => a.name.localeCompare(b.name));
+  return [...map.values()].filter(s => s.hasIndex).sort((a,b) => a.name.localeCompare(b.name));
+}
+
+/* 主域名跳转页：根网址只做跳转，各页面有自己的固定子路径 */
+function redirectHtml(target){
+  const css = 'html,body{margin:0;height:100%;background:#0a0f1c;color:#e6ecf7;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}'
+    + '.wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:0 20px}'
+    + '.ring{width:38px;height:38px;border-radius:50%;border:3px solid rgba(230,236,247,.18);border-top-color:#7aa2ff;animation:spin .9s linear infinite}'
+    + '@keyframes spin{to{transform:rotate(360deg)}}'
+    + 'p{margin:0;font-size:15px;letter-spacing:.3px;color:#9fb0cc}'
+    + 'a{color:#7aa2ff;text-decoration:none;border-bottom:1px solid rgba(122,162,255,.4)}';
+  return '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n'
+    + '<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>新语小站</title>\n'
+    + '<meta http-equiv="refresh" content="0; url=' + target + '">\n'
+    + '<link rel="canonical" href="' + target + '">\n'
+    + '<script>location.replace(\'' + target + '\');</scr' + 'ipt>\n'
+    + '<style>' + css + '</style>\n</head>\n<body>\n<div class="wrap">\n<div class="ring"></div>\n'
+    + '<p>正在前往最新页面…</p>\n<p><a href="' + target + '">如果没有自动跳转，点这里</a></p>\n</div>\n</body>\n</html>';
 }
 
 /* ================= 刷新界面 ================= */
@@ -511,14 +529,14 @@ function renderStatus(){
   $('siteBadge').className = 'badge ' + (STATE.site === MAINT_SITE ? 'warn' : 'on');
   $('stSite').textContent = STATE.site === MAINT_SITE ? '维护页（网站已下线）' : site;
 
-  const rootFiles = SNAP.blobs.filter(b => !b.path.includes('/'));
-  $('stFiles').textContent = rootFiles.length + ' 个（' + fmtSize(rootFiles.reduce((a,b) => a + (b.size||0), 0)) + '）';
+  const siteCount = groupSites(SNAP.blobs).length;
+  $('stFiles').textContent = siteCount + ' 个页面（各占一个子路径）';
 
   const c = SNAP.commit;
   $('stCommit').textContent = (c.commit && c.commit.message ? c.commit.message.slice(0, 24) : '—') + ' · ' + fmtTime(c.commit && c.commit.committer ? c.commit.committer.date : null);
 
   $('stDomain').textContent = 'xinyu828.asia';
-  $('stHttps').textContent = '等待 GitHub 签发证书';
+  $('stHttps').textContent = '已强制 HTTPS';
 }
 
 function renderSites(){
@@ -558,29 +576,15 @@ function syncUploadInputs(){
 
 /* ================= 核心：整包切换 ================= */
 async function applySite(target){
-  if(!confirm('把线上首页切换成「' + target + '」？\n旧页面的文件会被清掉。')) return;
-  const btnBusy = true;
+  if(!confirm('把主域名自动跳转改成「' + target + '」？\n各页面地址不变，只改根网址的跳转目标。')) return;
   try {
     log('开始切换 → ' + target, 'inf');
     const snap = await getSnapshot();
     const st = await readState(snap);
 
-    const prefix = '_sites/' + target + '/';
+    const prefix = target + '/';
     const siteBlobs = snap.blobs.filter(b => b.path.startsWith(prefix));
-    if(!siteBlobs.length) throw new Error('线上没有 ' + target + ' 这个站点包');
     if(!siteBlobs.some(b => b.path === prefix + 'index.html')) throw new Error(target + ' 缺少 index.html，不能发布');
-
-    // 站点包文件 → 根目录路径
-    const fileMap = new Map();
-    for(const b of siteBlobs){
-      const rel = b.path.slice(prefix.length);
-      if(!rel) continue;
-      if(GLOBAL_FILES.indexOf(rel) >= 0) continue;   // 全局文件不覆盖
-      fileMap.set(rel, { sha: b.sha, mode: b.mode || '100644' });
-    }
-
-    // 旧站点遗留在根目录、新站点没有的文件 → 删除
-    const removals = (st.files || []).filter(p => !fileMap.has(p) && GLOBAL_FILES.indexOf(p) < 0);
 
     const isMaint = target === MAINT_SITE;
     const prevNormal = isMaint
@@ -589,23 +593,24 @@ async function applySite(target){
 
     const newState = {
       site: target,
-      files: [...fileMap.keys()].sort(),
+      files: siteBlobs.map(b => b.path.slice(prefix.length)).sort(),
       previous: prevNormal,
       updated: new Date().toISOString(),
       by: '手机控制台'
     };
 
-    const entries = [];
-    for(const p of removals) entries.push({ path: p, mode: '100644', type: 'blob', sha: null });
-    for(const [p, v] of fileMap) entries.push({ path: p, mode: v.mode, type: 'blob', sha: v.sha });
-
+    const idxBlob = await api('/repos/' + REPO + '/git/blobs', {
+      method:'POST', body: { content: redirectHtml('/' + target + '/'), encoding:'utf-8' }
+    });
     const stateBlob = await api('/repos/' + REPO + '/git/blobs', {
       method:'POST', body: { content: JSON.stringify(newState, null, 2), encoding:'utf-8' }
     });
-    entries.push({ path: '_state/current.json', mode:'100644', type:'blob', sha: stateBlob.sha });
 
     const newTree = await api('/repos/' + REPO + '/git/trees', {
-      method:'POST', body: { base_tree: snap.treeSha, tree: entries }
+      method:'POST', body: { base_tree: snap.treeSha, tree: [
+        { path: 'index.html', mode:'100644', type:'blob', sha: idxBlob.sha },
+        { path: '_state/current.json', mode:'100644', type:'blob', sha: stateBlob.sha }
+      ] }
     });
     const newCommit = await api('/repos/' + REPO + '/git/commits', {
       method:'POST', body: { message: '切换页面：' + (isMaint ? '进入维护' : target), tree: newTree.sha, parents: [snap.commitSha] }
@@ -615,8 +620,7 @@ async function applySite(target){
     });
 
     log('已切换 ' + target + '（提交 ' + newCommit.sha.slice(0,7) + '）', 'ok');
-    if(removals.length) log('清理旧文件：' + removals.join('、'), 'inf');
-    log('GitHub Pages 约 1 分钟后生效', 'inf');
+    log('主域名现在会跳到 /' + target + '/', 'inf');
     await refreshAll();
   } catch(e){
     log('切换失败：' + e.message, 'err');
@@ -673,9 +677,9 @@ async function doUpload(alsoPublish){
   if(!f){ alert('先选一个 html 文件'); return; }
 
   try {
-    log('上传 ' + f.name + ' → _sites/' + site + '/' + arch, 'inf');
+    log('上传 ' + f.name + ' → ' + site + '/' + arch, 'inf');
     const bytes = await readFileAsBytes(f);
-    await putContent('_sites/' + site + '/' + arch, bytes, '上传页面：' + site + '/' + arch);
+    await putContent(site + '/' + arch, bytes, '上传页面：' + site + '/' + arch);
     log('上传完成（' + fmtSize(bytes.length) + '）', 'ok');
     await refreshAll();
     if(alsoPublish){
