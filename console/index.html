@@ -177,10 +177,12 @@
 
   <div class="card">
     <h2><span class="dot"></span>安全设置</h2>
+    <button onclick="logout()">退出登录（保留令牌）</button>
     <button onclick="changePassword()">修改管理员密码</button>
     <button onclick="changeToken()">更换 GitHub 令牌</button>
+    <button onclick="removeToken()">移除令牌</button>
     <button class="ghost" onclick="resetAll()">清除本机密码和令牌</button>
-    <div class="tips">令牌用密码派生密钥加密后存在本机，浏览器清缓存就没了，重新输入即可。</div>
+    <div class="tips">登录一次后保持登录，刷新或重开页面不用再输密码；只有「退出登录」才会要求重新输入密码，令牌仍然保留。点「移除令牌」才会真正删掉令牌。</div>
   </div>
 
   <div class="center tips">数据来源：GitHub API · 操作会直接改线上仓库</div>
@@ -252,6 +254,15 @@ function saveStore(obj){
 /* ================= 解锁流程 ================= */
 function initLockScreen(){
   STORE = loadStore();
+  // 已登录过且令牌还在：直接进入，不再要求密码
+  if(STORE && STORE.auto && STORE.tokenPlain){
+    try {
+      TOKEN = dec.decode(unb64(STORE.tokenPlain));
+      $('lockView').classList.add('hide');
+      enterMain();
+      return;
+    } catch(e){ /* 数据损坏则回到登录页 */ }
+  }
   $('setupCard').classList.add('hide');
   $('tokenCard').classList.add('hide');
   $('loginCard').classList.add('hide');
@@ -292,6 +303,8 @@ async function doSaveToken(){
   const sealed = await seal(KEY, tk);
   STORE.tokenIv = sealed.iv;
   STORE.tokenCt = sealed.ct;
+  STORE.tokenPlain = b64(enc.encode(tk));   // 保持登录用的副本
+  STORE.auto = true;
   saveStore(STORE);
   TOKEN = tk;
   enterMain();
@@ -307,6 +320,10 @@ async function doUnlock(){
     KEY = key;
     if(STORE.tokenCt){
       TOKEN = await unseal(key, STORE.tokenIv, STORE.tokenCt);
+      // 解锁成功后记住登录状态，之后打开页面不再要密码
+      STORE.tokenPlain = b64(enc.encode(TOKEN));
+      STORE.auto = true;
+      saveStore(STORE);
       enterMain();
     } else {
       $('loginCard').classList.add('hide');
@@ -318,11 +335,44 @@ async function doUnlock(){
 }
 
 function logout(){
+  // 只退出登录：清掉免密登录标记和明文副本，加密令牌保留，下次输密码即可回来
+  if(STORE){
+    STORE.auto = false;
+    STORE.tokenPlain = '';
+    saveStore(STORE);
+  }
   TOKEN = null; KEY = null;
   $('mainView').classList.add('hide');
   $('lockView').classList.remove('hide');
   $('pw').value = '';
   initLockScreen();
+}
+
+// 需要派生密钥的操作（换令牌等），自动登录状态下先补验一次密码
+async function ensureKey(){
+  if(KEY) return true;
+  const pw = prompt('这个操作需要验证一次管理员密码');
+  if(pw === null) return false;
+  try {
+    const key = await deriveKey(pw, unb64(STORE.salt));
+    await unseal(key, STORE.verIv, STORE.verCt);
+    KEY = key;
+    return true;
+  } catch(e){
+    alert('密码不对');
+    return false;
+  }
+}
+
+function removeToken(){
+  if(!confirm('移除本机保存的令牌？之后需要重新填写令牌才能操作（线上网站不受影响）。')) return;
+  STORE.tokenIv = '';
+  STORE.tokenCt = '';
+  STORE.tokenPlain = '';
+  STORE.auto = false;
+  saveStore(STORE);
+  TOKEN = null; KEY = null;
+  location.reload();
 }
 
 function resetAll(){
@@ -345,7 +395,7 @@ async function changePassword(){
   const key = await deriveKey(np, salt);
   const ver = await seal(key, 'xinyu-console-ok');
   const tokenSealed = await seal(key, TOKEN);
-  saveStore({ v:1, salt: b64(salt), verIv: ver.iv, verCt: ver.ct, tokenIv: tokenSealed.iv, tokenCt: tokenSealed.ct, repo: REPO });
+  saveStore({ v:1, salt: b64(salt), verIv: ver.iv, verCt: ver.ct, tokenIv: tokenSealed.iv, tokenCt: tokenSealed.ct, tokenPlain: b64(enc.encode(TOKEN)), auto: true, repo: REPO });
   KEY = key;
   alert('密码已修改');
 }
@@ -359,9 +409,12 @@ async function changeToken(){
     const res = await fetch(API + '/repos/' + REPO, { headers: { Authorization: 'token ' + v, Accept: 'application/vnd.github+json' } });
     if(!res.ok) throw new Error('令牌无效（HTTP ' + res.status + '）');
   } catch(e){ alert(e.message); return; }
+  if(!(await ensureKey())) return;
   const sealed = await seal(KEY, v);
   STORE.tokenIv = sealed.iv;
   STORE.tokenCt = sealed.ct;
+  STORE.tokenPlain = b64(enc.encode(v));
+  STORE.auto = true;
   saveStore(STORE);
   TOKEN = v;
   alert('令牌已更新');
