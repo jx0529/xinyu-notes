@@ -1,6 +1,6 @@
 {
     "by":  "电脑端",
-    "site":  "tyx-signature",
+    "site":  "xinyu-signature",
     "files":  [
                   "assets/export-DT9qlCE6.js",
                   "assets/Geist-Latin-BNK-hTUD.woff2",
@@ -15,6 +15,6 @@
                   "LICENSE.txt",
                   "THIRD_PARTY_NOTICES.md"
               ],
-    "updated":  "2026-12-12T14:35:58Z",
-    "previous":  "tyx-signature"
+    "updated":  "2026-12-12T14:51:07Z",
+    "previous":  "xinyu-signature"
 }
