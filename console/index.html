@@ -149,6 +149,15 @@
   </div>
 
   <div class="card">
+    <h2><span class="dot"></span>地铁报站</h2>
+    <div class="tips" id="metroInfo">深圳地铁报站模拟（17 条线路 · 中文 / 粤语 / 英语）</div>
+    <div class="split">
+      <button class="primary" onclick="openMetro()">打开地铁报站</button>
+      <button onclick="window.open('/metro/','_blank')">新窗口打开</button>
+    </div>
+  </div>
+
+  <div class="card">
     <h2><span class="dot"></span>维护开关</h2>
     <div class="split">
       <button class="danger" onclick="enterMaintenance()">下线维护</button>
@@ -507,6 +516,10 @@ function redirectHtml(target){
     + '<script>location.replace(\'' + target + '\');</scr' + 'ipt>\n'
     + '<style>' + css + '</style>\n</head>\n<body>\n<div class="wrap">\n<div class="ring"></div>\n'
     + '<p>正在前往最新页面…</p>\n<p><a href="' + target + '">如果没有自动跳转，点这里</a></p>\n</div>\n</body>\n</html>';
+}
+
+function openMetro(){
+  location.href = '/metro/';
 }
 
 /* ================= 刷新界面 ================= */
