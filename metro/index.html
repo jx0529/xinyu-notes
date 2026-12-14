@@ -914,7 +914,7 @@ function relabel(){
     ];
     let pick = null, box = null;
     for (const c of cands){
-      const b = [c[0], c[1], c[0] + w, c[1] + hh];
+      const b = [c[0] - 1.5, c[1] - 1, c[0] + w + 1.5, c[1] + hh + 1];
       if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2) continue;
       if (hitsBox(b)) continue;
 
@@ -940,8 +940,64 @@ function mapReset(){
   MV.z = 1; MV.tx = 0; MV.ty = 0;
   applyMap();
 }
+/* ---------- 八向折线示意图布局（站间直线，拐角 45° 倍数） ---------- */
+let OCTI = new Map();
+function snapDir(dx, dy){
+  const a = Math.atan2(dy, dx), k = Math.PI / 4;
+  const sn = Math.round(a / k) * k;
+  return [Math.cos(sn), Math.sin(sn)];
+}
+function buildOctilinear(){
+  const nodes = new Map();
+  DATA.lines.forEach(L => L.stations.forEach(st => {
+    if (!nodes.has(st.name)){ const g = mapProj(st); nodes.set(st.name, { geo: g.slice(), pos: g.slice() }); }
+  }));
+  const links = [];
+  DATA.lines.forEach(L => {
+    for (let i = 0; i < L.stations.length - 1; i++) links.push([L.stations[i].name, L.stations[i+1].name]);
+  });
+  const acc = new Map();
+  for (let it = 0; it < 90; it++){
+    acc.clear();
+    for (const [a, b] of links){
+      const pa = nodes.get(a), pb = nodes.get(b);
+      if (!pa || !pb) continue;
+      const dx = pb.pos[0] - pa.pos[0], dy = pb.pos[1] - pa.pos[1];
+      const len = Math.hypot(dx, dy) || 1;
+      const u = snapDir(dx, dy);
+      const mx = (pa.pos[0] + pb.pos[0]) / 2, my = (pa.pos[1] + pb.pos[1]) / 2;
+      const tx = [mx - u[0] * len / 2, my - u[1] * len / 2];
+      const ty = [mx + u[0] * len / 2, my + u[1] * len / 2];
+      const ea = acc.get(a) || [0, 0, 0];
+      ea[0] += tx[0]; ea[1] += tx[1]; ea[2]++;
+      acc.set(a, ea);
+      const eb = acc.get(b) || [0, 0, 0];
+      eb[0] += ty[0]; eb[1] += ty[1]; eb[2]++;
+      acc.set(b, eb);
+    }
+    acc.forEach((e, nm) => {
+      const n = nodes.get(nm);
+      const ax = e[0] / e[2], ay = e[1] / e[2];
+      n.pos[0] = n.pos[0] * 0.55 + ax * 0.35 + n.geo[0] * 0.10;
+      n.pos[1] = n.pos[1] * 0.55 + ay * 0.35 + n.geo[1] * 0.10;
+    });
+  }
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  nodes.forEach(n => {
+    minX = Math.min(minX, n.pos[0]); maxX = Math.max(maxX, n.pos[0]);
+    minY = Math.min(minY, n.pos[1]); maxY = Math.max(maxY, n.pos[1]);
+  });
+  const pad = 16, W = MV.W, H = MV.H;
+  const k = Math.min((W - pad * 2) / Math.max(1, maxX - minX), (H - pad * 2 - 40) / Math.max(1, maxY - minY));
+  const ox = (W - (maxX - minX) * k) / 2, oy = (H - 40 - (maxY - minY) * k) / 2;
+  OCTI = new Map();
+  nodes.forEach((n, nm) => OCTI.set(nm, [ox + (n.pos[0] - minX) * k, oy + (n.pos[1] - minY) * k]));
+}
+const mapPos = st => OCTI.get(st.name) || mapProj(st);
+
 function drawMap(){
   mapFitProjection();
+  buildOctilinear();
   const svg = $('#mapSvg');
   svg.innerHTML = '';
   const NS = 'http://www.w3.org/2000/svg';
@@ -950,7 +1006,7 @@ function drawMap(){
 
   DATA.lines.forEach(L => {
     const planned = L.status === 'planned';
-    const pts = L.stations.map(s => mapProj(s).join(',')).join(' ');
+    const pts = L.stations.map(s => mapPos(s).join(',')).join(' ');
     const pl = document.createElementNS(NS, 'polyline');
     pl.setAttribute('points', pts);
     pl.setAttribute('fill', 'none');
@@ -964,13 +1020,13 @@ function drawMap(){
   });
 
   DATA.lines.forEach(L => L.stations.forEach(s => {
-    const [x, y] = mapProj(s);
+    const [x, y] = mapPos(s);
     const major = !!(s.tf && s.tf.length);
     const c = document.createElementNS(NS, 'circle');
     c.setAttribute('class', 'dot');
     c.setAttribute('cx', x); c.setAttribute('cy', y);
-    c.dataset.r = major ? 3.2 : 2.1;
-    c.setAttribute('r', major ? 3.2 : 2.1);
+    c.dataset.r = major ? 3.1 : 1.8;
+    c.setAttribute('r', major ? 3.1 : 1.8);
     c.setAttribute('fill', major ? '#fff' : L.color);
     c.setAttribute('stroke', '#0c1117');
     c.setAttribute('stroke-width', '1');
