@@ -2,18 +2,54 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>新语小站</title>
-<meta http-equiv="refresh" content="0; url=/maintenance/">
-<link rel="canonical" href="/maintenance/">
-<script>location.replace('/maintenance/');</script>
-<style>html,body{margin:0;height:100%;background:#0a0f1c;color:#e6ecf7;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}.wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:0 20px}.ring{width:38px;height:38px;border-radius:50%;border:3px solid rgba(230,236,247,.18);border-top-color:#7aa2ff;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}p{margin:0;font-size:15px;letter-spacing:.3px;color:#9fb0cc}a{color:#7aa2ff;text-decoration:none;border-bottom:1px solid rgba(122,162,255,.4)}</style>
+<link rel="canonical" href="/">
+<meta name="robots" content="index,follow">
+<style>
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0f1c}
+#sv{position:fixed;left:0;top:0;width:100%;height:100%;border:0;display:block;background:#0a0f1c}
+#ld{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#0a0f1c;color:#9fb0cc;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:15px;letter-spacing:.3px;transition:opacity .25s}
+.ring{width:34px;height:34px;border-radius:50%;border:3px solid rgba(230,236,247,.18);border-top-color:#7aa2ff;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
 </head>
 <body>
-<div class="wrap">
-<div class="ring"></div>
-<p>正在前往最新页面…</p>
-<p><a href="/maintenance/">如果没有自动跳转，点这里</a></p>
-</div>
+<iframe id="sv" title="新语小站" allowfullscreen
+        allow="autoplay; fullscreen; encrypted-media; clipboard-write" referrerpolicy="same-origin"></iframe>
+<div id="ld"><div class="ring"></div><div>加载中…</div></div>
+<script>
+(function () {
+  /* 地址栏只保留主域名：万一被带上子路径，就地拉回根 */
+  if (location.pathname !== '/' && location.pathname !== '/index.html') {
+    try { history.replaceState(null, '', '/'); } catch (e) {}
+  }
+  var FALLBACK = 'maintenance';
+  var sv = document.getElementById('sv');
+  var ld = document.getElementById('ld');
+  function show(u) {
+    sv.onload = function () {
+      try {
+        var d = sv.contentDocument;
+        if (d && d.title) document.title = d.title;
+      } catch (e) {}
+      ld.style.opacity = 0;
+      setTimeout(function () { ld.style.display = 'none'; }, 260);
+      try { history.replaceState(null, '', '/'); } catch (e) {}
+    };
+    sv.src = u;
+  }
+  fetch('_state/current.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      var s = (j && j.site) ? String(j.site).replace(/[^a-zA-Z0-9_-]/g, '') : FALLBACK;
+      show('/' + (s || FALLBACK) + '/');
+    })
+    .catch(function () { show('/' + FALLBACK + '/'); });
+  setTimeout(function () {
+    if (ld.style.display !== 'none' && !sv.src) show('/' + FALLBACK + '/');
+  }, 1800);
+})();
+</script>
 </body>
 </html>
