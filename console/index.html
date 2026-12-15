@@ -517,6 +517,38 @@ function redirectHtml(target){
     + '</scr' + 'ipt>\n</body>\n</html>';
 }
 
+/* 子页面守卫：不是从主站里打开的就弹回首页（自动补，幂等） */
+var GUARD_TAG = 'window.top!==window.self';
+var GUARD_HTML = '<script>/* 只在主站里显示：直接输入子路径会被弹回首页 */\n'
+  + '(function(){var f=false;try{f=(window.top!==window.self);}catch(e){f=true;}\n'
+  + 'if(!f){try{if(location.pathname!=="/"&&location.pathname!=="/index.html"){location.replace("/");}}catch(e2){}}})();\n'
+  + '</scr' + 'ipt>\n';
+
+async function ensureGuard(snap, prefix){
+  const node = snap.blobs.filter(b => b.path === prefix + 'index.html')[0];
+  if(!node) return null;
+  let html;
+  try {
+    const blob = await api('/repos/' + REPO + '/git/blobs/' + node.sha);
+    html = dec.decode(unb64(blob.content));
+  } catch(e){ return null; }
+  if(html.indexOf(GUARD_TAG) >= 0) return null;
+  const low = html.toLowerCase();
+  let out;
+  if(low.indexOf('<head>') >= 0){
+    const i = low.indexOf('<head>') + 6;
+    out = html.slice(0, i) + '\n' + GUARD_HTML + html.slice(i);
+  } else if(low.indexOf('<html') >= 0){
+    const i = low.indexOf('>', low.indexOf('<html')) + 1;
+    out = html.slice(0, i) + '\n' + GUARD_HTML + html.slice(i);
+  } else {
+    out = GUARD_HTML + html;
+  }
+  const nb = await api('/repos/' + REPO + '/git/blobs', { method:'POST', body: { content: out, encoding:'utf-8' } });
+  log('已给「' + prefix.replace(/\/$/, '') + '」补上防直连守卫', 'inf');
+  return nb.sha;
+}
+
 function openMetro(){
   location.href = '/';
 }
@@ -618,11 +650,15 @@ async function applySite(target){
       method:'POST', body: { content: JSON.stringify(newState, null, 2), encoding:'utf-8' }
     });
 
+    const guardSha = await ensureGuard(snap, prefix);
+    const treeItems = [
+      { path: 'index.html', mode:'100644', type:'blob', sha: idxBlob.sha },
+      { path: '_state/current.json', mode:'100644', type:'blob', sha: stateBlob.sha }
+    ];
+    if(guardSha) treeItems.push({ path: prefix + 'index.html', mode:'100644', type:'blob', sha: guardSha });
+
     const newTree = await api('/repos/' + REPO + '/git/trees', {
-      method:'POST', body: { base_tree: snap.treeSha, tree: [
-        { path: 'index.html', mode:'100644', type:'blob', sha: idxBlob.sha },
-        { path: '_state/current.json', mode:'100644', type:'blob', sha: stateBlob.sha }
-      ] }
+      method:'POST', body: { base_tree: snap.treeSha, tree: treeItems }
     });
     const newCommit = await api('/repos/' + REPO + '/git/commits', {
       method:'POST', body: { message: '切换页面：' + (isMaint ? '进入维护' : target), tree: newTree.sha, parents: [snap.commitSha] }
