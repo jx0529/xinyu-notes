@@ -3,7 +3,7 @@
 <head>
 <script>/* 只在主站里显示：直接输入子路径会被弹回首页 */
 (function(){var f=false;try{f=(window.top!==window.self);}catch(e){f=true;}
-if(!f){try{if(location.pathname!=='/'&&location.pathname!=='/index.html'){location.replace('/');}}catch(e2){}}})();
+if(!f){try{if(location.pathname!=="/"&&location.pathname!=="/index.html"){location.replace("/");}}catch(e2){}}})();
 </script>
 
 <meta charset="utf-8">
@@ -2195,6 +2195,22 @@ function licClear(){
     +'<div style="display:flex;gap:8px;margin-top:14px">'
     +'<button class="chip" data-licdo="1" style="background:#c0392b;color:#fff;border-color:#c0392b">确定清除</button>'
     +'<button class="chip ghost" data-licno="1">再想想</button></div>');
+}
+
+/* 网页版 / 我的站点入口 */
+function webEntryHTML(){
+  var WEB='https://xinyu828.asia/gdzk/';
+  var HOME='https://xinyu828.asia/';
+  function go(u){ try{ if(window.Android&&Android.openUrl){ Android.openUrl(u); return; } }catch(e){} try{ window.open(u,'_blank'); }catch(e2){ location.href=u; } }
+  return '<div class="card"><h2>网页版（不用装 App）</h2><div class="note">'
+    +'手机浏览器打开 <b>xinyu828.asia/gdzk</b> 就能用，界面和这里一样，数据和 App 同源更新。'
+    +'</div><div class="btnline"><button class="pri" onclick="webEntryOpen(\'' + WEB + '\')">打开网页版</button>'
+    +'<button onclick="webEntryOpen(\'' + HOME + '\')">新语小站主页</button></div></div>';
+}
+function webEntryOpen(u){
+  try{ if(window.Android && Android.openUrl){ Android.openUrl(u); return; } }catch(e){}
+  try{ window.open(u,'_blank'); return; }catch(e2){}
+  location.href=u;
 }
 
 function viewAbout(){
