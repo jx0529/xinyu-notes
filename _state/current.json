@@ -1,9 +1,12 @@
 {
-  "site": "maintenance",
+  "site": "gdzk",
   "files": [
-    "index.html"
+    "data.js",
+    "index.html",
+    "license.js",
+    "site.js"
   ],
-  "previous": "christmas",
-  "updated": "2026-12-15T02:10:47.884Z",
+  "previous": "gdzk",
+  "updated": "2026-12-15T13:50:26.757Z",
   "by": "手机控制台"
 }
