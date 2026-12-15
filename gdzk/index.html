@@ -1034,25 +1034,35 @@ polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);
 
   /* 登录后把云端绑定的卡密带过来（本机没激活时才拉） */
   function syncLic(tk) {
-    /* 本机已有授权：先把它绑到你账号上，换设备才能带过去 */
+    /* 本机已有授权：顺手把它绑到账号上，换设备时能带过去（不阻塞后面拉云端） */
     try {
-      var st = LIC.status();
-      if (st && st.active && st.code) {
-        post('/api/activate', { code: LIC.norm(st.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60), from: 'web' }).catch(function () {});
-        return;
+      var st0 = LIC.status();
+      if (st0 && st0.active && st0.code) {
+        post('/api/activate', { code: LIC.norm(st0.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60), from: 'web' }).catch(function () {});
       }
     } catch (e) {}
+    /* 以账号为准：账号名下只要有一张能用的卡，直接授权，不用再输卡密 */
     apiGet('/api/mylic?token=' + encodeURIComponent(tk))
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (!d || !d.ok || !d.list || !d.list.length) return;
-        for (var i = 0; i < d.list.length; i++) {
-          var res = null;
-          try { res = LIC.activate(d.list[i].code); } catch (e) { res = null; }
-          if (res && res.ok) {
-            try { if (W.refresh) W.refresh(); } catch (e) {}
-            return;
-          }
+        if (!d || !d.ok) return;
+        var list = d.list || [];
+        if (!list.length) return;
+        var already = false;
+        try { var s1 = LIC.status(); already = !!(s1 && s1.active); } catch (e) {}
+        var pick = d.best && d.best.code ? d.best.code : list[0].code;
+        if (already) {
+          /* 本机已经能用就不打扰，只补一次上报 */
+          return;
+        }
+        var res = null;
+        try { res = LIC.activate(pick); } catch (e) { res = null; }
+        if (!res || !res.ok) {
+          try { res = LIC.acctActivate ? LIC.acctActivate(pick) : null; } catch (e2) { res = null; }
+        }
+        if (res && res.ok) {
+          try { if (W.refresh) W.refresh(); else render(); } catch (e3) {}
+          try { if (W.toastMsg) W.toastMsg('已恢复你账号下的授权：' + pick.slice(-4)); } catch (e4) {}
         }
       })
       .catch(function () {});
@@ -1455,6 +1465,15 @@ window.CAMPUS = {
     reportUse(n);
     return { ok: true, forever: true };
   }
+  /* 账号直通：服务端已确认这个账号有可用授权，直接放行，不再校验本地卡清单 */
+  function acctActivate(code) {
+    var n = norm(code);
+    if (n.length !== 20) return { ok: false, reason: '卡号异常' };
+    var h = sha256hex(n);
+    if (REV.indexOf(h) >= 0) return { ok: false, reason: '这张授权码已被作废' };
+    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: Date.now(), src: 'acct' }));
+    return { ok: true, forever: true };
+  }
   function clear() { _rm(PRO_KEY); _rm(TRIAL_KEY); }
 
   function tg() { var n = parseInt(_get(TRIAL_KEY), 10); return isNaN(n) || n < 0 ? 0 : n; }
@@ -1467,7 +1486,7 @@ window.CAMPUS = {
     TRIAL_MAX: TRIAL_MAX,
     isPro: isPro, canFull: function () { return isPro() || trialLeft() > 0; },
     trialLeft: trialLeft, trialGet: trialGet, trialAdd: trialAdd,
-    activate: activate, status: status, clear: clear,
+    activate: activate, acctActivate: acctActivate, status: status, clear: clear,
     norm: norm, sha256hex: sha256hex,
     loadRemote: loadRemote, checkRevoked: checkRevoked, cardMeta: cardMeta,
     parse: function (code) { return activate(code); },
