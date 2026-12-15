@@ -2889,13 +2889,13 @@ function viewMajor(){
     h+='<div class="card" style="padding:13px 14px">'
       +'<div class="cathead" data-cat="'+esc(c)+'"><span class="catname">'+esc(c)+'</span>'
       +(cert?'<span class="certtag">需对口证书</span>':'')
-      +'<span class="cnt" style="margin-left:auto;color:#8d97a9;font-size:12px">'+arr.length+' 个专业 '+(open?'▾':'▸')+'</span></div>';
-    if(open){
-      h+='<div class="chips">'+arr.map(function(x){
+      +'<span class="cnt" style="margin-left:auto;color:#8d97a9;font-size:12px">'+arr.length+' 个专业 <span class="arw">'+(open?'▾':'▸')+'</span></span></div>';
+    h+='<div class="catbody"'+(open?'':' style="display:none"')+'>'
+      +'<div class="chips">'+arr.map(function(x){
         return '<span class="chip" data-major="'+esc(x.n)+'">'+esc(x.n)+'<i>'+x.c+'</i></span>';
-      }).join('')+'</div>';
-      if(cert) h+='<div class="muted" style="margin-top:8px;font-size:11px">需 '+cert+'</div>';
-    }
+      }).join('')+'</div>'
+      +(cert?'<div class="muted" style="margin-top:8px;font-size:11px">需 '+cert+'</div>':'')
+      +'</div>';
     h+='</div>';
   });
   return h;
@@ -4051,7 +4051,19 @@ app.addEventListener('click',function(e){
   var pm=t.closest('[data-pickmajor]');
   if(pm){ st.major=pm.dataset.pickmajor; saveState(); closeSheet(); st.view='zk'; render(); return; }
   var cb=t.closest('[data-cat]');
-  if(cb){ var cn=cb.dataset.cat; st.catOpen[cn]=!st.catOpen[cn]; rerenderAnchored('[data-cat="'+cn+'"]'); return; }
+  if(cb){
+    var cn=cb.dataset.cat;
+    var body=cb.parentNode.querySelector('.catbody');
+    if(body){
+      var opening=body.style.display==='none';
+      body.style.display=opening?'':'none';
+      var arw=cb.querySelector('.arw');
+      if(arw) arw.textContent=opening?'▾':'▸';
+    }
+    st.catOpen[cn]=!!(body&&body.style.display!=='none');
+    saveState();
+    return;
+  }
   var mb=t.closest('[data-more]');
   if(mb){
     var k=mb.dataset.more; st.open[k]=!st.open[k];
