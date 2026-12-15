@@ -530,6 +530,17 @@ polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);
 .clbidx{color:#7f8aa3;font-size:12px}
 .clbbtn{padding:11px 22px;border:0;border-radius:11px;background:#2f5cf6;color:#fff;font-size:14px;font-weight:700}
 .clbbtn:active{opacity:.85}
+/* 方案页常驻导出条 */
+.expbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:9px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #e6ebf5;backdrop-filter:blur(8px)}
+.expb{flex:1;padding:12px 0;border:1px solid #d8dfee;border-radius:11px;background:#fff;color:#5a6b86;font-size:14px;font-weight:700}
+.expb.pri{background:#1B3F8F;color:#fff;border-color:#1B3F8F}
+.expb:active{opacity:.86}
+/* 排名/列表迷你走势：画线动画 */
+polyline.spk{stroke-dasharray:1;stroke-dashoffset:1;animation:spkDraw 1.05s cubic-bezier(.4,.1,.2,1) .1s forwards}
+circle.spkd{opacity:0;animation:spkDot .35s ease 1.02s forwards}
+@keyframes spkDraw{to{stroke-dashoffset:0}}
+@keyframes spkDot{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){polyline.spk{animation:none;stroke-dashoffset:0}circle.spkd{animation:none;opacity:1}}
 </style>
 <script>
 /* ============================================================
@@ -650,15 +661,16 @@ polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);
     + '.gzbtn[disabled]{opacity:.6;cursor:default}'
     + '.gzerr{min-height:18px;font-size:12.5px;color:#d93f3f;margin-top:10px;text-align:center}'
     + '.gzfoot{font-size:11px;color:#9aa4b5;text-align:center;margin-top:12px;line-height:1.7}'
-    + '#gzUser{position:fixed;right:54px;top:11px;z-index:45;background:#fff;border:1px solid #dde5f3;'
-    + 'border-radius:999px;padding:3px;font-size:11.5px;color:#1b3f8f;font-weight:700;display:none;align-items:center;gap:6px;'
-    + 'box-shadow:0 4px 14px rgba(20,40,90,.12);cursor:pointer;overflow:hidden}'
-    + '#gzUser img{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}'
-    + '#gzUser span{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#3f6fff,#6a8dff);color:#fff;'
+    + 'body.printing #gzUser,body.printing #gzDl,body.printing #expbar{display:none!important}'
+    + '#gzUser{position:fixed;right:12px;top:12px;z-index:46;width:34px;height:34px;padding:0;'
+    + 'border-radius:50%;background:#fff;border:1px solid rgba(255,255,255,.55);display:none;'
+    + 'align-items:center;justify-content:center;overflow:hidden;cursor:pointer;'
+    + 'box-shadow:0 3px 10px rgba(16,34,72,.16)}'
+    + '#gzUser img{width:34px;height:34px;object-fit:cover;display:block}'
+    + '#gzUser span{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#3f6fff,#6a8dff);color:#fff;'
     + 'display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}'
-    + '#gzUser.wide{padding:3px 12px 3px 3px}'
-    + '#gzUser em{font-style:normal;font-size:12.5px;color:#1b3f8f;padding-right:2px}'
-    + '.gzgreet{font-size:13px;color:#2a6ad6;font-weight:700;margin:2px 0 0;letter-spacing:.2px}'
+    + '#gzUser em{display:none!important}'
+    + '.gzgreet{font-size:12.5px;color:#8a94a8;font-weight:600;margin:0 0 9px;padding:0 3px;letter-spacing:.1px}'
     + '#gzProf{position:fixed;inset:0;z-index:80;background:rgba(12,26,52,.42);display:flex;align-items:center;'
     + 'justify-content:center;padding:18px;backdrop-filter:blur(2px)}'
     + '.gzpbox{width:100%;max-width:340px;max-height:88vh;overflow:auto;background:#fff;border-radius:20px;padding:18px 18px 16px;'
@@ -839,35 +851,37 @@ polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);
     }
     if (!isLogged()) {
       el.style.display = 'flex';
-      el.className = 'wide';
-      el.innerHTML = '<em>登录</em>';
+      el.className = '';
+      el.innerHTML = '<span>登</span>';
       el.onclick = function () { showMask(); };
       paintGreet();
       return;
     }
     var nm = String(u.name || '').replace(/[<>&]/g, '');
     el.style.display = 'flex';
-    el.className = 'wide';
+    el.className = '';
     el.title = nm;
-    var hello = nm ? (nm + (/(同学)$/.test(nm) ? '' : '同学') + '，你好') : '';
-    el.innerHTML = (hello ? '<em>' + escH(hello) + '</em>' : '')
-      + (u.avatar ? '<img src="' + u.avatar + '" alt="">' : '<span>' + escH(shortName(nm)) + '</span>');
+    el.innerHTML = (u.avatar ? '<img src="' + u.avatar + '" alt="">' : '<span>' + escH(shortName(nm)) + '</span>');
     el.onclick = openProfile;
     paintGreet();
   }
 
   /* 问候语：某某某同学，你好 */
   function paintGreet() {
+    var app = document.getElementById('app');
+    if (!app) return;
     var el = document.getElementById('gzGreet');
     if (!el) {
-      var h1 = document.querySelector('header h1');
-      if (!h1) return;
       el = document.createElement('div');
       el.id = 'gzGreet';
       el.className = 'gzgreet';
-      h1.parentNode.insertBefore(el, h1.nextSibling);
+      app.insertBefore(el, app.firstChild);
     }
-    el.style.display = 'none';
+    var u = getUser() || {};
+    var nm = String(u.name || '').replace(/[<>&]/g, '');
+    if (!isLogged() || !nm) { el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    el.textContent = nm + (/(同学)$/.test(nm) ? '' : '同学') + '，你好';
   }
 
   /* 头像压缩到 192×192 的 JPEG */
@@ -1693,9 +1707,9 @@ function spark(vals,w,h,color){
     pts.push(x.toFixed(1)+','+y.toFixed(1));
   });
   var last=pts[pts.length-1].split(',');
-  var out='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="display:block">'
-    +'<polyline fill="none" stroke="'+color+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'
-    +'<circle cx="'+last[0]+'" cy="'+last[1]+'" r="2.2" fill="#2f5cf6"/></svg>';
+  var out='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="display:block;overflow:visible">'
+    +'<polyline class="spk" pathLength="1" fill="none" stroke="'+color+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'
+    +'<circle class="spkd" cx="'+last[0]+'" cy="'+last[1]+'" r="2.2" fill="#2f5cf6"/></svg>';
   SPC[ck]=out; return out;
 }
 
@@ -2080,6 +2094,8 @@ function openPlan(){
       +'<button class="chip ghost" data-city="" data-jumpback="1">不限城市</button></div>';
   }
   h+=planRowsHTML(Dshow,'screen', full?0:3);
+  h+='<div class="expbar"><button class="expb pri" data-export="1">导出 PDF</button>'
+    +'<button class="expb" data-exportimg="1">存成长图</button></div>';
   if(!full){
     h+='<div class="liclock">'
      +'<div class="lict">前 3 条免费，后面 '+Math.max(0,D.pick.length-3)+' 条已模糊</div>'
@@ -2150,6 +2166,78 @@ function exportPlan(){
   }catch(e){}
 }
 
+/* ---------- 水印 / 长图 ---------- */
+function _wm(cv){
+  try{
+    var g=cv.getContext('2d');
+    var fs=Math.max(24,Math.round(cv.width*0.055));
+    g.save();
+    g.globalAlpha=0.075;
+    g.fillStyle='#1B3F8F';
+    g.font='bold '+fs+'px "PingFang SC","Microsoft YaHei",sans-serif';
+    g.textAlign='center'; g.textBaseline='middle';
+    var stepX=fs*6.4, stepY=fs*4.8, R=Math.max(cv.width,cv.height);
+    g.translate(cv.width/2,cv.height/2);
+    g.rotate(-Math.PI/7.5);
+    for(var y=-R;y<R;y+=stepY){
+      for(var x=-R;x<R;x+=stepX){ g.fillText('广东报考指引',x,y); }
+    }
+    g.restore();
+  }catch(e){}
+}
+function _wmFoot(cv){
+  try{
+    var g=cv.getContext('2d');
+    var h=Math.round(cv.width*0.06);
+    var nc=document.createElement('canvas');
+    nc.width=cv.width; nc.height=cv.height+h;
+    var ng=nc.getContext('2d');
+    ng.fillStyle='#fff'; ng.fillRect(0,0,nc.width,nc.height);
+    ng.drawImage(cv,0,0);
+    ng.fillStyle='#eef2fa'; ng.fillRect(0,cv.height,nc.width,1);
+    ng.fillStyle='#8a94a8';
+    ng.font=Math.round(cv.width*0.026)+'px "PingFang SC","Microsoft YaHei",sans-serif';
+    ng.textAlign='center';
+    ng.fillText('仅供参考 · 实际以当年《广东省普通高校春季高考统一招生专业目录》及院校公布为准',nc.width/2,cv.height+h*0.62,nc.width*0.94);
+    return nc;
+  }catch(e){ return cv; }
+}
+function exportPlanImg(){
+  var D=planData(); if(!D) return;
+  if(!LIC.isPro()){
+    openSheet('<h3>存成长图</h3><div class="note" style="margin-top:10px;line-height:1.8">导出需要授权码。<br><br>'
+      +'<button class="chip" data-golic="1" style="background:#1B3F8F;color:#fff;border-color:#1B3F8F">去输入授权码</button></div>');
+    return;
+  }
+  var el=document.getElementById('printview');
+  el.innerHTML=planDocHTML(D);
+  document.body.classList.add('printing');
+  _pdfTip('正在生成长图…',true);
+  var title=('广东3+证书-'+st.year+'-'+(st.major||dirLabel()||'全部专业')+'-'+cityLabel()+'-报考指引').replace(/[\\\/:*?"<>|\s]/g,'');
+  ensurePdfLibs().then(function(){
+    return html2canvas(el.querySelector('.pdoc'),{scale:1.5,backgroundColor:'#ffffff',logging:false});
+  }).then(function(cv){
+    _wm(cv);
+    var out=_wmFoot(cv);
+    var b64=out.toDataURL('image/jpeg',0.9);
+    _pdfTip('长图已生成');
+    window.__printDone();
+    try{
+      if(window.Android && window.Android.saveImage){
+        window.__clbSaved=function(id,res){ _pdfTip(res==='ok'?'已保存到相册':'保存失败，可试导出 PDF'); };
+        window.Android.saveImage(b64,'plan');
+        return;
+      }
+    }catch(e){}
+    try{
+      var a=document.createElement('a'); a.href=b64; a.download=title+'.jpg';
+      document.body.appendChild(a); a.click(); a.remove();
+    }catch(e2){ _pdfTip('生成失败，可试导出 PDF'); }
+  }).catch(function(){
+    window.__printDone(); _pdfTip('长图生成失败，改用导出 PDF');
+  });
+}
+
 /* ---------- 网页端导出 PDF（浏览器内直接生成文件） ---------- */
 function _ldjs(src){
   return new Promise(function(res,rej){
@@ -2185,6 +2273,7 @@ function webExportPdf(title){
   ensurePdfLibs().then(function(){
     return html2canvas(el,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
   }).then(function(canvas){
+    _wm(canvas);
     var JsPDF=window.jspdf.jsPDF;
     var pdf=new JsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
     var PW=210,PH=297,M=10,CW=PW-M*2,CH=PH-M*2;
@@ -3984,6 +4073,8 @@ sheet.addEventListener('click',function(e){
     (st.certs||[]).forEach(function(o){ if(o.k===kk2) o.g=gv; });
     saveState(); sheetPaint(certPickHTML()); return;
   }
+  var exi=t.closest('[data-exportimg]');
+  if(exi){ exportPlanImg(); return; }
   var ex=t.closest('[data-export]');
   if(ex){ exportPlan(); return; }
   var ct2=t.closest('[data-city]');
