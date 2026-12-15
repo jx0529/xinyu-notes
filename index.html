@@ -703,6 +703,7 @@ body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!import
           var m2 = document.getElementById('gzMask');
           if (m2) m2.remove();
           paintUser();
+          syncLic(d.token);
         })
         .catch(function () {
           go2.disabled = false;
@@ -811,6 +812,25 @@ body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!import
     }
   }
 
+  /* 登录后把云端绑定的卡密带过来（本机没激活时才拉） */
+  function syncLic(tk) {
+    try { if (window.LIC && LIC.isPro && LIC.isPro()) return; } catch (e) {}
+    fetch(API_BASE + '/api/mylic?token=' + encodeURIComponent(tk))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok || !d.list || !d.list.length) return;
+        for (var i = 0; i < d.list.length; i++) {
+          var res = null;
+          try { res = LIC.activate(d.list[i].code); } catch (e) { res = null; }
+          if (res && res.ok) {
+            try { if (W.refresh) W.refresh(); } catch (e) {}
+            return;
+          }
+        }
+      })
+      .catch(function () {});
+  }
+
   function boot() {
     injectCss();
     /* 网页版没有安装包：去掉右上角「检测更新」转圈按钮 */
@@ -832,6 +852,7 @@ body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!import
           u.name = d.user.name; u.phone = d.user.phone;
           try { localStorage.setItem(UK, JSON.stringify(u)); } catch (e) {}
           paintUser();
+          syncLic(tk);
         })
         .catch(function () {});
     }
