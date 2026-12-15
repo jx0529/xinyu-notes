@@ -516,6 +516,20 @@ polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);
 .uvlogt{font-size:11.5px;font-weight:800;color:#3157c8;margin-bottom:4px}
 .uvlogi{font-size:12px;color:#3c4a63;line-height:1.75}
 .uvdate{font-size:11px;color:#8a94a8;margin-top:6px;line-height:1.6}
+/* 照片查看器 */
+.cph{position:relative;cursor:pointer}
+.czoom{position:absolute;right:7px;top:7px;width:22px;height:22px;border-radius:50%;background:rgba(16,26,48,.56);color:#fff;font-size:12px;line-height:22px;text-align:center;pointer-events:none}
+#clb{position:fixed;inset:0;z-index:99999;background:#0b0f18;display:flex;flex-direction:column;animation:clbIn .22s ease}
+@keyframes clbIn{from{opacity:0}to{opacity:1}}
+.clbbar{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff}
+.clbt{flex:1;font-size:12.5px;color:#c9d2e4;line-height:1.5}
+.clbx{width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:19px;line-height:1}
+.clbwrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0 8px}
+.clbwrap img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.clbbot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 22px}
+.clbidx{color:#7f8aa3;font-size:12px}
+.clbbtn{padding:11px 22px;border:0;border-radius:11px;background:#2f5cf6;color:#fff;font-size:14px;font-weight:700}
+.clbbtn:active{opacity:.85}
 </style>
 <script>
 /* ============================================================
@@ -1209,7 +1223,9 @@ window.CAMPUS = {
   '12743': {
     bg: '12743_lib.jpg',
     photos: [
-      { u: '12743_dorm.jpg', t: '北校区六人间（上床下桌 + 上下床）' },
+      { u: '12743_dorm.jpg', t: '北校区六人间（上床下桌 + 上下床）' }
+    ],
+    env: [
       { u: '12743_lib.jpg', t: '北校区图文信息楼' },
       { u: '12743_train.jpg', t: '数控实训楼' },
       { u: '12743_elec.jpg', t: '电子实训楼' }
@@ -1313,6 +1329,40 @@ window.CAMPUS = {
     gate: '公寓门禁 06:00–23:00，23:00 后需刷校园卡登记，晚归影响奖学金评比。',
     grade: 'A',
     src: ['顺德职业技术学院后勤管理处《学生公寓管理条例》第四十七、四十九条', '后勤管理处《迎新季 · 后勤服务指南》', '招生信息网《答考生问》']
+  }
+  ,
+
+  '12960': {
+    bg: '12960_dorm.jpg',
+    photos: [
+      { u: '12960_dorm.jpg', t: '男生八人间 · 上下床 + 空调 + 吊扇' },
+      { u: '12960_dorm2.jpg', t: '宿舍床位与内务柜' }
+    ],
+    env: [],
+    dorm: '6–8 人间（男生常见 8 人，左右各四人，上下床），一间卫生间 + 一间洗浴间分开，有阳台、饮水机、风扇、空调。宿舍按报到先后随机分配。实行警务化管理，统一着装，每天查内务（叠「豆腐块」被子）。',
+    tags: ['6–8人间', '上下床', '空调', '独卫独浴', '阳台', '警务化管理'],
+    power: '宿舍最大承载约 800W，超过会跳闸断电，不能煮饭；周日至周四 22:30 后男寝强制断照明电（其他电不断），女生宿舍略不同。热水一般 16:30–22:30 供应。多个学生反馈水电基本不额外收费，但这不是校方公开文件。',
+    free: '学生反馈水电基本全免（非官方文件，以当年通知为准）。',
+    net: '',
+    gate: '封闭式管理：周一至周五下午前没有请假条不许出校；熄灯周日—周四 22:30、周五周六 23:00，晚点名。',
+    grade: 'C',
+    src: ['广东司法警官职业学院 2026 年招生简章（警务化管理）', '在校生反馈（800W、22:30 断电、热水时段）', '掌上高考 · 宿舍条件']
+  },
+
+  '13943': {
+    bg: '13943_dorm.jpg',
+    photos: [
+      { u: '13943_dorm.jpg', t: '科教城校区六人间 · 组合床书桌柜 + 空调' }
+    ],
+    env: [],
+    dorm: '科教城校区 1–7 号楼是二级公寓（6 人间，950 元/学年），9 号楼一级公寓（4 人间，1400 元/学年）；都有独立卫生间、阳台、晾衣架、行李架、组合式床书桌柜、吸顶风扇、排气扇、热水和空调。花都校区为公寓式组合家具，其他校区上下铺。宿舍一楼有投币洗衣机。',
+    tags: ['4人间（9号楼）', '6人间', '空调', '独卫', '阳台', '热水'],
+    power: '学校后勤明令禁止私拉乱接电线，禁用热得快、电热毯、电水壶、电磁炉、电熨斗、电冰箱、电饭锅等大功率电器。',
+    free: '广州市发改委批复：住宿费已含每生每月 4–5 m³ 水、8–10 kWh 电；9 号楼另免费提供每月不低于 1.6 m³ 热水。超额自付。',
+    net: '',
+    gate: '各楼设值班室 24 小时值守，宿管登记大件物品出入。',
+    grade: 'A',
+    src: ['广州市发展和改革委员会《关于广州铁路职业技术学院学生宿舍住宿费标准的批复》（2022）', '广州铁路职业技术学院后勤管理处《学生公寓安全管理制度》', '学校 2024 年招生章程']
   }
 };
 
@@ -1499,7 +1549,7 @@ window.CAMPUS = {
 (function(){
 "use strict";
 var Y=['2026','2025','2024','2023','2022'];
-var S=DATA.schools, ZK=DATA.zk, BK=DATA.bk, P=DATA.prov;
+var S=DATA.schools, ZK=DATA.zk, BK=DATA.bk, P=DATA.prov; window.S=S;
 var MT=DATA.meta||{}, MJ=DATA.maj||{};
 var st={view:'zk',year:'2026',score:null,rank:null,skill:80,cert:40,nature:'全部',q:'',fav:[],deploy:false,open:{},mq:'',catOpen:{},major:null,dir:null,dirs:[],onlyKnown:false,cities:[],dirOpen:false,cityOpen:false,certs:[],certRule:0,certOnly:false,certDrop:false};
 
@@ -3316,16 +3366,128 @@ function campusBanner(code){
   return '<div class="cbanner"><img src="'+src+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
     +'<div class="cbshade"></div></div>';
 }
+/* ---------- 照片查看器：点开可放大、左右滑、保存到相册 ---------- */
+function clbList(code){
+  var c=campusOf(code); if(!c) return [];
+  var arr=[];
+  (c.photos||[]).forEach(function(p){ arr.push({u:p.u,t:p.t||''}); });
+  (c.env||[]).forEach(function(p){ arr.push({u:p.u,t:p.t||''}); });
+  return arr;
+}
+function clbOpen(code, idx){
+  var arr=clbList(code); if(!arr.length) return;
+  var old=document.getElementById('clb'); if(old&&old.parentNode) old.parentNode.removeChild(old);
+  var d=document.createElement('div'); d.id='clb';
+  d.innerHTML='<div class="clbbar"><div class="clbt" id="clbtxt"></div>'
+    +'<button class="clbx" onclick="clbClose()">×</button></div>'
+    +'<div class="clbwrap" id="clbwrap"><img id="clbimg" alt="" src=""></div>'
+    +'<div class="clbbot"><span class="clbidx" id="clbidx"></span>'
+    +'<button class="clbbtn" onclick="clbSave()">保存图片</button></div>';
+  d.setAttribute('data-code',code);
+  try{ var sc0=(window.S||{})[code]; if(sc0) d.setAttribute('data-name',sc0.n); }catch(e0){}
+  document.body.appendChild(d);
+  var i=Math.max(0,Math.min(idx||0,arr.length-1));
+  function paint(){
+    document.getElementById('clbimg').src=(window.IMGBASE||'')+arr[i].u;
+    document.getElementById('clbtxt').textContent=arr[i].t||'';
+    document.getElementById('clbidx').textContent=(i+1)+' / '+arr.length;
+    d.setAttribute('data-idx',String(i));
+  }
+  d.__arr=arr; d.__paint=paint; paint();
+  var wrap=document.getElementById('clbwrap'), sx=0, sy=0;
+  wrap.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+  wrap.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)){ i=(i+(dx<0?1:-1)+arr.length)%arr.length; paint(); }
+  },{passive:true});
+  wrap.addEventListener('click',function(e){ if(e.target && e.target.id==='clbimg') clbClose(); });
+}
+function clbClose(){
+  var d=document.getElementById('clb'); if(d&&d.parentNode) d.parentNode.removeChild(d);
+}
+/* 底部水印：学校信息 + 网页二维码 */
+function clbCompose(url, title, sub, cb){
+  var img=new Image();
+  try{ img.crossOrigin='anonymous'; }catch(e){}
+  img.onload=function(){
+    try{
+      var W=img.naturalWidth||760, H=img.naturalHeight||500;
+      var bar=Math.round(Math.min(W*0.13, W*(120/760)));
+      var cv=document.createElement('canvas'); cv.width=W; cv.height=H+bar;
+      var g=cv.getContext('2d');
+      g.fillStyle='#ffffff'; g.fillRect(0,0,W,H+bar);
+      g.drawImage(img,0,0,W,H);
+      g.fillStyle='#eef2fa'; g.fillRect(0,H,W,1);
+      var q=Math.round(bar*0.66), qx=W-q-Math.round(W*0.035), qy=H+Math.round((bar-q)/2)-Math.round(bar*0.06);
+      var tx=Math.round(W*0.04);
+      g.textAlign='left';
+      g.fillStyle='#1B3F8F'; g.font='bold '+Math.round(W*0.047)+'px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      g.fillText(title||'', tx, H+bar*0.46, qx-tx-W*0.02);
+      g.fillStyle='#7c879e'; g.font=Math.round(W*0.031)+'px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      g.fillText(sub||'', tx, H+bar*0.76, qx-tx-W*0.02);
+      g.fillStyle='#aab3c6'; g.font=Math.round(W*0.024)+'px -apple-system,sans-serif';
+      g.fillText('广东3+证书 分数线定位', tx, H+bar*0.94, qx-tx-W*0.02);
+      var qr=new Image();
+      qr.onload=function(){
+        try{ g.drawImage(qr,qx,qy,q,q); }catch(e){}
+        cb(cv.toDataURL('image/jpeg',0.9));
+      };
+      qr.onerror=function(){ cb(cv.toDataURL('image/jpeg',0.9)); };
+      qr.src=(window.IMGBASE||'')+'qr.png';
+    }catch(e){ cb(null); }
+  };
+  img.onerror=function(){ cb(null); };
+  img.src=url;
+}
+
+function clbSave(){
+  var d=document.getElementById('clb'); if(!d) return;
+  var i=parseInt(d.getAttribute('data-idx')||'0',10);
+  var it=d.__arr&&d.__arr[i]; if(!it) return;
+  var url=(window.IMGBASE||'')+it.u;
+  function done(ok){
+    try{ if(window.toastMsg) window.toastMsg(ok?'已保存到相册':'保存失败，长按图片也能存'); }catch(e){}
+  }
+  var code=d.getAttribute('data-code')||'';
+  var sc=(window.S||{})[code]||{};
+  var sub=(code?('院校代码 '+code+' · '):'')+'广东 3+证书 · '+(sc.t?sc.t+' ':'')+'查分 / 冲稳保 / 历年投档';
+  clbCompose(url, (sc.n||d.getAttribute('data-name')||'广东 3+证书 分数线定位')+'　宿舍与校园实景', sub, function(dataUrl){
+    if(!dataUrl){ done(false); return; }
+    try{
+      if(window.Android && window.Android.saveImage){
+        var cid='sv'+Date.now();
+        window.__clbSaved=function(id,res){ if(id===cid) done(res==='ok'); };
+        window.Android.saveImage(dataUrl, cid);
+        return;
+      }
+    }catch(e){}
+    try{
+      var a=document.createElement('a');
+      a.href=dataUrl; a.download=('3+证书-'+(sc.n||'校园实景')+'-'+(it.u||'photo.jpg')).replace(/[\\\/:*?"<>|\s]/g,'');
+      document.body.appendChild(a); a.click(); a.remove();
+      done(true);
+    }catch(e2){ done(false); }
+  });
+}
+window.clbOpen=clbOpen; window.clbClose=clbClose; window.clbSave=clbSave;
+
 function campusHTML(code){
   var c=campusOf(code);
   if(!c) return '<div class="card campuscard"><h2>校情档案 <span class="cgrade gc">正在补充</span></h2>'
     +'<div class="cv" style="font-size:12.5px;color:#8a94a8;line-height:1.7">这所学校的宿舍几人间、限电功率、免费电量、门禁与断网时间还在逐个核实（以学校后勤/学生手册原文为准），实景图也在收集中。查到就更新，不用重装。</div></div>';
   var h='<div class="card campuscard"><h2>校情档案 <span class="cgrade '+(c.grade==='A'?'ga':(c.grade==='B'?'gb':'gc'))+'">'+(c.grade==='A'?'学校官方':(c.grade==='B'?'校方公开':'仅供参考'))+'</span></h2>';
-  if(c.photos&&c.photos.length){
-    h+='<div class="cstrip">'+c.photos.map(function(p,i){
-      return '<figure class="cph" data-cph="'+i+'"><img src="'+(window.IMGBASE||'')+p.u+'" alt="" loading="lazy"><figcaption>'+esc(p.t||'')+'</figcaption></figure>';
+  function strip(arr,label,offset){
+    if(!arr||!arr.length) return '';
+    var o=label?'<div class="ck" style="margin:12px 0 6px">'+label+'</div>':'';
+    o+='<div class="cstrip">'+arr.map(function(p,i){
+      var gi=(offset||0)+i;
+      return '<figure class="cph" onclick="clbOpen(\''+code+'\','+gi+')"><img src="'+(window.IMGBASE||'')+p.u+'" alt="" loading="lazy">'
+        +'<span class="czoom">⤢</span><figcaption>'+esc(p.t||'')+'</figcaption></figure>';
     }).join('')+'</div>';
+    return o;
   }
+  h+=strip(c.photos,'宿舍实景',0);
+  h+=strip(c.env,'校园环境',(c.photos||[]).length);
   if(c.tags&&c.tags.length){
     h+='<div class="ctags">'+c.tags.map(function(t){ return '<span class="ctag">'+esc(t)+'</span>'; }).join('')+'</div>';
   }
