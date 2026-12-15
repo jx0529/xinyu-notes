@@ -153,7 +153,7 @@
     <div class="tips" id="metroInfo">深圳地铁报站模拟（17 条线路 · 中文 / 粤语 / 英语）</div>
     <div class="split">
       <button class="primary" onclick="openMetro()">打开地铁报站</button>
-      <button onclick="window.open('/metro/','_blank')">新窗口打开</button>
+      <button onclick="window.open('/','_blank')">新窗口打开</button>
     </div>
   </div>
 
@@ -501,25 +501,24 @@ function groupSites(blobs){
   return [...map.values()].filter(s => s.hasIndex).sort((a,b) => a.name.localeCompare(b.name));
 }
 
-/* 主域名跳转页：根网址只做跳转，各页面有自己的固定子路径 */
+/* 主域名承载页：访问根网址直接显示当前页面，地址栏始终是主域名 */
 function redirectHtml(target){
-  const css = 'html,body{margin:0;height:100%;background:#0a0f1c;color:#e6ecf7;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}'
-    + '.wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:0 20px}'
-    + '.ring{width:38px;height:38px;border-radius:50%;border:3px solid rgba(230,236,247,.18);border-top-color:#7aa2ff;animation:spin .9s linear infinite}'
-    + '@keyframes spin{to{transform:rotate(360deg)}}'
-    + 'p{margin:0;font-size:15px;letter-spacing:.3px;color:#9fb0cc}'
-    + 'a{color:#7aa2ff;text-decoration:none;border-bottom:1px solid rgba(122,162,255,.4)}';
+  var url = (target && target !== '/') ? target : '/maintenance/';
   return '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n'
-    + '<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>新语小站</title>\n'
-    + '<meta http-equiv="refresh" content="0; url=' + target + '">\n'
-    + '<link rel="canonical" href="' + target + '">\n'
-    + '<script>location.replace(\'' + target + '\');</scr' + 'ipt>\n'
-    + '<style>' + css + '</style>\n</head>\n<body>\n<div class="wrap">\n<div class="ring"></div>\n'
-    + '<p>正在前往最新页面…</p>\n<p><a href="' + target + '">如果没有自动跳转，点这里</a></p>\n</div>\n</body>\n</html>';
+    + '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+    + '<title>新语小站</title>\n<link rel="canonical" href="/">\n'
+    + '<style>html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0f1c}'
+    + '#sv{position:fixed;left:0;top:0;width:100%;height:100%;border:0;display:block;background:#0a0f1c}</style>\n'
+    + '</head>\n<body>\n'
+    + '<iframe id="sv" title="新语小站" src="' + url + '" allowfullscreen '
+    + 'allow="autoplay; fullscreen; encrypted-media; clipboard-write" referrerpolicy="same-origin"></iframe>\n'
+    + '<script>\n'
+    + 'if(location.pathname!=="/"&&location.pathname!=="/index.html"){try{history.replaceState(null,"","/")}catch(e){}}\n'
+    + '</scr' + 'ipt>\n</body>\n</html>';
 }
 
 function openMetro(){
-  location.href = '/metro/';
+  location.href = '/';
 }
 
 /* ================= 刷新界面 ================= */
@@ -543,7 +542,7 @@ function renderStatus(){
   $('stSite').textContent = STATE.site === MAINT_SITE ? '维护页（网站已下线）' : site;
 
   const siteCount = groupSites(SNAP.blobs).length;
-  $('stFiles').textContent = siteCount + ' 个页面（各占一个子路径）';
+  $('stFiles').textContent = siteCount + ' 个页面';
 
   const c = SNAP.commit;
   $('stCommit').textContent = (c.commit && c.commit.message ? c.commit.message.slice(0, 24) : '—') + ' · ' + fmtTime(c.commit && c.commit.committer ? c.commit.committer.date : null);
@@ -589,7 +588,7 @@ function syncUploadInputs(){
 
 /* ================= 核心：整包切换 ================= */
 async function applySite(target){
-  if(!confirm('把主域名自动跳转改成「' + target + '」？\n各页面地址不变，只改根网址的跳转目标。')) return;
+  if(!confirm('把主页面显示成「' + target + '」？\n访问主域名就直接显示这个页面，地址栏不会出现多余路径。')) return;
   try {
     log('开始切换 → ' + target, 'inf');
     const snap = await getSnapshot();
@@ -633,7 +632,7 @@ async function applySite(target){
     });
 
     log('已切换 ' + target + '（提交 ' + newCommit.sha.slice(0,7) + '）', 'ok');
-    log('主域名现在会跳到 /' + target + '/', 'inf');
+    log('主域名现在直接显示「' + target + '」', 'inf');
     await refreshAll();
   } catch(e){
     log('切换失败：' + e.message, 'err');
