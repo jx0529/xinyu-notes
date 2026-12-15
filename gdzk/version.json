@@ -1,0 +1,22 @@
+{
+ "name": "广东3+证书分数线定位",
+ "package": "com.gdzk.score",
+ "versionName": "6.7",
+ "versionCode": 61,
+ "minSdk": 21,
+ "targetSdk": 34,
+ "apk": "gdzk-score-latest.apk",
+ "size": 164869,
+ "updatedAt": "2026-12-16",
+ "note": "更新页改成「已发布 v6.7」并列出本次更新内容；下载按钮走官方 CDN",
+ "apkUrl": "https://aka.doubaocdn.com/s/UkhjibXIy2",
+ "force": false,
+ "forceBelow": 40,
+ "changelog": [
+  "学校详情页新增「校情档案」：几人间、空调卫浴、限电功率、免费电量、断网与门禁时间",
+  "宿舍和校园实景照片，可直接左右滑看（已上线 7 所：广机电、广交、深职、深信、广职大、广轻、顺德）",
+  "还没查到的学校也会明确标「正在补充」，不会一片空白",
+  "专业组下面补上该组包含的专业；暂时没收录的组标注「以招生专业目录为准」，不再留白",
+  "更新页改成「已发布 vX.X」，并列出这次改了什么"
+ ]
+}

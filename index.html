@@ -512,6 +512,10 @@ polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);
 .ck{flex:0 0 62px;color:#8a94a8;font-size:12px;font-weight:600;padding-top:1px}
 .cv{flex:1;color:#28324a}
 .csrc{font-size:10.5px;color:#98a2b6;line-height:1.65;margin-top:8px;padding-top:8px;border-top:1px dashed #e6ebf4}
+.uvlog{margin-top:9px;padding-top:9px;border-top:1px dashed #cfd9ea;text-align:left}
+.uvlogt{font-size:11.5px;font-weight:800;color:#3157c8;margin-bottom:4px}
+.uvlogi{font-size:12px;color:#3c4a63;line-height:1.75}
+.uvdate{font-size:11px;color:#8a94a8;margin-top:6px;line-height:1.6}
 </style>
 <script>
 /* ============================================================
@@ -2746,10 +2750,18 @@ function updCardHTML(){
   }else if(UPD.err){
     h+='<div class="uvstat err">'+esc(UPD.err)+'</div>';
   }else if(newerEx()){
-    h+='<div class="uvstat new"><b>发现新版本 v'+esc(latest.versionName||'')+'</b>'
-     +(mustForce()?'<span class="ftag">必须更新</span>':'<span class="ftag soft">可选更新</span>')
-     +'<br>'+esc(latest.note||'')+((latest.size||0)>0?'<br>体积 '+Math.round(latest.size/1024)+' KB':'')
-     +'，覆盖安装即可，已填的分数和收藏都会保留。</div>';
+    var cl=(latest.changelog&&latest.changelog.length)?latest.changelog:[];
+    h+='<div class="uvstat new"><b>已发布 v'+esc(latest.versionName||'')+'</b>'
+     +(mustForce()?'<span class="ftag">必须更新</span>':'<span class="ftag soft">可选更新</span>');
+    if(cl.length){
+      h+='<div class="uvlog"><div class="uvlogt">这次更新了什么</div>'
+        +cl.map(function(x){ return '<div class="uvlogi">· '+esc(x)+'</div>'; }).join('')+'</div>';
+    }else if(latest.note){
+      h+='<br>'+esc(latest.note);
+    }
+    h+=(latest.updatedAt?'<div class="uvdate">发布：'+esc(latest.updatedAt)+'</div>':'')
+     +((latest.size||0)>0?'<div class="uvdate">体积 '+Math.round(latest.size/1024)+' KB，覆盖安装即可，已填的分数和收藏都会保留。</div>':'');
+    h+='</div>';
   }else if(UPD.checked){
     h+='<div class="uvstat new">'+(latest&&curCode()>(parseInt(latest.versionCode,10)||0)?'服务器上还是旧包（CDN 缓存），你装的这版已比它新，不用更新。':'已是最新版本，不用更新。')+'</div>';
   }else{
@@ -3209,7 +3221,7 @@ function webEntryOpen(u){
 
 /* 网页版：提供安卓安装包下载，并说明苹果不支持 */
 function dlCardHTML(){
-  var url='https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk';
+  var url='https://aka.doubaocdn.com/s/UkhjibXIy2';
   return '<div class="card"><h2>下载安卓版 App</h2>'
     +'<a href="'+url+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;'
     +'background:linear-gradient(135deg,#2f5cf6,#4a7cff);color:#fff;padding:13px 0;border-radius:12px;'
