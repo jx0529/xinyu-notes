@@ -1976,15 +1976,86 @@ function exportPlan(){
     if(window.Android && window.Android.printPage){
       window.Android.printPage(title);
     }else{
-      // 非安卓环境（预览模式）：保留打印视图，可用浏览器打印
-      var tip=document.createElement('div');
-      tip.id='pvtip';
-      tip.style.cssText='position:fixed;right:12px;bottom:16px;z-index:99;background:#1B3F8F;color:#fff;padding:9px 13px;border-radius:20px;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.2)';
-      tip.textContent='预览模式 · 点此退出';
-      tip.onclick=window.__printDone;
-      document.body.appendChild(tip);
+      // 网页版：前端直接生成 PDF 文件并下载
+      webExportPdf(title);
     }
   }catch(e){}
+}
+
+/* ---------- 网页端导出 PDF（浏览器内直接生成文件） ---------- */
+function _ldjs(src){
+  return new Promise(function(res,rej){
+    var s=document.createElement('script'); s.src=src; s.async=true;
+    s.onload=function(){res();}; s.onerror=function(){rej(new Error('脚本加载失败'));};
+    document.head.appendChild(s);
+  });
+}
+var _pdfLibs=null;
+function ensurePdfLibs(){
+  if(window.html2canvas && window.jspdf) return Promise.resolve();
+  if(_pdfLibs) return _pdfLibs;
+  _pdfLibs=_ldjs('https://xinyu828.asia/lib/html2canvas.min.js')
+    .then(function(){ return _ldjs('https://xinyu828.asia/lib/jspdf.umd.min.js'); })
+    .catch(function(e){ _pdfLibs=null; throw e; });
+  return _pdfLibs;
+}
+function _pdfTip(txt,keep){
+  var t=document.getElementById('pdftip');
+  if(!t){
+    t=document.createElement('div'); t.id='pdftip';
+    t.style.cssText='position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:99999;background:rgba(24,34,56,.94);color:#fff;padding:11px 18px;border-radius:99px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.24);max-width:86%;text-align:center';
+    document.body.appendChild(t);
+  }
+  t.textContent=txt;
+  if(!keep){ clearTimeout(_pdfTip._t); _pdfTip._t=setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },2800); }
+}
+window.webExportPdf=webExportPdf;
+function webExportPdf(title){
+  var el=document.querySelector('#printview .pdoc');
+  if(!el){ window.__printDone(); return; }
+  _pdfTip('正在生成 PDF…',true);
+  ensurePdfLibs().then(function(){
+    return html2canvas(el,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+  }).then(function(canvas){
+    var JsPDF=window.jspdf.jsPDF;
+    var pdf=new JsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
+    var PW=210,PH=297,M=10,CW=PW-M*2,CH=PH-M*2;
+    var mmPerPx=CW/canvas.width;
+    var pagePx=Math.floor(CH/mmPerPx);
+    var ratio=canvas.height/(el.offsetHeight||canvas.height);
+    var bounds=[], nodes=el.querySelectorAll('tr.prow,tr.pgap,tr.pth,.pnote,.pfoot');
+    for(var i=0;i<nodes.length;i++) bounds.push(Math.round((nodes[i].offsetTop+nodes[i].offsetHeight)*ratio));
+    bounds.sort(function(a,b){return a-b;});
+    function snap(target,minY){
+      var best=0;
+      for(var i=0;i<bounds.length;i++){
+        var b=bounds[i];
+        if(b>target) break;
+        if(b>minY+pagePx*0.55) best=b;
+      }
+      return best||target;
+    }
+    var y=0,first=true,guard=0;
+    while(y<canvas.height-2 && guard++<40){
+      var end=Math.min(y+pagePx,canvas.height);
+      if(end<canvas.height) end=snap(end,y);
+      var hh=end-y;
+      var cv=document.createElement('canvas');
+      cv.width=canvas.width; cv.height=hh;
+      cv.getContext('2d').drawImage(canvas,0,y,canvas.width,hh,0,0,canvas.width,hh);
+      if(!first) pdf.addPage();
+      pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',M,M,CW,hh*mmPerPx,undefined,'FAST');
+      first=false; y=end;
+    }
+    var n=pdf.getNumberOfPages();
+    for(var p=1;p<=n;p++){ pdf.setPage(p); pdf.setFontSize(8); pdf.setTextColor(150); pdf.text(p+' / '+n,PW/2,PH-4,{align:'center'}); }
+    pdf.save(title+'.pdf');
+    _pdfTip('已生成 PDF（'+n+' 页），请在下载里查看');
+    window.__printDone();
+  }).catch(function(e){
+    window.__printDone();
+    _pdfTip('PDF 生成失败，可用浏览器「打印 → 另存为 PDF」');
+  });
 }
 window.__printDone=function(){
   document.body.classList.remove('printing');
