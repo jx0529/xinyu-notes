@@ -799,6 +799,7 @@ function buildList(){
 }
 function resHTML(){
   var s=st.score, rk=st.rank;
+  _clrLeft = 3;
   if(!s && !rk){
     if(st.deploy) return '<div class="card empty"><span class="big">★</span>还没有收藏院校，点列表右上角的星标即可收藏</div>';
     return '<div class="card empty"><span class="big">🎯</span>输入分数后，自动算出你能冲、能稳、能保的院校<br><span style="font-size:11.5px;color:#a3adbd">也可以用快捷分数试算</span></div>';
@@ -841,11 +842,13 @@ function resHTML(){
   if(!bao.length) h+='<div class="muted" style="padding:10px 2px 0;font-size:11.5px">你的位置已在收录院校的最末，没有更“保”的组可选，重点看上面的稳和冲。</div>';
   return h;
 }
+var _clrLeft = 3;   /* 免费用户本轮还能清晰显示几行（整张列表共 3 行） */
 function sec(key,color,title,arr,tip){
   if(!arr.length) return '';
   var pro=LIC.isPro();
-  /* 免费额度：只有「稳妥」给前 3 所清晰，冲/保/参考整组模糊 */
-  var clr = pro ? arr.length : (key==='稳' ? Math.min(3,arr.length) : 0);
+  /* 免费额度：整张列表最前面 3 行清晰，其余全部模糊 */
+  var clr = pro ? arr.length : Math.min(_clrLeft, arr.length);
+  if(!pro) _clrLeft = Math.max(0, _clrLeft - clr);
   var LIM=pro?(key==='bao'?16:30):arr.length;
   var open=!!st.open[key];
   var show=open?arr:arr.slice(0,LIM);
@@ -853,7 +856,7 @@ function sec(key,color,title,arr,tip){
     +show.map(function(x,i){
       var pre='';
       if(!pro && i===clr){
-        pre='<div class="freetip">🔒 '+(key==='稳'?('下面 '+Math.max(0,arr.length-clr)+' 所已锁定'):('本组 '+arr.length+' 所全部锁定'))+'</div>';
+        pre='<div class="freetip">🔒 下面 '+Math.max(0,arr.length-clr)+' 所已锁定，授权后全部可见</div>';
       }
       return pre+rowHTML(x, !pro && i>=clr);
     }).join('');
@@ -2209,15 +2212,11 @@ function licClear(){
     +'<button class="chip ghost" data-licno="1">再想想</button></div>');
 }
 
-/* 网页版 / 我的站点入口 */
+/* 网页版入口 */
 function webEntryHTML(){
-  var WEB='https://xinyu828.asia/gdzk/';
-  var HOME='https://xinyu828.asia/';
-  function go(u){ try{ if(window.Android&&Android.openUrl){ Android.openUrl(u); return; } }catch(e){} try{ window.open(u,'_blank'); }catch(e2){ location.href=u; } }
   return '<div class="card"><h2>网页版（不用装 App）</h2><div class="note">'
-    +'手机浏览器打开 <b>xinyu828.asia/gdzk</b> 就能用，界面和这里一样，数据和 App 同源更新。'
-    +'</div><div class="btnline"><button class="pri" onclick="webEntryOpen(\'' + WEB + '\')">打开网页版</button>'
-    +'<button onclick="webEntryOpen(\'' + HOME + '\')">新语小站主页</button></div></div>';
+    +'手机浏览器打开 <b>xinyu828.asia</b> 就能用，界面和这里一样，数据和 App 同源更新。'
+    +'</div><div class="btnline"><button class="pri" onclick="webEntryOpen(\'https://xinyu828.asia/\')">打开网页版</button></div></div>';
 }
 function webEntryOpen(u){
   try{ if(window.Android && Android.openUrl){ Android.openUrl(u); return; } }catch(e){}
