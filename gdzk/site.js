@@ -55,6 +55,19 @@
     versionCode: function () { return '43'; }
   };
 
+  /* ---------------- 2.5 云端账号开关 ----------------
+   * 留空 = 本机模式（账号只存这台手机，不联网）
+   * 填服务器地址 = 云端模式（调 /api/reg、/api/auth、/api/me，账号在云库）
+   */
+  var API_BASE = '';   // 例：'https://api.xinyu828.asia'
+  function post(path, body) {
+    return fetch(API_BASE + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json(); });
+  }
+
   /* ---------------- 3. 登录态 ---------------- */
   var TK = 'gdzk_token', UK = 'gdzk_user';
   function getToken() { try { return localStorage.getItem(TK) || ''; } catch (e) { return ''; } }
@@ -205,6 +218,29 @@
     err.textContent = '';
     if (!/^1[3-9]\d{9}$/.test(phone)) { err.textContent = '手机号填 11 位数字'; return; }
     if (pwd.length < 6) { err.textContent = '密码至少 6 位'; return; }
+    if (API_BASE) {
+      var go2 = document.getElementById('gzGo');
+      go2.disabled = true;
+      go2.textContent = mode === 'reg' ? '注册中…' : '登录中…';
+      post(mode === 'reg' ? '/api/reg' : '/api/auth',
+        { name: name, phone: phone, password: pwd, deviceId: devId() })
+        .then(function (d) {
+          go2.disabled = false;
+          go2.textContent = mode === 'reg' ? '注册并登录' : '登录';
+          if (!d || !d.ok) { err.textContent = (d && d.msg) || '失败了，稍后再试'; return; }
+          saveLogin(d.token, d.user || { name: name, phone: phone });
+          var m2 = document.getElementById('gzMask');
+          if (m2) m2.remove();
+          paintUser();
+        })
+        .catch(function () {
+          go2.disabled = false;
+          go2.textContent = mode === 'reg' ? '注册并登录' : '登录';
+          err.textContent = '连不上服务器，检查网络';
+        });
+      return;
+    }
+
     var old = getUser();
     if (mode === 'login') {
       if (!old || !old.phone) { err.textContent = '这台手机还没填过，点上面「注册」填一次'; return; }
@@ -283,6 +319,19 @@
     watchSites();
     if (!getUser()) { showMask(); return; }
     paintUser();
+    var tk = getToken();
+    if (API_BASE && tk && tk !== 'local' && tk !== 'guest') {
+      fetch(API_BASE + '/api/me?token=' + encodeURIComponent(tk))
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || !d.ok) { clearLogin(); showMask(); paintUser(); return; }
+          var u = getUser() || {};
+          u.name = d.user.name; u.phone = d.user.phone;
+          try { localStorage.setItem(UK, JSON.stringify(u)); } catch (e) {}
+          paintUser();
+        })
+        .catch(function () {});
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
