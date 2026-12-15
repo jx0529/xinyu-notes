@@ -39,7 +39,13 @@ header:after{
 header>.wrap{position:relative;z-index:2}
 header h1{margin:0;font-size:19px;font-weight:800;letter-spacing:.4px}
 .row.rankrow{display:block;align-items:stretch}
-.row.rankrow .rowtop{display:flex;gap:12px;align-items:center}
+.row.rankrow .rowtop{display:flex;gap:10px;align-items:center;min-width:0}
+.row.rankrow .rowmain{flex:1 1 auto;min-width:0}
+.row.rankrow .rowmain .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.rankrow .rowmain .m,.row.rankrow .rowmain .mjt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.rankrow .rowright{flex:0 0 auto;text-align:right;min-width:56px}
+.row.rankrow .rowright .sc{line-height:1.15}
+
 .spkbox{margin-top:8px;margin-right:4px}
 .spkbox.sm{margin-top:4px;margin-right:0}
 .spkbox svg{max-width:100%}
@@ -543,6 +549,9 @@ polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);
 .expb.pri{background:#1B3F8F;color:#fff;border-color:#1B3F8F}
 .expb:active{opacity:.86}
 /* 排名/列表迷你走势：画线动画 */
+html.ios .row{content-visibility:visible!important;contain-intrinsic-size:auto!important}
+.chip{white-space:nowrap}
+html.ios polyline.spk{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important}
 polyline.spk{stroke-dasharray:1;stroke-dashoffset:1;animation:spkDraw 1.05s cubic-bezier(.4,.1,.2,1) .1s forwards}
 circle.spkd{opacity:0;animation:spkDot .35s ease 1.02s forwards}
 @keyframes spkDraw{to{stroke-dashoffset:0}}
@@ -1144,6 +1153,7 @@ circle.spkd{opacity:0;animation:spkDot .35s ease 1.02s forwards}
 })();
 
 </script>
+<script>(function(){try{var u=navigator.userAgent||'';if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.className+=' ios';}catch(e){}})();</script>
 </head>
 <body>
 
@@ -2483,12 +2493,15 @@ function rankRows(){
   if(!arr.length) return '<div class="empty">没有符合条件的院校</div>';
   return arr.map(function(x,i){
     var bcls=i===0?'rkbadge t1':i===1?'rkbadge t2':i===2?'rkbadge t3':(x.t==='民办'?'rkbadge mb':'rkbadge');
-    return '<div class="row" data-code="'+x.code+'" style="box-shadow:none;background:#fbfcff;margin-bottom:7px">'
+    return '<div class="row rankrow" data-code="'+x.code+'" style="box-shadow:none;background:#fbfcff;margin-bottom:7px">'
+      +'<div class="rowtop">'
       +'<div class="'+bcls+'">'+(i+1)+'</div>'
       +'<div class="rowmain"><div class="n">'+esc(x.name)+'<span class="tag '+(x.t==='公办'?'g':'m')+'">'+x.t+'</span></div>'
       +'<div class="m">'+x.gt+' 个专业组 · 排位 '+fmt(x.rank)+'</div></div>'
       +'<div class="rowright"><div class="sc" style="font-size:19px">'+x.min+'</div>'
-      +'<div class="spkbox sm">'+sparkFit(trend(x.code),54)+'</div></div>'
+      +'<div class="rk">最低投档分</div></div>'
+      +'</div>'
+      +'<div class="spkbox">'+sparkFit(trend(x.code),96)+'</div>'
     +'</div>';
   }).join('');
 }
