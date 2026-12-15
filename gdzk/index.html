@@ -536,7 +536,8 @@ body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!import
    * 留空 = 本机模式（账号只存这台手机，不联网）
    * 填服务器地址 = 云端模式（调 /api/reg、/api/auth、/api/me，账号在云库）
    */
-  var API_BASE = '';   // 例：'https://api.xinyu828.asia'
+  var API_BASE = 'https://gdzk-cloud.qx13715318557.workers.dev';
+  try { window.__GDZK_API = API_BASE; } catch (e) {}
   function post(path, body) {
     return fetch(API_BASE + path, {
       method: 'POST',
@@ -554,13 +555,6 @@ body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!import
   }
   function clearLogin() { try { localStorage.removeItem(TK); localStorage.removeItem(UK); } catch (e) {} }
 
-  function post(path, body) {
-    return fetch(path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body || {})
-    }).then(function (r) { return r.json(); });
-  }
 
   /* ---------------- 4. 样式 ---------------- */
   var CSS = ''
@@ -1015,6 +1009,24 @@ var DATA={"prov":{"2022":{"bk":260,"zk":100},"2023":{"bk":260,"zk":100},"2024":{
   }
   function cardMeta(code) { return null; }
 
+  /* 上报使用记录：谁用了哪张卡（存云端 usage.json，失败不影响激活） */
+  function reportUse(code) {
+    try {
+      if (typeof fetch !== 'function') return;
+      var api = window.__GDZK_API || 'https://gdzk-cloud.qx13715318557.workers.dev';
+      var tk = ''; try { tk = localStorage.getItem('gdzk_token') || ''; } catch (e) {}
+      var u = null; try { u = JSON.parse(localStorage.getItem('gdzk_user') || 'null'); } catch (e) {}
+      fetch(api + '/api/activate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          code: code, token: (tk === 'local' || tk === 'guest') ? '' : tk,
+          deviceId: ((navigator.userAgent || '') + '|web').slice(0, 60)
+        })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   function norm(s) { return String(s || '').toUpperCase().replace(/[^0-9A-Z]/g, ''); }
   function _get(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
   function _set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
@@ -1035,6 +1047,7 @@ var DATA={"prov":{"2022":{"bk":260,"zk":100},"2023":{"bk":260,"zk":100},"2024":{
       return { ok: false, reason: '这张卡还没登记到网页版。App「说明」页点「同步授权码到网页版」即可，或把卡密发给作者开通' };
     }
     _set(PRO_KEY, JSON.stringify({ h: h, at: Date.now(), src: 'code' }));
+    reportUse(n);
     return { ok: true, forever: true };
   }
   function clear() { _rm(PRO_KEY); _rm(TRIAL_KEY); }
@@ -2249,7 +2262,6 @@ function notifyUpdate(){
   setTimeout(function(){ if(d.parentNode) d.remove(); }, 8000);
 }
 function updCardHTML(){
-  if(!hasNative()) return '';   /* 网页版：没有安装包，不需要更新模块 */
   var cur=curVer(), latest=UPD.latest;
   var h='<div class="card" style="padding:14px"><div id="updbox"><h2 style="margin-bottom:4px">版本更新</h2>';
   h+='<div class="uvrow"><span class="muted">当前版本</span><b>v'+esc(cur)+'</b></div>';
@@ -2713,38 +2725,18 @@ function licClear(){
 
 /* 网页版入口 */
 function webEntryHTML(){
-  var pro=LIC.isPro();
-  var h='<div class="card"><h2>网页版（不用装 App）</h2><div class="note">'
+  return '<div class="card"><h2>网页版（不用装 App）</h2><div class="note">'
     +'手机浏览器打开 <b>xinyu828.asia</b> 就能用，界面和这里一样，数据和 App 同源更新。'
-    +'</div><div class="btnline"><button class="pri" onclick="webEntryTap(this,\'https://xinyu828.asia/\')">打开网页版</button></div>';
-  if(pro){
-    h+='<div class="btnline" style="margin-top:8px"><button onclick="syncLicToWeb()">同步授权码到网页版</button></div>'
-      +'<div class="muted" style="margin-top:6px;font-size:11.5px">点一下会带着你的授权码打开网页版，那边自动开通，不用再输一遍。</div>';
-  }
-  return h+'</div>';
-}
-function webEntryTap(btn,u){
-  var old=btn.textContent;
-  btn.textContent='正在打开…';
-  webEntryOpen(u);
-  setTimeout(function(){ btn.textContent=old; },1500);
-}
-function syncLicToWeb(){
-  var stt=LIC.status?LIC.status():null;
-  var code=(stt&&stt.code)||'';
-  if(!code){ toastMsg('没读到本机授权码，请在网页版手动输入'); return; }
-  webEntryOpen('https://xinyu828.asia/#lic='+encodeURIComponent(code));
+    +'</div><div class="btnline"><button class="pri" onclick="webEntryOpen(\'https://xinyu828.asia/\')">打开网页版</button></div></div>';
 }
 function webEntryOpen(u){
-  u=String(u||'');
-  if(!u) return;
-  /* 1) 原生直接调系统浏览器；2) 失败就 let WebView 自己拦（shouldOverrideUrlLoading 会转外部浏览器） */
-  try{ if(window.Android && typeof Android.openUrl==='function'){ Android.openUrl(u); return; } }catch(e){}
-  try{ location.href=u; }catch(e2){ try{ window.location=u; }catch(e3){} }
+  try{ if(window.Android && Android.openUrl){ Android.openUrl(u); return; } }catch(e){}
+  try{ window.open(u,'_blank'); return; }catch(e2){}
+  location.href=u;
 }
 
 function viewAbout(){
-  return (hasNative()?webEntryHTML():'')+updCardHTML()+licCardHTML()
+  return updCardHTML()+licCardHTML()
   +'<div class="card"><h2>数据来源</h2><div class="note">'
   +'<b>专科投档分</b>：广东省教育考试院历年《普通高校春季“3+证书”录取专科投档情况》官方公告表，2022–2026 共 5 年，合计 1819 条院校专业组记录。<br><br>'
   +'<b>本科录取分</b>：2026 年各院校录取最低分汇总 + 2022–2025 年本科院校录取分数线汇总（满分 450 的合成总分）。<br><br>'
@@ -3293,7 +3285,7 @@ if(upb) upb.onclick=function(){
 render();
 loadPay();
 updRender();
-setTimeout(function(){ if(hasNative() && !UPD.checked && !UPD.busy) checkUpdate(true); }, 1800);
+setTimeout(function(){ if(!UPD.checked && !UPD.busy) checkUpdate(true); }, 1800);
 })();
 /* 滚动时临时降级模糊，避免手机上滚动卡顿 */
 (function(){
