@@ -1785,7 +1785,7 @@ function scoreOfRank(y,rk){
 /* ---------- 迷你走势 ---------- */
 var SPC={};
 function sparkFit(vals,h,color,light){
-  /* 宽度自适应容器：viewBox 固定 300 宽，按容器等比放大，坐标轴与数值一起放大 */
+  /* 宽度自适应容器：viewBox 固定 300 宽，按容器等比放大；横轴逐年标注 22→26 */
   var W=300; h=h||76; color=color||'#8fb2ff';
   var ck='F|'+(vals||[]).join(',')+'|'+h+'|'+color;
   var hit=SPC[ck]; if(hit!==undefined) return hit;
@@ -1794,8 +1794,9 @@ function sparkFit(vals,h,color,light){
   if(nums.length<2){ SPC[ck]=''; return ''; }
   var lo=Math.min.apply(null,nums), hi=Math.max.apply(null,nums);
   var loD=lo, hiD=hi; if(hi===lo) hi=lo+1;
-  var ax=36, axR=W-14, ayTop=13, ayBot=h-19;
-  var step=(axR-ax)/Math.max(1,(vals.length-1));
+  var ax=38, axR=W-12, ayTop=24, ayBot=h-20;
+  var n=Math.max(1,(vals.length-1));
+  var step=(axR-ax)/n;
   var pts=[], dots='';
   (vals||[]).forEach(function(v,i){
     if(v==null) return;
@@ -1806,16 +1807,24 @@ function sparkFit(vals,h,color,light){
   var last=pts[pts.length-1].split(',');
   var yr=Y.slice().reverse();
   var mid=Math.round((hiD+loD)/2);
+  var xlab='';
+  yr.forEach(function(y,i){
+    if(i>=vals.length) return;
+    var x=ax+i*step;
+    var anc=i===0?'start':(i===vals.length-1?'end':'middle');
+    var dx=i===0?(-2):(i===vals.length-1?2:0);
+    xlab+='<text x="'+(x+dx).toFixed(1)+'" y="'+(h-5)+'" font-size="10.5" fill="#aab4c4" text-anchor="'+anc+'">'+y.slice(2)+'</text>';
+  });
   var out='<svg viewBox="0 0 '+W+' '+h+'" style="display:block;width:100%;height:auto;overflow:visible">'
+    +'<text x="2" y="12" font-size="10" fill="#c3ccdb">分数</text>'
+    +'<text x="'+(axR)+'" y="12" font-size="10" fill="#c3ccdb" text-anchor="end">年份 →</text>'
     +'<line x1="'+ax+'" y1="'+ayTop+'" x2="'+ax+'" y2="'+ayBot+'" stroke="#dfe6f2" stroke-width="1.2"/>'
     +'<line x1="'+ax+'" y1="'+ayBot+'" x2="'+axR+'" y2="'+ayBot+'" stroke="#dfe6f2" stroke-width="1.2"/>'
     +'<line x1="'+ax+'" y1="'+((ayTop+ayBot)/2)+'" x2="'+axR+'" y2="'+((ayTop+ayBot)/2)+'" stroke="#f0f3f9" stroke-width="1" stroke-dasharray="3 4"/>'
-    +'<text x="'+(ax-7)+'" y="'+(ayTop+4)+'" font-size="12" fill="#98a4b8" text-anchor="end">'+hiD+'</text>'
-    +'<text x="'+(ax-7)+'" y="'+(ayBot+4)+'" font-size="12" fill="#98a4b8" text-anchor="end">'+loD+'</text>'
-    +'<text x="'+(ax-7)+'" y="'+((ayTop+ayBot)/2+4)+'" font-size="10.5" fill="#c3ccdb" text-anchor="end">'+mid+'</text>'
-    +'<text x="'+ax+'" y="'+(h-4)+'" font-size="11.5" fill="#aab4c4">'+yr[0].slice(2)+' 年</text>'
-    +'<text x="'+axR+'" y="'+(h-4)+'" font-size="11.5" fill="#aab4c4" text-anchor="end">'+yr[yr.length-1].slice(2)+' 年</text>'
-    +'<text x="'+((ax+axR)/2)+'" y="'+(h-4)+'" font-size="10.5" fill="#c3ccdb" text-anchor="middle">最低投档分（纵轴）</text>'
+    +'<text x="'+(ax-7)+'" y="'+(ayTop+4)+'" font-size="11.5" fill="#98a4b8" text-anchor="end">'+hiD+'</text>'
+    +'<text x="'+(ax-7)+'" y="'+(ayBot+4)+'" font-size="11.5" fill="#98a4b8" text-anchor="end">'+loD+'</text>'
+    +'<text x="'+(ax-7)+'" y="'+((ayTop+ayBot)/2+4)+'" font-size="10" fill="#c3ccdb" text-anchor="end">'+mid+'</text>'
+    +xlab
     +'<polyline class="spk" pathLength="1" fill="none" stroke="'+color+'" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'
     +dots
     +'<circle class="spkd" cx="'+last[0]+'" cy="'+last[1]+'" r="4.2" fill="'+(light?'#8b6fd6':'#2f5cf6')+'"/></svg>';
