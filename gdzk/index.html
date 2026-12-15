@@ -1903,7 +1903,7 @@ function sec(key,color,title,arr,tip){
 function majLine(code){
   if(!dirActive() && !st.major) return '';
   var ms=majState(code);
-  if(ms==='noData') return '<div class="mjt nn">该校专业名单未收录，须查当年《专业目录》</div>';
+  if(ms==='noData') return '<div class="mjt nn">该校专业名单未收录，请查 '+st.year+' 年《专业目录》</div>';
   if(ms==='miss') return '<div class="mjt nn">名单中未见'+(dirActive()?esc(dirLabel())+'类':'该')+'专业（名单可能不全，需自行核实）</div>';
   var arr=st.major?[st.major]:(dirMajors(code)||[]);
   var show=arr.slice(0,3).join('、')+(arr.length>3?' 等 '+arr.length+' 个':'');
@@ -2019,7 +2019,7 @@ function planRowsHTML(D, mode, freeLimit){
       var mt=MT[x.code]||{};
       var majs=(MJ[x.code]||[]);
       var majTxt='';
-      if(!majs.length){ majTxt='<span class="pwarn">该校专业名单未收录，须查当年《专业目录》</span>'; }
+      if(!majs.length){ majTxt='<span class="pwarn">该校专业名单未收录，请查 '+st.year+' 年《专业目录》</span>'; }
       else{
         var dm=dirMajors(x.code)||[];
         majTxt='<span class="pmj">'+majs.map(esc).join(' · ')+'</span>';
@@ -2198,7 +2198,7 @@ function _wmFoot(cv){
     ng.fillStyle='#8a94a8';
     ng.font=Math.round(cv.width*0.026)+'px "PingFang SC","Microsoft YaHei",sans-serif';
     ng.textAlign='center';
-    ng.fillText('仅供参考 · 实际以当年《广东省普通高校春季高考统一招生专业目录》及院校公布为准',nc.width/2,cv.height+h*0.62,nc.width*0.94);
+    ng.fillText('仅供参考 · 详见 '+st.year+' 年《广东省普通高校春季高考统一招生专业目录》',nc.width/2,cv.height+h*0.62,nc.width*0.94);
     return nc;
   }catch(e){ return cv; }
 }
@@ -2853,7 +2853,7 @@ function viewData(){
    +'</div></div>';
 
   h+='<div class="card"><h2>分数 ↔ 排位 换算</h2>'
-   +'<div class="muted" style="margin-bottom:8px">按 '+st.year+' 年全部专业组投档数据拟合（当年的位次表）</div>'
+   +'<div class="muted" style="margin-bottom:8px">按 '+st.year+' 年全部专业组投档数据拟合（按 '+st.year+' 年一分一段表换算）</div>'
    +'<div class="searchbox" style="margin-top:0"><span class="si">分</span><input id="cvScore" type="text" inputmode="numeric" maxlength="3" placeholder="输入分数，查大致排位" value=""></div>'
    +'<div class="searchbox"><span class="si">#</span><input id="cvRank" type="text" inputmode="numeric" maxlength="6" placeholder="输入排位，查大致分数" value=""></div>'
    +'<div id="cvOut" style="margin-top:12px"></div>'
@@ -3655,9 +3655,9 @@ function gmLine(code,grp){
   var GN=yearGN()[code]||{}, GM=yearGM()[code]||{};
   var gn=GN[k], gm=GM[k];
   var SRC=yearGSRC()[code]||{}, src=String(SRC[k]||'');
-  if(!gn && (!gm||!gm.length)) return '<span class="pmj">该组专业明细暂未收录 · 以当年《招生专业目录》为准</span>';
+  if(!gn && (!gm||!gm.length)) return '<span class="pmj">该组专业明细暂未收录 · 请查看 '+st.year+' 年《招生专业目录》</span>';
   var pre = gn?('<b style="color:#2f5cf6">'+esc(gn)+'</b>'+(gm&&gm.length?'　':'') ) : '';
-  if(!gm||!gm.length){ return (pre||'') + '<span class="pmj">该组专业明细暂未收录 · 以当年《招生专业目录》为准</span>'; }
+  if(!gm||!gm.length){ return (pre||'') + '<span class="pmj">该组专业明细暂未收录 · 请查看 '+st.year+' 年《招生专业目录》</span>'; }
   var max=8;
   var t=gm.slice(0,max).map(esc).join('、');
   if(gm.length>max) t+=' 等 '+gm.length+' 个';
@@ -3716,7 +3716,7 @@ function openSchool(code, hl, from){
   h+='<table><tr>'+Y.slice().reverse().map(function(y){return '<th>'+y.slice(2)+'年</th>';}).join('')+'</tr><tr>'
     +tr.map(function(v){return '<td><b>'+(v==null?'—':v)+'</b></td>';}).join('')+'</tr></table>';
   h+='<div class="btnline"><button class="'+(faved?'':'pri')+'" data-favcode="'+code+'">'+(faved?'★ 已收藏':'☆ 收藏这所学校')+'</button></div>';
-  h+='<div class="note" style="margin-top:14px">最低分是该年该校<b>最低的一个专业组</b>，组内不同专业实际录取分可能更高；招生专业名单取自该校官方招生计划表，具体分到哪个组以当年《招生专业目录》为准。</div>';
+  h+='<div class="note" style="margin-top:14px">最低分是 '+st.year+' 年该校<b>最低的一个专业组</b>，组内不同专业实际录取分可能更高；招生专业名单取自该校官方招生计划表，具体分到哪个组，请查看 '+st.year+' 年《招生专业目录》。</div>';
   sheet.dataset.code=code; sheet.dataset.hl=(hl||''); sheet.dataset.from=(from||'');
   openSheet(h);
 }
