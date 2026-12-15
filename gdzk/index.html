@@ -38,6 +38,11 @@ header:after{
 }
 header>.wrap{position:relative;z-index:2}
 header h1{margin:0;font-size:19px;font-weight:800;letter-spacing:.4px}
+.row.rankrow{display:block;align-items:stretch}
+.row.rankrow .rowtop{display:flex;gap:12px;align-items:center}
+.spkbox{margin-top:8px;margin-right:4px}
+.spkbox.sm{margin-top:4px;margin-right:0}
+.spkbox svg{max-width:100%}
 header .sub{margin:3px 0 0;font-size:11.5px;opacity:.82;padding-right:104px;line-height:1.5}
 header h1{padding-right:96px}
 @media(max-width:390px){header h1{font-size:21px;padding-right:86px}header .sub{padding-right:92px}.gzgreet,.acgreet{font-size:10.5px}}
@@ -1760,6 +1765,43 @@ function scoreOfRank(y,rk){
 
 /* ---------- 迷你走势 ---------- */
 var SPC={};
+function sparkFit(vals,h,color,light){
+  /* 宽度自适应容器：viewBox 固定 300 宽，按容器等比放大，坐标轴与数值一起放大 */
+  var W=300; h=h||76; color=color||'#8fb2ff';
+  var ck='F|'+(vals||[]).join(',')+'|'+h+'|'+color;
+  var hit=SPC[ck]; if(hit!==undefined) return hit;
+  var nums=[];
+  (vals||[]).forEach(function(v){ if(v!=null) nums.push(v); });
+  if(nums.length<2){ SPC[ck]=''; return ''; }
+  var lo=Math.min.apply(null,nums), hi=Math.max.apply(null,nums);
+  var loD=lo, hiD=hi; if(hi===lo) hi=lo+1;
+  var ax=36, axR=W-14, ayTop=13, ayBot=h-19;
+  var step=(axR-ax)/Math.max(1,(vals.length-1));
+  var pts=[], dots='';
+  (vals||[]).forEach(function(v,i){
+    if(v==null) return;
+    var x=ax+i*step, y=ayBot-(v-lo)/(hi-lo)*(ayBot-ayTop);
+    pts.push(x.toFixed(1)+','+y.toFixed(1));
+    dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3" fill="'+(light?'#b9a6ef':'#2f5cf6')+'"/>';
+  });
+  var last=pts[pts.length-1].split(',');
+  var yr=Y.slice().reverse();
+  var mid=Math.round((hiD+loD)/2);
+  var out='<svg viewBox="0 0 '+W+' '+h+'" style="display:block;width:100%;height:auto;overflow:visible">'
+    +'<line x1="'+ax+'" y1="'+ayTop+'" x2="'+ax+'" y2="'+ayBot+'" stroke="#dfe6f2" stroke-width="1.2"/>'
+    +'<line x1="'+ax+'" y1="'+ayBot+'" x2="'+axR+'" y2="'+ayBot+'" stroke="#dfe6f2" stroke-width="1.2"/>'
+    +'<line x1="'+ax+'" y1="'+((ayTop+ayBot)/2)+'" x2="'+axR+'" y2="'+((ayTop+ayBot)/2)+'" stroke="#f0f3f9" stroke-width="1" stroke-dasharray="3 4"/>'
+    +'<text x="'+(ax-7)+'" y="'+(ayTop+4)+'" font-size="12" fill="#98a4b8" text-anchor="end">'+hiD+'</text>'
+    +'<text x="'+(ax-7)+'" y="'+(ayBot+4)+'" font-size="12" fill="#98a4b8" text-anchor="end">'+loD+'</text>'
+    +'<text x="'+(ax-7)+'" y="'+((ayTop+ayBot)/2+4)+'" font-size="10.5" fill="#c3ccdb" text-anchor="end">'+mid+'</text>'
+    +'<text x="'+ax+'" y="'+(h-4)+'" font-size="11.5" fill="#aab4c4">'+yr[0].slice(2)+' 年</text>'
+    +'<text x="'+axR+'" y="'+(h-4)+'" font-size="11.5" fill="#aab4c4" text-anchor="end">'+yr[yr.length-1].slice(2)+' 年</text>'
+    +'<text x="'+((ax+axR)/2)+'" y="'+(h-4)+'" font-size="10.5" fill="#c3ccdb" text-anchor="middle">最低投档分（纵轴）</text>'
+    +'<polyline class="spk" pathLength="1" fill="none" stroke="'+color+'" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'
+    +dots
+    +'<circle class="spkd" cx="'+last[0]+'" cy="'+last[1]+'" r="4.2" fill="'+(light?'#8b6fd6':'#2f5cf6')+'"/></svg>';
+  SPC[ck]=out; return out;
+}
 function spark(vals,w,h,color){
   var ck=(vals||[]).join(',')+'|'+(w||0)+'x'+(h||0);
   var hit=SPC[ck]; if(hit!==undefined) return hit;
@@ -1997,13 +2039,14 @@ function rowHTML(x, bl){
   dtxt=(d>0?('线高你 '+d+' 分'):(d<0?('线低你 '+(-d)+' 分'):'与你持平'));
   if((st.major||dirActive()) && x.noGrp && x.ms==='miss'){ dcls='none'; dtxt='该校该年无此大类'; }
   var faved=st.fav.indexOf(x.code)>=0;
-  return '<div class="row'+(bl?' blurme':'')+'" data-code="'+x.code+'" data-hl="'+(x.bg!=null?x.bg:'')+'">'
+  return '<div class="row rankrow'+(bl?' blurme':'')+'" data-code="'+x.code+'" data-hl="'+(x.bg!=null?x.bg:'')+'">'
+    +'<div class="rowtop">'
     +'<div class="rowmain">'
       +'<div class="n">'+esc(x.name)+'<span class="tag '+(x.t==='公办'?'g':'m')+'">'+x.t+'</span></div>'
       +'<div class="m">'+x.gt+' 个专业组 · 计划 '+x.plan+' 人'
         +(x.g2!=null?' · 其余组 '+x.g2+(x.gmax!=null&&x.gmax!==x.g2?('–'+x.gmax):'')+' 分':'')+'</div>'
       +majLine(x.code)
-      +'<div style="margin-top:5px">'+spark(trend(x.code),108,42)+'</div>'
+      +'<div class="spkbox">'+sparkFit(trend(x.code),96)+'</div>'
     +'</div>'
     +'<button class="star '+(faved?'on':'')+'" data-favcode="'+x.code+'">'+(faved?'★':'☆')+'</button>'
     +'<div class="rowright">'
@@ -2013,6 +2056,8 @@ function rowHTML(x, bl){
         : '<div class="sc">'+(x.bmin!=null?x.bmin:x.min)+'</div>'
           +'<div class="rk">'+(x.bg!=null?('组 '+x.bg+' · '):'')+'排位 '+fmt(x.brank!=null?x.brank:x.rank)+'</div>')
       +'<div class="dft '+dcls+'">'+dtxt+'</div></div>'
+  +'</div>'
+  +'<div class="spkbox" style="margin-right:44px">'+sparkFit(trend(x.code),96)+'</div>'
   +'</div>';
 }
 function bkComp(){
@@ -2434,7 +2479,7 @@ function rankRows(){
       +'<div class="rowmain"><div class="n">'+esc(x.name)+'<span class="tag '+(x.t==='公办'?'g':'m')+'">'+x.t+'</span></div>'
       +'<div class="m">'+x.gt+' 个专业组 · 排位 '+fmt(x.rank)+'</div></div>'
       +'<div class="rowright"><div class="sc" style="font-size:19px">'+x.min+'</div>'
-      +'<div style="margin-top:2px">'+spark(trend(x.code),92,34)+'</div></div>'
+      +'<div class="spkbox sm">'+sparkFit(trend(x.code),54)+'</div></div>'
     +'</div>';
   }).join('');
 }
@@ -2760,7 +2805,7 @@ function bkRowHTML(r,comp,noName){
   return '<div class="row" data-bk="'+esc(r.s)+'|'+esc(r.m)+'">'
     +'<div class="rowmain">'+(noName?'':'<div class="n">'+esc(r.s)+'<span class="tag '+(r.t==='公办'?'g':'m')+'">'+r.t+'</span></div>')
     +'<div class="m"'+(noName?' style="font-size:14px;font-weight:700;color:#1a2333;margin-top:0"':'')+'>'+esc(r.m)+'</div>'+tags
-    +'<div style="margin-top:5px">'+spark(r.y,100,38,'#c4b1f0')+'</div></div>'
+    +'<div class="spkbox">'+sparkFit(r.y,92,'#b39cf0',1)+'</div></div>'
     +'<div class="rowright"><div class="sc" style="color:#5a35b0">'+(r.v==null?'—':r.v)+'</div>'
     +'<div class="rk">合成总分</div><div class="dft '+dcls+'">'+dtxt+'</div></div>'
   +'</div>';
