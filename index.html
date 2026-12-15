@@ -765,10 +765,9 @@ body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!import
   }
 
   /* ---------------- 5.5 我的其他站点（只在「说明」页出现） ---------------- */
-  var SITES = [
-    { name: '新语小站', desc: 'xinyu828.asia', url: 'https://xinyu828.asia/' }
-  ];
+  var SITES = [];   /* 网页版就是本站，不再给自己导流 */
   function sitesHTML() {
+    if (!SITES.length) return '';
     var h = '<div id="gzSites"><div class="gzt">我的其他站点</div>';
     SITES.forEach(function (s) {
       h += '<a class="gza" href="' + s.url + '" target="_blank" rel="noopener">'
