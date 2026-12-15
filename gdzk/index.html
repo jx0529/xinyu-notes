@@ -1430,7 +1430,7 @@ window.CAMPUS = {
   },
   '13929': {
     bg: '13929_env.jpg',
-    photos: ['13929_dorm.jpg', '13929_dorm2.jpg'],
+    photos: [ { u: '13929_dorm.jpg', t: '' }, { u: '13929_dorm2.jpg', t: '' } ],
     env: [ { u: '13929_env.jpg', t: '科教城校区正门与中心景观' } ],
     dorm: '科教城校区（主校区）西区 8 栋公寓，六人间，桌柜一体式公寓床（上床下桌），每间配 2 个独立卫生间 + 独立淋浴房 + 阳台 + 空调 + 风扇 + 电梯，住宿费 1100 元/学年。海珠校区以 4–8 人间为主，部分楼栋为老楼；花都校区为四人间上床下桌、电热水器。',
     tags: ['6人间', '上床下桌', '空调', '双卫独浴', '阳台', '电梯', '公用洗衣机'],
@@ -1445,7 +1445,7 @@ window.CAMPUS = {
   },
   '13713': {
     bg: '13713_env.jpg',
-    photos: ['13713_dorm.jpg', '13713_dorm2.jpg'],
+    photos: [ { u: '13713_dorm.jpg', t: '' }, { u: '13713_dorm2.jpg', t: '' } ],
     env: [ { u: '13713_env.jpg', t: '学校正门' } ],
     dorm: '共 7 栋学生宿舍，四人间与六人间并存：男生 1 栋四人间、2/4/7 栋六人间；女生 3 栋四人间、5/6 栋六人间。四人间为上床下桌，六人间为两边床位（两人上铺、一人下铺）+ 一人一柜；全部宿舍装空调，6 栋有电梯，住宿费 1200 元/学年。',
     tags: ['4/6人间', '上床下桌', '空调', '阳台', '饮水机', '电梯'],
@@ -1460,7 +1460,7 @@ window.CAMPUS = {
   },
   '12327': {
     bg: '',
-    photos: ['12327_dorm.jpg'],
+    photos: [ { u: '12327_dorm.jpg', t: '' } ],
     env: [],
     dorm: '校内宿舍全部为四人间上床下桌，统一 1700 元/人·学年，每间配空调、风扇、独立卫生间和独立阳台，床尺寸约 190×90cm；两栋宿舍楼配公共洗衣机。',
     tags: ['4人间', '上床下桌', '空调', '独卫', '阳台'],
@@ -1475,7 +1475,7 @@ window.CAMPUS = {
   },
   '12040': {
     bg: '12040_env.jpg',
-    photos: ['12040_dorm.jpg', '12040_dorm2.jpg'],
+    photos: [ { u: '12040_dorm.jpg', t: '' }, { u: '12040_dorm2.jpg', t: '' } ],
     env: [ { u: '12040_env.jpg', t: '花都赤坭校区校园' } ],
     dorm: '三个校区差异很大：花都赤坭校区（新校区，18 栋宿舍）以四人间为主、少量三人套间，独立上床下桌；机场路校区 3/4/5 人间；白云机场校区以 6 人间为主、上下床。三个校区都有空调、风扇、独立卫生间和独立淋浴间，每间免费配一台饮水机（桶装水 6 元/桶）。赤坭住宿费 1200 元/学年，机场路与白云机场校区 750 元/学年。',
     tags: ['4/6人间', '上床下桌/上下床', '空调', '独卫独浴', '饮水机', '阳台'],
@@ -3657,8 +3657,8 @@ function campusBanner(code){
 function clbList(code){
   var c=campusOf(code); if(!c) return [];
   var arr=[];
-  (c.photos||[]).forEach(function(p){ arr.push({u:p.u,t:p.t||''}); });
-  (c.env||[]).forEach(function(p){ arr.push({u:p.u,t:p.t||''}); });
+  (c.photos||[]).forEach(function(p){ if(typeof p==='string'){ arr.push({u:p,t:''}); } else { arr.push({u:(p&&(p.u||p.f))||'',t:(p&&p.t)||''}); } });
+  (c.env||[]).forEach(function(p){ if(typeof p==='string'){ arr.push({u:p,t:''}); } else { arr.push({u:(p&&(p.u||p.f))||'',t:(p&&p.t)||''}); } });
   return arr;
 }
 function clbOpen(code, idx){
@@ -3768,8 +3768,10 @@ function campusHTML(code){
     var o=label?'<div class="ck" style="margin:12px 0 6px">'+label+'</div>':'';
     o+='<div class="cstrip">'+arr.map(function(p,i){
       var gi=(offset||0)+i;
-      return '<figure class="cph" onclick="clbOpen(\''+code+'\','+gi+')"><img src="'+(window.IMGBASE||'')+p.u+'" alt="" loading="lazy">'
-        +'<span class="czoom">⤢</span><figcaption>'+esc(p.t||'')+'</figcaption></figure>';
+      var pu=(typeof p==='string')?p:((p&&(p.u||p.f))||'');
+      var pt=(typeof p==='string')?'':((p&&p.t)||'');
+      return '<figure class="cph" onclick="clbOpen(\''+code+'\','+gi+')"><img src="'+(window.IMGBASE||'')+pu+'" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'">'
+        +'<span class="czoom">⤢</span><figcaption>'+esc(pt)+'</figcaption></figure>';
     }).join('')+'</div>';
     return o;
   }
