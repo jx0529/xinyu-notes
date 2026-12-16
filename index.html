@@ -444,7 +444,8 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 /* ---------- 免费版模糊 ---------- */
 .row.blurme{cursor:default}
 .row.blurme .rowmain,
-.row.blurme .rowright{
+.row.blurme .rowright,
+.row.blurme>.spkbox{
   filter:blur(3px);
   -webkit-filter:blur(3px);
   opacity:.7;
@@ -455,12 +456,14 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 }
 /* 滚动中临时关掉模糊滤镜并隐藏文字：手机上滚动不再掉帧，也看不到被遮内容 */
 body.scrolling .row.blurme .rowmain,
-body.scrolling .row.blurme .rowright{
+body.scrolling .row.blurme .rowright,
+body.scrolling .row.blurme>.spkbox{
   filter:none!important;
   -webkit-filter:none!important;
 }
 body.scrolling .row.blurme .rowmain *,
-body.scrolling .row.blurme .rowright *{visibility:hidden}
+body.scrolling .row.blurme .rowright *,
+body.scrolling .row.blurme>.spkbox svg{visibility:hidden}
 body.scrolling .mrow.blurme .nm,
 body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!important;visibility:hidden}
 .row.blurme .star{opacity:.25;pointer-events:none}
