@@ -3101,7 +3101,6 @@ function rowHTML(x, bl){
       +'<div class="m">'+x.gt+' 个专业组 · 计划 '+x.plan+' 人'
         +(x.g2!=null?' · 其余组 '+x.g2+(x.gmax!=null&&x.gmax!==x.g2?('–'+x.gmax):'')+' 分':'')+'</div>'
       +majLine(x.code)
-      +'<div class="spkbox">'+sparkFit(trend(x.code),96)+'</div>'
     +'</div>'
     +'<button class="star '+(faved?'on':'')+'" data-favcode="'+x.code+'">'+(faved?'★':'☆')+'</button>'
     +'<div class="rowright">'
@@ -3112,7 +3111,7 @@ function rowHTML(x, bl){
           +'<div class="rk">'+(x.bg!=null?('组 '+x.bg+' · '):'')+'排位 '+fmt(x.brank!=null?x.brank:x.rank)+'</div>')
       +'<div class="dft '+dcls+'">'+dtxt+'</div></div>'
   +'</div>'
-  +'<div class="spkbox" style="margin-right:44px">'+sparkFit(trend(x.code),96)+'</div>'
+  +'<div class="spkbox">'+sparkFit(trend(x.code),96)+'</div>'
   +'</div>';
 }
 function bkComp(){
