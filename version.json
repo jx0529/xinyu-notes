@@ -1,21 +1,21 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "7.30",
-  "versionCode": 94,
+  "versionName": "7.31",
+  "versionCode": 95,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
   "size": 402647,
   "updatedAt": "2026-12-16",
-  "note": "客服页加载不再被缓存，连不上可直接点重试并看到错误详情",
+  "note": "刷新授权加了备用线路，连不上会直接告诉你原因",
   "apkUrl": "https://xinyu828.asia/gdzk-score-latest.apk",
   "force": false,
   "forceBelow": 40,
   "changelog": [
-    "客服页强制不走缓存，改一处立刻生效",
-    "客服连不上时会显示错误码和原始返回，并提供「点这里重试」",
-    "云端客服存储已固定绑定，重发版本不会再冲掉",
-    "授权必须登录、一卡一号、免费 5 次记在云端"
+    "刷新授权：主线路不通自动换备用线路，三次都不通才算失败",
+    "连不上时弹窗写清原因，并给「再试一次」",
+    "登录状态失效（别的设备登录过）会直接提示重新登录，不再显示网络错误",
+    "客服页与授权都走同一套线路保障"
   ]
 }
