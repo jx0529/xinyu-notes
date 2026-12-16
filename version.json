@@ -1,23 +1,22 @@
 {
-  "name": "择校雷达",
-  "package": "com.gdzk.score",
-  "versionName": "1.1.1",
-  "versionCode": 109,
-  "minSdk": 21,
-  "targetSdk": 34,
-  "apk": "gdzk-score-latest.apk",
-  "size": 570724,
-  "updatedAt": "2026-12-16",
-  "note": "初中组匹配结果按分数从高到低排",
-  "apkUrl": "https://xinyu828.asia/gdzk-score-latest.apk",
-  "force": false,
-  "forceBelow": 40,
-  "changelog": [
-    "初中升高中 / 中职技校 的匹配结果改成「每档内按分数从高到低」排列，不再忽高忽低",
-    "中职统一按「最低专业分」（门槛）计算和排序，和详情里显示的专业分区间对得上",
-    "报考指引里的冲/稳/保顺序同步修正",
-    "输入分数后先按分数排，再套公办/民办筛选，筛选后的名单顺序依然是从高到低",
-    "新增「特邀码」：注册时或登录后填码，自动从卡池领一张卡并绑到账号，不用再手输卡密",
-    "一个特邀码就是一口卡池，管理系统里可批量放卡、按顺序发，同一张卡不会发给两个人"
-  ]
+ "name": "择校雷达",
+ "package": "com.gdzk.score",
+ "versionName": "1.2.8",
+ "versionCode": 126,
+ "minSdk": 21,
+ "targetSdk": 34,
+ "apk": "gdzk-score-latest.apk",
+ "size": 583012,
+ "updatedAt": "2026-12-16",
+ "note": "彻底关掉自动授权 + 卡片等宽",
+ "apkUrl": "https://xinyu828.asia/gdzk/gdzk-score-latest.apk",
+ "force": false,
+ "forceBelow": 40,
+ "changelog": [
+  "彻底关掉自动授权：点过「清除授权码」后，登录、启动、切前台、设备通道、云端同步都不会再把卡开回来，只有你点「刷新授权」或填特邀码才恢复",
+  "授权页会显示「已手动关闭自动授权」的提示，不会再出现莫名自己开通的情况",
+  "平板/电脑上说明页的卡片改成等宽等高的两列，特邀码卡片单独占一行，边缘对齐不再参差"
+ ],
+ "date": "2026-12-16",
+ "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk"
 }
