@@ -4975,7 +4975,7 @@ function animateCharts(){
 }
 function render(keepY){
   renderYears();
-  var _yb=document.getElementById('yrbar'); if(_yb) _yb.classList.toggle('hide', st.view==='about');
+  var _yb=document.getElementById('yrbar'); if(_yb) _yb.classList.toggle('hide', st.view==='about'||st.view==='data');
   var h='';
   if(st.view==='zk') h=viewZK();
   else if(st.view==='major') h=viewMajor();
