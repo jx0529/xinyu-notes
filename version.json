@@ -1,20 +1,21 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "7.32",
-  "versionCode": 96,
+  "versionName": "7.33",
+  "versionCode": 97,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
   "size": 402647,
   "updatedAt": "2026-12-16",
-  "note": "次数卡会把自己用了几次同步到云端，管理端能看剩余次数",
+  "note": "移除即锁、升级换卡自动提示，另有更新日志",
   "apkUrl": "https://xinyu828.asia/gdzk-score-latest.apk",
   "force": false,
   "forceBelow": 40,
   "changelog": [
-    "次数卡（限次/限时+限次）每用一次，把累计已用次数同步到云端",
-    "换手机、清数据后次数不会再“变回满格”",
-    "永久卡与限时卡不受影响"
+    "次数卡每用一次把累计已用次数同步到云端（换手机不会变回满格）",
+    "授权被管理员移除后，本机立刻回到免费版，不再显示已授权",
+    "授权升级换卡后自动提示新卡号",
+    "新增「更新日志」：更多页 → 更新卡片 → 更新日志"
   ]
 }
