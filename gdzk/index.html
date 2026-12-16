@@ -385,6 +385,7 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 .pvf-d{flex:none;border:1px solid #f2d4d4;background:#fff6f6;color:#c0392b;font-size:12px;font-weight:700;border-radius:9px;padding:7px 11px}
 .pvfnone{font-size:12px;color:#98a2b3;padding:12px 0}
 .pvtip{font-size:11px;color:#98a2b3;line-height:1.6;margin-top:8px}
+.pvtip .lnk{color:#2f5cf6;font-weight:700;text-decoration:underline}
 .phead{background:linear-gradient(135deg,#1B3F8F,#2f5cf6);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px}
 .phead1{font-size:18px;font-weight:800;letter-spacing:.3px}
 .phead2{font-size:11px;opacity:.86;margin-top:3px}
@@ -3437,20 +3438,23 @@ function openExportPreview(){
     return;
   }
   var A=appBridge();
-  var dirTxt=A?(appExportDir()||'还没选文件夹（点右边「选择」）'):(isMobileWeb()?'手机下载目录':'浏览器下载目录');
+  var dirTxt=A?(appExportDir()||'还没选文件夹（点右边「选择」）'):(isMobileWeb()?'系统打印 → 另存为 PDF':'浏览器下载目录');
   var h='<h3>导出前预览</h3>'
    +'<div class="pvnote">'+(A?'下面是导出的 A4 表格实际内容':'下面是导出内容预览')
      +'，共 <b>'+D.pick.length+'</b> 条志愿。'
      +(A?'看完没问题点底部「确认导出」。':(isMobileWeb()
-        ?'点底部「确认导出 PDF」，会在手机里生成真正的 PDF 文件并下载；要是浏览器拦了下载，可以用「系统打印」或「存成图片」。'
+        ?'看完没问题点底部「系统打印存 PDF」，在打印界面里选「另存为 PDF」就存进手机了。'
         :'看完没问题点底部「确认导出」，会直接下载 PDF 文件。'))+'</div>'
    +'<div class="pvbox" id="pvBox"><div class="pvfit" id="pvFit"><div class="pvscale" id="pvScale">'+planDocHTML(D)+'</div></div></div>'
    +'<div class="pvdir"><span class="dl">保存到</span><span class="dp" id="pvDirTxt">'+esc(dirTxt)+'</span>'
    +(A?'<span class="dx" data-pvdir="1">选择</span>':'')+'</div>'
    +'<div class="pvacts"><button class="expb" data-pvcancel="1">取消</button>'
    +(!A?'<button class="expb" data-pvimg="1">存成图片</button>':'')
-   +(!A?'<button class="expb" data-pvprint="1">系统打印</button>':'')
-   +'<button class="expb pri" data-pvgo="1">'+(A?'确认导出 PDF':(isMobileWeb()?'系统打印存 PDF':'确认导出 PDF'))+'</button></div>';
+   +((!A&&isMobileWeb())
+      ?'<button class="expb pri" data-pvprint="1">系统打印存 PDF</button>'
+      :'<button class="expb pri" data-pvgo="1">'+(A?'确认导出 PDF':'确认导出 PDF')+'</button>')
+   +'</div>'
+   +((!A&&isMobileWeb())?'<div class="pvtip">打印界面没弹出来？<span class="lnk" data-pvgo2="1">改用网页直接生成 PDF 文件</span></div>':'');
   if(A){
     h+='<div class="pvfl"><div class="pvft"><span>已导出的文件</span><span class="pvr" data-pvrefresh="1">刷新</span></div>'
       +'<div id="pvFiles"></div>'
@@ -3617,7 +3621,7 @@ function showPdfDone(n){
 function doExportPdf(){
   var D=planData(); if(!D) return;
   var A=appBridge();
-  if(!A && isMobileWeb()){ exportPdfMobile(); return; }
+  if(!A && isMobileWeb()){ printPdf(); return; }
   if(A && !appExportDir()){
     window.__pvPendingExport=true;
     setTimeout(function(){ window.__pvPendingExport=false; },15000);
@@ -5572,6 +5576,8 @@ sheet.addEventListener('click',function(e){
   if(pvop){ openPdfView(); return; }
   var pvpr=t.closest('[data-pvprint]');
   if(pvpr){ printPdf(); return; }
+  var pvgo2=t.closest('[data-pvgo2]');
+  if(pvgo2){ exportPdfMobile(); return; }
   var pvimg=t.closest('[data-pvimg]');
   if(pvimg){ genShotJpeg().then(showShot).catch(function(){ _pdfTip('生成失败，可试试系统打印'); }); return; }
   var pvgo=t.closest('[data-pvgo]');
