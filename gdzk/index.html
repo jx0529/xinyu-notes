@@ -1134,10 +1134,10 @@ circle.spkd{opacity:0;animation:spkDot .35s ease 1.02s forwards}
   }
 
   /* 登录后把云端绑定的卡密带过来（本机没激活时才拉） */
-  function syncLic(tk) {
+  function syncLic(tk, skipReport) {
     /* 本机已有授权：顺手把它绑到账号上，换设备时能带过去（不阻塞后面拉云端） */
     try {
-      var st0 = LIC.status();
+      var st0 = skipReport ? null : LIC.status();
       if (st0 && st0.active && st0.code) {
         post('/api/activate', { code: LIC.norm(st0.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60), from: 'web' }).catch(function () {});
       }
@@ -1205,20 +1205,20 @@ circle.spkd{opacity:0;animation:spkDot .35s ease 1.02s forwards}
         if (d.user.avatar !== undefined) u.avatar = d.user.avatar;
         try { localStorage.setItem(UK, JSON.stringify(u)); } catch (e) {}
         paintUser();
-        if (first) syncLic(tk);
+        syncLic(tk, !first);          /* 每次轮询都同步一次：管理员远程授权后 1 分钟内自动开通 */
         if (watchTimer) clearTimeout(watchTimer);
         watchTimer = setTimeout(function () {
           var cur = getToken();
           if (!cur || cur !== tk) return;
           checkSession(cur, false);
-        }, 120000);
+        }, 60000);
       })
       .catch(function () {
         if (watchTimer) clearTimeout(watchTimer);
         watchTimer = setTimeout(function () {
           var cur = getToken();
           if (cur && cur === tk) checkSession(cur, false);
-        }, 120000);
+        }, 60000);
       });
   }
 
