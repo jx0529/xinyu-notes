@@ -1,22 +1,21 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "7.12",
-  "versionCode": 76,
+  "versionName": "7.13",
+  "versionCode": 77,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
-  "size": 386201,
+  "size": 398551,
   "updatedAt": "2026-12-16",
-  "note": "导出改成先预览再导出；可选手机文件夹保存；已导出 PDF 列表可删除",
-  "apkUrl": "https://aka.doubaocdn.com/s/NgtDYaT6m9",
+  "note": "新增在线客服（文字/图片）；卡密被移除后提示联系管理员",
+  "apkUrl": "https://aka.doubaocdn.com/s/z9Ud3hrirj",
   "force": false,
   "forceBelow": 40,
   "changelog": [
-    "彻底修复首次进入报 ERR_FILE_NOT_FOUND：补丁切换时不再删掉正在显示的旧目录",
-    "补丁更新后直接载入新页面，不再 reload 已被替换的旧路径",
-    "首屏万一打不开会自动回退内置页面，并清掉坏补丁状态",
-    "预览页三个按钮：取消 / 存成图片 / 系统打印存 PDF",
-    "长图生成后先显示，长按即可存相册"
+    "新增在线客服：右下角「客服」按钮，可直接发文字和图片，管理员在卡密管理系统里回复",
+    "卡密被管理员移除后，打开软件会提示「卡密已被移除」并可一键联系管理员",
+    "聊天记录保存在本机，换页不丢",
+    "补丁更新后直接载入新页面，不再 reload 已被替换的旧路径"
   ]
 }
