@@ -1,22 +1,22 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "7.10",
-  "versionCode": 74,
+  "versionName": "7.11",
+  "versionCode": 75,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
   "size": 386201,
   "updatedAt": "2026-12-16",
   "note": "导出改成先预览再导出；可选手机文件夹保存；已导出 PDF 列表可删除",
-  "apkUrl": "https://aka.doubaocdn.com/s/8TgVd0DqcD",
+  "apkUrl": "https://aka.doubaocdn.com/s/VR29iI3MmV",
   "force": false,
   "forceBelow": 40,
   "changelog": [
-    "预览页只留三个按钮：取消 / 存成图片 / 系统打印存 PDF",
-    "手机导出 PDF 走系统打印「另存为 PDF」，打印没弹出来时有一键改网页生成的兜底",
-    "PDF 生成固定 A4 宽度，35 条志愿 4~5 页",
-    "长图生成后先显示，长按即可存相册",
-    "App 内可选文件夹保存、已导出列表可删除并同步删原文件"
+    "修复首次进入偶发显示 WebView 错误码页面：首屏打不开时自动回退内置页面",
+    "坏掉的补丁状态会自动清掉，不会每次都踩同一个坑",
+    "预览页三个按钮：取消 / 存成图片 / 系统打印存 PDF",
+    "手机导出 PDF 走系统打印，另有网页直接生成的兜底",
+    "长图生成后先显示，长按即可存相册"
   ]
 }
