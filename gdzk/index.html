@@ -354,6 +354,9 @@ header{position:relative}
 
 /* 打印 / 导出 PDF */
 #printview{display:none}
+/* 生成 PDF 时固定成 A4 内容宽度，避免手机窄视口把内容拉成长条、页数暴涨 */
+body.printing #printview{width:822px;box-sizing:border-box}
+body.printing #printview .pdoc{width:794px;max-width:794px}
 body.printing #app,body.printing #nav,body.printing #mask,body.printing #sheet,body.printing header{display:none!important}
 body.printing{background:#eef1f6}
 body.printing #printview{display:block;background:#fff;padding:14px}
@@ -428,6 +431,8 @@ body.printing #printview{display:block;background:#fff;padding:14px}
   #printview,#printview *{visibility:visible!important}
   #printview{position:absolute;left:0;top:0;width:100%;display:block!important;padding:0}
   @page{size:A4;margin:13mm}
+  body.printing #printview{width:auto}
+  body.printing #printview .pdoc{width:auto;max-width:100%}
   .pdoc{font-size:10.5px}
   .phead{padding:12px 14px}
   .ptab tr.prow{page-break-inside:avoid;break-inside:avoid}
@@ -3432,18 +3437,19 @@ function openExportPreview(){
     return;
   }
   var A=appBridge();
-  var dirTxt=A?(appExportDir()||'还没选文件夹（点右边「选择」）'):(isMobileWeb()?'手机自带打印 → 另存为 PDF':'浏览器下载目录');
+  var dirTxt=A?(appExportDir()||'还没选文件夹（点右边「选择」）'):(isMobileWeb()?'手机下载目录':'浏览器下载目录');
   var h='<h3>导出前预览</h3>'
    +'<div class="pvnote">'+(A?'下面是导出的 A4 表格实际内容':'下面是导出内容预览')
      +'，共 <b>'+D.pick.length+'</b> 条志愿。'
      +(A?'看完没问题点底部「确认导出」。':(isMobileWeb()
-        ?'手机浏览器不能直接生成 PDF，点底部按钮会打开手机自带的打印界面，在里面选「另存为 PDF」即可保存。'
+        ?'点底部「确认导出 PDF」，会在手机里生成真正的 PDF 文件并下载；要是浏览器拦了下载，可以用「系统打印」或「存成图片」。'
         :'看完没问题点底部「确认导出」，会直接下载 PDF 文件。'))+'</div>'
    +'<div class="pvbox" id="pvBox"><div class="pvfit" id="pvFit"><div class="pvscale" id="pvScale">'+planDocHTML(D)+'</div></div></div>'
    +'<div class="pvdir"><span class="dl">保存到</span><span class="dp" id="pvDirTxt">'+esc(dirTxt)+'</span>'
    +(A?'<span class="dx" data-pvdir="1">选择</span>':'')+'</div>'
    +'<div class="pvacts"><button class="expb" data-pvcancel="1">取消</button>'
    +(!A?'<button class="expb" data-pvimg="1">存成图片</button>':'')
+   +(!A?'<button class="expb" data-pvprint="1">系统打印</button>':'')
    +'<button class="expb pri" data-pvgo="1">'+(A?'确认导出 PDF':(isMobileWeb()?'系统打印存 PDF':'确认导出 PDF'))+'</button></div>';
   if(A){
     h+='<div class="pvfl"><div class="pvft"><span>已导出的文件</span><span class="pvr" data-pvrefresh="1">刷新</span></div>'
@@ -3528,10 +3534,90 @@ function printPdf(){
   },150);
   setTimeout(restore,25000);
 }
+function exportPdfMobile(){
+  var D=planData(); if(!D) return;
+  var el=document.getElementById('printview');
+  el.innerHTML=planDocHTML(D);
+  document.body.classList.add('printing');
+  _pdfTip('正在生成 PDF，约 10 秒，请别关页面…',true);
+  var title=shotTitle();
+  buildPdf(el.querySelector('.pdoc')).then(function(pdf){
+    var n=pdf.getNumberOfPages();
+    var data='';
+    try{ data=pdf.output('datauristring'); }catch(e){}
+    window.__lastPdf={data:data,name:title+'.pdf',pages:n};
+    window.__printDone();
+    showPdfDone(n);
+    setTimeout(tryDownloadPdf,260);
+  }).catch(function(){
+    window.__printDone();
+    _pdfTip('生成失败，可试「系统打印」或「存成图片」');
+  });
+}
+function tryDownloadPdf(){
+  var o=window.__lastPdf;
+  if(!o||!o.data){ _pdfTip('没有可下载的 PDF'); return; }
+  try{
+    var arr=o.data.split(','), b64=arr[arr.length-1];
+    var bin=atob(b64), u8=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([u8],{type:'application/pdf'}));
+    var a=document.createElement('a');
+    a.href=url; a.download=o.name; a.rel='noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} },12000);
+    _pdfTip('已生成 '+o.pages+' 页 PDF，请看浏览器下载列表');
+  }catch(e){
+    _pdfTip('这台浏览器不让网页下载文件，请用「系统打印」或「存成图片」');
+  }
+}
+function pdfParts(){
+  var o=window.__lastPdf;
+  if(!o||!o.data) return null;
+  try{
+    var arr=o.data.split(','), bin=atob(arr[arr.length-1]);
+    var u8=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+    return {o:o,u8:u8};
+  }catch(e){ return null; }
+}
+function sharePdf(){
+  var p2=pdfParts();
+  if(!p2){ _pdfTip('没有可分享的 PDF'); return; }
+  try{
+    var f=new File([p2.u8],p2.o.name,{type:'application/pdf'});
+    if(navigator.canShare && navigator.canShare({files:[f]})){
+      navigator.share({files:[f],title:p2.o.name});
+    }else{
+      _pdfTip('这台浏览器不支持分享，试试「保存 PDF 文件」');
+    }
+  }catch(e){ _pdfTip('分享失败，试试「保存 PDF 文件」'); }
+}
+function openPdfView(){
+  var p2=pdfParts();
+  if(!p2){ _pdfTip('没有可打开的 PDF'); return; }
+  try{
+    var url=URL.createObjectURL(new Blob([p2.u8],{type:'application/pdf'}));
+    window.open(url,'_blank');
+  }catch(e){ _pdfTip('打不开新窗口，试试「系统打印」'); }
+}
+function showPdfDone(n){
+  var o=window.__lastPdf||{};
+  var h='<h3>PDF 已生成</h3>'
+   +'<div class="note" style="line-height:1.8;margin-top:8px">共 <b>'+n+'</b> 页 A4 · <b>'+esc(o.name||'')+'</b><br>'
+   +'手机浏览器拦网页存文件是常事，下面四条路总有一条能成。</div>'
+   +'<div class="pvacts"><button class="expb pri" data-shotdl2="1">保存 PDF 文件</button>'
+   +'<button class="expb" data-pvshare="1">分享保存</button></div>'
+   +'<div class="pvacts"><button class="expb" data-pvopen="1">浏览器打开</button>'
+   +'<button class="expb" data-pvprint="1">系统打印</button>'
+   +'<button class="expb" data-pvimg="1">存成图片</button></div>'
+   +'<div class="pvtip">① 保存后去通知栏/文件管理的 Download 里看；② 分享里选「保存到文件」最稳；③ 浏览器打开后右上角可以下载；④ 全不行就用「存成图片」长按保存。</div>';
+  openSheet(h);
+}
 function doExportPdf(){
   var D=planData(); if(!D) return;
   var A=appBridge();
-  if(!A && isMobileWeb()){ printPdf(); return; }
+  if(!A && isMobileWeb()){ exportPdfMobile(); return; }
   if(A && !appExportDir()){
     window.__pvPendingExport=true;
     setTimeout(function(){ window.__pvPendingExport=false; },15000);
@@ -5478,6 +5564,14 @@ sheet.addEventListener('click',function(e){
   }
   var shotdl=t.closest('[data-shotdl]');
   if(shotdl){ shotDownload(); return; }
+  var sdl2=t.closest('[data-shotdl2]');
+  if(sdl2){ tryDownloadPdf(); return; }
+  var pvsh=t.closest('[data-pvshare]');
+  if(pvsh){ sharePdf(); return; }
+  var pvop=t.closest('[data-pvopen]');
+  if(pvop){ openPdfView(); return; }
+  var pvpr=t.closest('[data-pvprint]');
+  if(pvpr){ printPdf(); return; }
   var pvimg=t.closest('[data-pvimg]');
   if(pvimg){ genShotJpeg().then(showShot).catch(function(){ _pdfTip('生成失败，可试试系统打印'); }); return; }
   var pvgo=t.closest('[data-pvgo]');
