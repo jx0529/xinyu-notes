@@ -1,21 +1,21 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "7.14",
-  "versionCode": 78,
+  "versionName": "7.15",
+  "versionCode": 79,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
   "size": 398551,
   "updatedAt": "2026-12-16",
-  "note": "远程授权后自动开通（1 分钟内）；图片在软件内直接查看",
-  "apkUrl": "https://aka.doubaocdn.com/s/z9Ud3hrirj",
+  "note": "远程授权免登录生效：绑定手机号即可自动开通",
+  "apkUrl": "https://xinyu828.asia/gdzk-score-latest.apk",
   "force": false,
   "forceBelow": 40,
   "changelog": [
-    "卡密被远程授权后自动开通，不用重装或重登，最多 1 分钟生效",
-    "图片在软件里直接放大查看，不再跳到浏览器",
-    "卡密被移除后打开软件会提示「卡密已被移除」，可一键联系客服",
-    "在线客服：文字与图片，右下角「客服」按钮进入"
+    "远程授权改了：没登录也能开通——「授权码」页新增“已购买但没生效？绑定手机号自助开通”",
+    "授权改为「账号 + 设备」双通道，管理员开通后最多 1 分钟自动生效",
+    "修复：授权过的卡被误标作废时自动恢复",
+    "卡密被移除时会提示并可一键联系客服"
   ]
 }
