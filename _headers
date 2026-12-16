@@ -24,3 +24,6 @@
 
 /gdzk/chat.html
   Cache-Control: no-store
+
+/gdzk/*
+  Cache-Control: no-store
