@@ -357,7 +357,28 @@ header{position:relative}
 body.printing #app,body.printing #nav,body.printing #mask,body.printing #sheet,body.printing header{display:none!important}
 body.printing{background:#eef1f6}
 body.printing #printview{display:block;background:#fff;padding:14px}
-#printview .pdoc{max-width:800px;margin:0 auto;color:#1a1f29;font-size:12px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printview .pdoc,.pvbox .pdoc{max-width:800px;margin:0 auto;color:#1a1f29;font-size:12px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* 导出前预览 */
+.pvnote{font-size:12px;color:#5a6b86;line-height:1.65;margin:6px 0 10px}
+.pvnote b{color:#1B3F8F}
+.pvbox{max-height:52vh;overflow:auto;background:#eef2fa;border:1px solid #e2e8f4;border-radius:12px;padding:8px;-webkit-overflow-scrolling:touch}
+.pvfit{position:relative;width:100%;overflow:hidden}
+.pvscale{width:800px;transform-origin:top left;background:#fff;box-shadow:0 2px 10px rgba(20,30,60,.10);border-radius:6px;overflow:hidden}
+.pvdir{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:11px 12px;background:#f7f9fd;border:1px solid #e6edf9;border-radius:11px;font-size:12.5px;line-height:1.5}
+.pvdir .dl{color:#8d97a9;flex:none}
+.pvdir .dp{flex:1;color:#22314e;font-weight:700;word-break:break-all}
+.pvdir .dx{flex:none;color:#2f5cf6;font-weight:700}
+.pvacts{display:flex;gap:9px;margin:12px 0 2px}
+.pvfl{margin-top:16px}
+.pvft{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:#5a6b86;margin-bottom:2px}
+.pvft .pvr{font-weight:600;color:#2f5cf6}
+.pvf{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1f4fa}
+.pvf-m{flex:1;min-width:0}
+.pvf-n{font-size:12.5px;color:#22314e;font-weight:600;word-break:break-all}
+.pvf-s{font-size:11px;color:#98a2b3;margin-top:2px}
+.pvf-d{flex:none;border:1px solid #f2d4d4;background:#fff6f6;color:#c0392b;font-size:12px;font-weight:700;border-radius:9px;padding:7px 11px}
+.pvfnone{font-size:12px;color:#98a2b3;padding:12px 0}
+.pvtip{font-size:11px;color:#98a2b3;line-height:1.6;margin-top:8px}
 .phead{background:linear-gradient(135deg,#1B3F8F,#2f5cf6);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px}
 .phead1{font-size:18px;font-weight:800;letter-spacing:.3px}
 .phead2{font-size:11px;opacity:.86;margin-top:3px}
@@ -3369,7 +3390,34 @@ function planDocHTML(D){
    +'</div>';
   return h;
 }
-function exportPlan(){
+/* ---------- 导出：先预览内容，确认后再导出 ---------- */
+function appBridge(){ try{ return (window.Android && window.Android.savePdf) ? window.Android : null; }catch(e){ return null; } }
+function appExportDir(){
+  var A=appBridge(); if(!A) return '浏览器下载目录';
+  var s=''; try{ s=A.exportDirLabel(); }catch(e){}
+  return s||'';
+}
+function fitPreview(){
+  var box=document.getElementById('pvBox'), fit=document.getElementById('pvFit'), sc=document.getElementById('pvScale');
+  if(!box||!sc||!fit) return;
+  var w=box.clientWidth-18;
+  var k=Math.max(0.2, Math.min(1, w/800));
+  sc.style.transform='scale('+k+')';
+  fit.style.height=Math.round(sc.offsetHeight*k)+'px';
+}
+function renderExportFiles(){
+  var box=document.getElementById('pvFiles'); if(!box) return;
+  var A=appBridge(); if(!A){ box.innerHTML=''; return; }
+  var arr=[];
+  try{ arr=JSON.parse(A.listExports()||'[]'); }catch(e){ arr=[]; }
+  if(!arr.length){ box.innerHTML='<div class="pvfnone">这个文件夹里还没有导出过 PDF</div>'; return; }
+  box.innerHTML=arr.map(function(f){
+    return '<div class="pvf"><div class="pvf-m"><div class="pvf-n">'+esc(f.n)+'</div>'
+      +'<div class="pvf-s">'+esc(f.s||'')+(f.t?' · '+esc(f.t):'')+'</div></div>'
+      +'<button class="pvf-d" data-pvdel="'+esc(f.n)+'">删除</button></div>';
+  }).join('');
+}
+function openExportPreview(){
   var D=planData();
   if(!D) return;
   if(!LIC.isPro()){
@@ -3377,19 +3425,101 @@ function exportPlan(){
       +'<button class="chip" data-golic="1" style="background:#1B3F8F;color:#fff;border-color:#1B3F8F">去输入授权码</button></div>');
     return;
   }
+  var A=appBridge();
+  var dirTxt=A?(appExportDir()||'还没选文件夹（点右边「选择」）'):'浏览器下载目录';
+  var h='<h3>导出前预览</h3>'
+   +'<div class="pvnote">下面是导出的 A4 表格实际内容，共 <b>'+D.pick.length+'</b> 条志愿。看完没问题点底部「确认导出」。</div>'
+   +'<div class="pvbox" id="pvBox"><div class="pvfit" id="pvFit"><div class="pvscale" id="pvScale">'+planDocHTML(D)+'</div></div></div>'
+   +'<div class="pvdir"><span class="dl">保存到</span><span class="dp" id="pvDirTxt">'+esc(dirTxt)+'</span>'
+   +(A?'<span class="dx" data-pvdir="1">选择</span>':'')+'</div>'
+   +'<div class="pvacts"><button class="expb" data-pvcancel="1">取消</button>'
+   +'<button class="expb pri" data-pvgo="1">确认导出 PDF</button></div>';
+  if(A){
+    h+='<div class="pvfl"><div class="pvft"><span>已导出的文件</span><span class="pvr" data-pvrefresh="1">刷新</span></div>'
+      +'<div id="pvFiles"></div>'
+      +'<div class="pvtip">列表直接读手机里的这个文件夹，你在系统「文件管理」里删掉的，这里刷新后也会同步消失；点「删除」会连手机里的原文件一起删。</div></div>';
+  }
+  openSheet(h);
+  setTimeout(fitPreview,60);
+  window.onresize=function(){ fitPreview(); };
+  if(A) renderExportFiles();
+}
+window.__onExportDir=function(label){
+  var e=document.getElementById('pvDirTxt'); if(e) e.textContent=label||'未选择';
+  toastMsg('保存位置：'+(label||'未选择'));
+  if(window.__pvPendingExport){ window.__pvPendingExport=false; setTimeout(doExportPdf,220); }
+};
+function buildPdf(el){
+  return ensurePdfLibs().then(function(){
+    return html2canvas(el,{scale:1.8,backgroundColor:'#ffffff',useCORS:true,logging:false});
+  }).then(function(canvas){
+    _wm(canvas);
+    var JsPDF=window.jspdf.jsPDF;
+    var pdf=new JsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
+    var PW=210,PH=297,M=10,CW=PW-M*2,CH=PH-M*2;
+    var mmPerPx=CW/canvas.width;
+    var pagePx=Math.floor(CH/mmPerPx);
+    var ratio=canvas.height/(el.offsetHeight||canvas.height);
+    var bounds=[], nodes=el.querySelectorAll('tr.prow,tr.pgap,tr.pth,.pnote,.pfoot');
+    for(var i=0;i<nodes.length;i++) bounds.push(Math.round((nodes[i].offsetTop+nodes[i].offsetHeight)*ratio));
+    bounds.sort(function(a,b){return a-b;});
+    function snap(target,minY){
+      var best=0;
+      for(var i=0;i<bounds.length;i++){ var b=bounds[i]; if(b>target) break; if(b>minY+pagePx*0.55) best=b; }
+      return best||target;
+    }
+    var y=0,first=true,guard=0;
+    while(y<canvas.height-2 && guard++<40){
+      var end=Math.min(y+pagePx,canvas.height);
+      if(end<canvas.height) end=snap(end,y);
+      var hh=end-y;
+      var cv=document.createElement('canvas');
+      cv.width=canvas.width; cv.height=hh;
+      cv.getContext('2d').drawImage(canvas,0,y,canvas.width,hh,0,0,canvas.width,hh);
+      if(!first) pdf.addPage();
+      pdf.addImage(cv.toDataURL('image/jpeg',0.88),'JPEG',M,M,CW,hh*mmPerPx,undefined,'FAST');
+      first=false; y=end;
+    }
+    var n=pdf.getNumberOfPages();
+    for(var p=1;p<=n;p++){ pdf.setPage(p); pdf.setFontSize(8); pdf.setTextColor(150); pdf.text(p+' / '+n,PW/2,PH-4,{align:'center'}); }
+    return pdf;
+  });
+}
+function doExportPdf(){
+  var D=planData(); if(!D) return;
+  var A=appBridge();
+  if(A && !appExportDir()){
+    window.__pvPendingExport=true;
+    setTimeout(function(){ window.__pvPendingExport=false; },15000);
+    try{ A.pickExportDir(); }catch(e){}
+    toastMsg('先选一个保存文件夹，选好就自动导出');
+    return;
+  }
+  var title=('广东3+证书-'+st.year+'-'+(st.major||dirLabel()||'全部专业')+'-'+cityLabel()+'-报考指引').replace(/[\\\/:*?"<>|\s]/g,'');
   var el=document.getElementById('printview');
   el.innerHTML=planDocHTML(D);
   document.body.classList.add('printing');
-  var title=('广东3+证书-'+st.year+'-'+(st.major||dirLabel()||'全部专业')+'-'+cityLabel()+'-报考指引').replace(/[\\\/:*?"<>|\s]/g,'');
-  try{
-    if(window.Android && window.Android.printPage){
-      window.Android.printPage(title);
+  _pdfTip('正在生成 PDF…',true);
+  buildPdf(el.querySelector('.pdoc')).then(function(pdf){
+    if(A){
+      var data=pdf.output('datauristring');
+      var b64=data.substring(data.indexOf(',')+1);
+      var r='err';
+      try{ r=A.savePdf(title+'.pdf', b64); }catch(e){ r='err:'+e; }
+      window.__printDone();
+      if(r && r.indexOf('ok')===0){ _pdfTip('已导出：'+title+'.pdf'); renderExportFiles(); }
+      else{ _pdfTip('导出失败：'+(r||'未知错误')); }
     }else{
-      // 网页版：前端直接生成 PDF 文件并下载
-      webExportPdf(title);
+      pdf.save(title+'.pdf');
+      window.__printDone();
+      _pdfTip('PDF 已下载（'+pdf.getNumberOfPages()+' 页）');
     }
-  }catch(e){}
+  }).catch(function(){
+    window.__printDone();
+    _pdfTip('生成失败，可试试浏览器「打印 → 另存为 PDF」');
+  });
 }
+function exportPlan(){ openExportPreview(); }
 
 /* ---------- 水印 / 长图 ---------- */
 function _wm(cv){
@@ -3475,8 +3605,9 @@ var _pdfLibs=null;
 function ensurePdfLibs(){
   if(window.html2canvas && window.jspdf) return Promise.resolve();
   if(_pdfLibs) return _pdfLibs;
-  _pdfLibs=_ldjs('https://xinyu828.asia/lib/html2canvas.min.js')
-    .then(function(){ return _ldjs('https://xinyu828.asia/lib/jspdf.umd.min.js'); })
+  var _lb=(window.Android?'file:///android_asset/lib/':'https://xinyu828.asia/lib/');
+  _pdfLibs=_ldjs(_lb+'html2canvas.min.js')
+    .then(function(){ return _ldjs(_lb+'jspdf.umd.min.js'); })
     .catch(function(e){ _pdfLibs=null; throw e; });
   return _pdfLibs;
 }
@@ -5266,6 +5397,27 @@ sheet.addEventListener('click',function(e){
   if(scx){
     if(scx.closest('.blurme')){ toastMsg('免费版每组只见前 3 条，输入授权码解锁全部'); return; }
     scx.parentNode.classList.toggle('open'); return;
+  }
+  var pvgo=t.closest('[data-pvgo]');
+  if(pvgo){ doExportPdf(); return; }
+  var pvc=t.closest('[data-pvcancel]');
+  if(pvc){ closeSheet(); return; }
+  var pvdir=t.closest('[data-pvdir]');
+  if(pvdir){ var _A=appBridge(); if(_A){ try{ _A.pickExportDir(); }catch(e){} } else { toastMsg('网页版保存到浏览器下载目录'); } return; }
+  var pvrf=t.closest('[data-pvrefresh]');
+  if(pvrf){ renderExportFiles(); fitPreview(); toastMsg('已刷新'); return; }
+  var pvdl=t.closest('[data-pvdel]');
+  if(pvdl){
+    var _nm=pvdl.dataset.pvdel;
+    if(!pvdl.dataset.armed){
+      pvdl.dataset.armed='1'; pvdl.textContent='确认删除？';
+      setTimeout(function(){ try{ pvdl.dataset.armed=''; pvdl.textContent='删除'; }catch(e){} },4000);
+      return;
+    }
+    var _B=appBridge(), _rr='err';
+    if(_B){ try{ _rr=_B.deleteExport(_nm); }catch(e){} }
+    toastMsg(_rr==='ok'?'已删除，手机存储里的文件也删掉了':'删除失败');
+    renderExportFiles(); return;
   }
   var cp1=t.closest('[data-copy]');
   if(cp1){ copyText(cp1.dataset.copy); return; }

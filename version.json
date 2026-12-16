@@ -1,22 +1,22 @@
 {
- "name": "广东3+证书分数线定位",
- "package": "com.gdzk.score",
- "versionName": "7.9",
- "versionCode": 73,
- "minSdk": 21,
- "targetSdk": 34,
- "apk": "gdzk-score-latest.apk",
- "size": 209925,
- "updatedAt": "2026-12-16",
- "note": "补丁下载完即刻热重载，界面当场生效",
- "apkUrl": "https://aka.doubaocdn.com/s/ivVU7rBNIw",
- "force": false,
- "forceBelow": 40,
- "changelog": [
-  "补丁下载完立即热重载：不用重启 App，界面当场变新（此前要下次打开才生效）",
-  "说明页点「检查界面更新」后，若已下载但界面还是旧的一版，会立刻重载并提示",
-  "校情档案补齐至全部 98 所院校（宿舍房型与收费、空调、独卫、网络、门禁、水电额度）",
-  "年份切换条从顶部固定区移到内容区，随页面滚动；「说明」页不再显示",
-  "底部导航由 6 个精简为 3 个：定位 / 院校（排名·专业·本科）/ 更多（数据·说明）"
- ]
+  "name": "广东3+证书分数线定位",
+  "package": "com.gdzk.score",
+  "versionName": "7.10",
+  "versionCode": 74,
+  "minSdk": 21,
+  "targetSdk": 34,
+  "apk": "gdzk-score-latest.apk",
+  "size": 382105,
+  "updatedAt": "2026-12-16",
+  "note": "导出改成先预览再导出；可选手机文件夹保存；已导出 PDF 列表可删除",
+  "apkUrl": "https://aka.doubaocdn.com/s/SIilVXY3sd",
+  "force": false,
+  "forceBelow": 40,
+  "changelog": [
+    "点击「导出 A4 PDF」先看预览，确认后再生成文件",
+    "可选手机里的任意文件夹保存（系统目录选择器），记住上次选择",
+    "预览页列出该文件夹已导出的 PDF，可删除，且会连手机里的原文件一起删",
+    "在系统文件管理里删掉的，列表刷新后同步消失",
+    "导出在本地完成，不经过系统打印，文件名沿用「广东3+证书-2026-…-报考指引」"
+  ]
 }
