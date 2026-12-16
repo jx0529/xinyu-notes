@@ -3391,6 +3391,9 @@ function planDocHTML(D){
   return h;
 }
 /* ---------- 导出：先预览内容，确认后再导出 ---------- */
+function isMobileWeb(){
+  try{ return !appBridge() && /Android|iPhone|iPad|iPod|Mobile|HarmonyOS|MicroMessenger|UCBrowser|MiuiBrowser/i.test(navigator.userAgent||''); }catch(e){ return false; }
+}
 function appBridge(){ try{ return (window.Android && window.Android.savePdf) ? window.Android : null; }catch(e){ return null; } }
 function appExportDir(){
   var A=appBridge(); if(!A) return '浏览器下载目录';
@@ -3426,14 +3429,18 @@ function openExportPreview(){
     return;
   }
   var A=appBridge();
-  var dirTxt=A?(appExportDir()||'还没选文件夹（点右边「选择」）'):'浏览器下载目录';
+  var dirTxt=A?(appExportDir()||'还没选文件夹（点右边「选择」）'):(isMobileWeb()?'手机自带打印 → 另存为 PDF':'浏览器下载目录');
   var h='<h3>导出前预览</h3>'
-   +'<div class="pvnote">下面是导出的 A4 表格实际内容，共 <b>'+D.pick.length+'</b> 条志愿。看完没问题点底部「确认导出」。</div>'
+   +'<div class="pvnote">'+(A?'下面是导出的 A4 表格实际内容':'下面是导出内容预览')
+     +'，共 <b>'+D.pick.length+'</b> 条志愿。'
+     +(A?'看完没问题点底部「确认导出」。':(isMobileWeb()
+        ?'手机浏览器不能直接生成 PDF，点底部按钮会打开手机自带的打印界面，在里面选「另存为 PDF」即可保存。'
+        :'看完没问题点底部「确认导出」，会直接下载 PDF 文件。'))+'</div>'
    +'<div class="pvbox" id="pvBox"><div class="pvfit" id="pvFit"><div class="pvscale" id="pvScale">'+planDocHTML(D)+'</div></div></div>'
    +'<div class="pvdir"><span class="dl">保存到</span><span class="dp" id="pvDirTxt">'+esc(dirTxt)+'</span>'
    +(A?'<span class="dx" data-pvdir="1">选择</span>':'')+'</div>'
    +'<div class="pvacts"><button class="expb" data-pvcancel="1">取消</button>'
-   +'<button class="expb pri" data-pvgo="1">确认导出 PDF</button></div>';
+   +'<button class="expb pri" data-pvgo="1">'+(A?'确认导出 PDF':(isMobileWeb()?'调起系统打印（存为 PDF）':'确认导出 PDF'))+'</button></div>';
   if(A){
     h+='<div class="pvfl"><div class="pvft"><span>已导出的文件</span><span class="pvr" data-pvrefresh="1">刷新</span></div>'
       +'<div id="pvFiles"></div>'
@@ -3485,9 +3492,33 @@ function buildPdf(el){
     return pdf;
   });
 }
+function printPdf(){
+  var D=planData(); if(!D) return;
+  var title=('广东3+证书-'+st.year+'-'+(st.major||dirLabel()||'全部专业')+'-'+cityLabel()+'-报考指引').replace(/[\\\/:*?"<>|\s]/g,'');
+  var el=document.getElementById('printview');
+  el.innerHTML=planDocHTML(D);
+  document.body.classList.add('printing');
+  var rawTitle=document.title;
+  try{ document.title=title; }catch(e){}
+  window.__pvPrinting=true;
+  _pdfTip('正在调起打印…',true);
+  var restored=false;
+  function restore(){
+    if(restored) return; restored=true;
+    try{ document.title=rawTitle; }catch(e){}
+    window.__pvPrinting=false;
+    window.__printDone();
+  }
+  window.onafterprint=function(){ window.onafterprint=null; restore(); };
+  setTimeout(function(){
+    try{ window.print(); }catch(e){ restore(); }
+  },150);
+  setTimeout(restore,25000);
+}
 function doExportPdf(){
   var D=planData(); if(!D) return;
   var A=appBridge();
+  if(!A && isMobileWeb()){ printPdf(); return; }
   if(A && !appExportDir()){
     window.__pvPendingExport=true;
     setTimeout(function(){ window.__pvPendingExport=false; },15000);
