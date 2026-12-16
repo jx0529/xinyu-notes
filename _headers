@@ -15,3 +15,12 @@
 
 /metro/index.html
   Cache-Control: public, max-age=0, must-revalidate
+
+/gdzk/*.html
+  Cache-Control: no-store
+
+/chat.html
+  Cache-Control: no-store
+
+/gdzk/chat.html
+  Cache-Control: no-store

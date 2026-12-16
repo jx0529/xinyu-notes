@@ -1,21 +1,21 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "7.29",
-  "versionCode": 93,
+  "versionName": "7.30",
+  "versionCode": 94,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
   "size": 402647,
   "updatedAt": "2026-12-16",
-  "note": "客服页直连云端（fetch 优先），连不上会显示错误码便于定位",
+  "note": "客服页加载不再被缓存，连不上可直接点重试并看到错误详情",
   "apkUrl": "https://xinyu828.asia/gdzk-score-latest.apk",
   "force": false,
   "forceBelow": 40,
   "changelog": [
-    "修好客服页「连接失败」：改为直接请求云端接口，原生桥只作备份",
-    "客服连不上时会显示具体错误码，方便排查",
-    "云端客服存储已在部署脚本里固定绑定，重发版本不会再把它冲掉",
+    "客服页强制不走缓存，改一处立刻生效",
+    "客服连不上时会显示错误码和原始返回，并提供「点这里重试」",
+    "云端客服存储已固定绑定，重发版本不会再冲掉",
     "授权必须登录、一卡一号、免费 5 次记在云端"
   ]
 }
