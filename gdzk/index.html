@@ -975,6 +975,8 @@ body.printing #chatFab{display:none!important}
   .pdoc{max-width:800px;margin:0 auto}
 }
 @media(min-width:1200px){.wrap{max-width:1240px}nav{max-width:1240px;margin:0 auto}}
+.rowgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+@media(min-width:520px){.rowgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px}}
 </style>
 <script>(function(){var b=document.getElementById("chatFab");if(!b)return;b.style.display="inline-flex";b.addEventListener("click",function(){try{if(window.Android&&window.Android.openChatMsg){Android.openChatMsg("");return}}catch(e){}try{if(window.Android&&Android.openChat){Android.openChat();return}}catch(e){}try{if(window.__openChat){window.__openChat("");return}}catch(e){}})})();</script>
 
@@ -1355,7 +1357,7 @@ function invDo(mode,btn){var el=document.getElementById("invIn");var code=(el&&e
     try{render()}catch(e3){}
     try{toastMsg(q?"已排队，等前一张到期自动接上":(on?"已领取并启用":"已存入卡包，未启用"))}catch(e4){}
    }).catch(function(){if(btn){btn.disabled=false;btn.textContent=old}try{toastMsg("网络不通，稍后再试")}catch(e){}})}
-function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.52";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
+function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.53";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
 function webNotesHTML(l){
   var cl=(l&&l.webNotes)||[];
   if(!cl.length)return"";
