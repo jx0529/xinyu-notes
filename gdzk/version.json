@@ -20,10 +20,10 @@
  ],
  "date": "2026-12-16",
  "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
- "webVersion": "v2026.12.17.26",
+ "webVersion": "v2026.12.17.27",
  "webAt": "2026-12-17",
  "webNotes": [
-  "购买页标题跟随后台套餐名",
-  "后台改价即时生效（1.99/2.99/9.90/39.90）"
+  "后台可给每档指定出现阶段（所有阶段/首次/回购/老客）",
+  "后台可切换「全部档一起显示，不按阶段」"
  ]
 }

@@ -1087,7 +1087,8 @@ var PLANS=ALLPLANS.slice();
 var BUY={plan:"t1"};
 function paidCount(){var n=0;try{n=parseInt(localStorage.getItem("gdzk_paidn")||"0",10)||0}catch(e){}return n}
 function buyStage(){var n=paidCount();return n<=0?1:(n<3?2:3)}
-function plansOfStage(st){return ALLPLANS.filter(function(p){return p.stage===st})}
+var PLANMODE="stage";
+function plansOfStage(st){if(PLANMODE==="all")return ALLPLANS.slice();return ALLPLANS.filter(function(p){return Number(p.stage)===0||Number(p.stage)===st})}
 function planById(id){var r=null;ALLPLANS.forEach(function(p){if(p.id===id)r=p});return r}
 function priceStr(v){var n=Number(v)||0;return (Math.abs(n-Math.round(n))<0.001?String(Math.round(n)):n.toFixed(2))}
 function applyServerPlans(list){if(!list||!list.length)return;
@@ -1096,10 +1097,10 @@ function applyServerPlans(list){if(!list||!list.length)return;
       tag:(i===0?'首次体验':(i<3?'限时特惠':'超值加购')),
       label:(times>0?('查询 '+times+' 次 + 方案导出 '+times+' 次'):('有效 '+days+' 天')),
       desc:(times>1?('折合每次 ¥'+(amt/times).toFixed(2)):(i===0?'先试一轮，觉得好用再买':'快用完时最省的一档')),
-      stage:(i===0?1:(i<3?2:3))};});}
+      stage:(x.stage===undefined||x.stage===null||x.stage===''?(i===0?1:(i<3?2:3)):(Number(x.stage)||0))};});}
 function loadServerPlans(){return fetch(PAYAPI+"/api/plans",{cache:"no-store"}).then(function(r){return r.json()})
-  .then(function(d){if(d&&d.ok&&d.plans&&d.plans.length){applyServerPlans(d.plans);return true}return false}).catch(function(){return false})}
-function syncPlansForStage(){var stg=buyStage();var list=plansOfStage(stg);PLANS.length=0;list.forEach(function(p){PLANS.push(p)});
+  .then(function(d){if(d&&d.ok&&d.plans&&d.plans.length){PLANMODE=(d.mode==="all"?"all":"stage");applyServerPlans(d.plans);return true}return false}).catch(function(){return false})}
+function syncPlansForStage(){var stg=buyStage();var list=plansOfStage(stg);if(!list.length)list=ALLPLANS.slice();PLANS.length=0;list.forEach(function(p){PLANS.push(p)});
   var ok=false;list.forEach(function(p){if(p.id===BUY.plan)ok=true});if(!ok)BUY.plan=list[0].id;return stg}
 function syncPaidCount(){var ph=myPhone();if(!ph)return Promise.resolve(paidCount());
   return fetch(PAYAPI+"/api/mylast?uid="+encodeURIComponent(ph)).then(function(r){return r.json()}).then(function(d){
@@ -1219,7 +1220,7 @@ function invDo(mode,btn){var el=document.getElementById("invIn");var code=(el&&e
     try{render()}catch(e3){}
     try{toastMsg(q?"已排队，等前一张到期自动接上":(on?"已领取并启用":"已存入卡包，未启用"))}catch(e4){}
    }).catch(function(){if(btn){btn.disabled=false;btn.textContent=old}try{toastMsg("网络不通，稍后再试")}catch(e){}})}
-function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.26";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
+function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.27";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
 function webNotesHTML(l){
   var cl=(l&&l.webNotes)||[];
   if(!cl.length)return"";
