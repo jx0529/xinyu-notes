@@ -1,31 +1,29 @@
 {
-  "name": "择校雷达",
-  "package": "com.gdzk.score",
-  "versionName": "1.2.20",
-  "versionCode": 138,
-  "minSdk": 21,
-  "targetSdk": 34,
-  "apk": "gdzk-score-latest.apk",
-  "size": 595300,
-  "updatedAt": "2026-12-17",
-  "note": "客服按账号区分记录，登录凭证直传客服页",
-  "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.20.apk",
-  "force": false,
-  "forceBelow": 40,
-  "changelog": [
-    "客服只对登录用户开放",
-    "封禁账号可登录，但只能用客服申诉",
-    "客服记录按账号隔离，不再串上下文",
-    "修复已登录却提示「请先登录」"
-  ],
-  "date": "2026-12-17",
-  "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
-  "webVersion": "v2026.12.17.44",
-  "webAt": "2026-12-17",
-  "webNotes": [
-    "查完分先在本机记次数，跨天/用满/超 6 小时才写一次云端",
-    "免费额度写云端从「每次查询」降到「每人每天一两次」",
-    "付费限次卡仍每次云端扣，防改本地存储",
-    "额度和登录态的读取各加 10 分钟节流"
-  ]
+ "name": "择校雷达",
+ "package": "com.gdzk.score",
+ "versionName": "1.2.20",
+ "versionCode": 138,
+ "minSdk": 21,
+ "targetSdk": 34,
+ "apk": "gdzk-score-latest.apk",
+ "size": 595300,
+ "updatedAt": "2026-12-17",
+ "note": "客服按账号区分记录，登录凭证直传客服页",
+ "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.20.apk",
+ "force": false,
+ "forceBelow": 40,
+ "changelog": [
+  "客服只对登录用户开放",
+  "封禁账号可登录，但只能用客服申诉",
+  "客服记录按账号隔离，不再串上下文",
+  "修复已登录却提示「请先登录」"
+ ],
+ "date": "2026-12-17",
+ "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
+ "webVersion": "v2026.12.17.45",
+ "webAt": "2026-12-17",
+ "webNotes": [
+  "已激活也能继续买卡（续费/加次），不再弹「你已经激活」挡路",
+  "限次卡文案修正：显示剩余次数，不再显示「有效期至 限次 00:00」"
+ ]
 }
