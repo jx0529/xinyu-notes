@@ -1,22 +1,22 @@
 {
  "name": "择校雷达",
  "package": "com.gdzk.score",
- "versionName": "1.2.18",
- "versionCode": 136,
+ "versionName": "1.2.25",
+ "versionCode": 143,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
- "size": 587108,
+ "size": 599396,
  "updatedAt": "2026-12-17",
- "note": "特邀码可仅领取暂不启用；有效期精确到时分秒；同码一账号一张",
+ "note": "平板竖屏可用；本科列表平板三列、手机两列",
  "apkUrl": "https://api.xinyu828.asia/api/apk/latest",
  "force": false,
  "forceBelow": 40,
  "changelog": [
-  "App 选项卡改名「设置」",
-  "清除授权码彻底生效，不再被云端拉回",
-  "修复弹层里「支付宝付款」点了没反应",
-  "授权码卡片：购买入口改为胶囊按钮"
+  "平板打开 App 可竖屏使用",
+  "本科列表恢复三列（平板），手机两列",
+  "自动发货多档位与自选商品组合",
+  "订单退款显示「已同意·待统一退款」"
  ],
  "date": "2026-12-16"
 }
