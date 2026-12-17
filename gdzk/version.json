@@ -1,27 +1,29 @@
 {
  "name": "择校雷达",
  "package": "com.gdzk.score",
- "versionName": "1.2.21",
- "versionCode": 139,
+ "versionName": "1.2.22",
+ "versionCode": 140,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
- "size": 595300,
+ "size": 599396,
  "updatedAt": "2026-12-17",
- "note": "本科页改一行两个院校卡，公办民办都显示",
- "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.21.apk",
+ "note": "院校页可切本科院校；本科页瀑布流；院校详情开通后可见",
+ "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.22.apk",
  "force": false,
  "forceBelow": 40,
  "changelog": [
-  "本科招生专业页改为一行两个院校卡",
-  "本科页公办、民办院校分开显示，都完整保留"
+  "院校页新增「专科院校／本科院校」切换，本科院校与专科同一套列表",
+  "本科招生专业页改瀑布流，去掉大块空白",
+  "院校详情改为开通后可见"
  ],
  "date": "2026-12-17",
  "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
- "webVersion": "v2026.12.17.46",
+ "webVersion": "v2026.12.17.47",
  "webAt": "2026-12-17",
  "webNotes": [
-  "本科招生专业页一行两个院校卡",
-  "本科页公办、民办院校分区显示"
+  "院校页可切「专科院校／本科院校」，本科院校同款列表",
+  "本科招生专业页瀑布流排版",
+  "院校详情需开通后查看"
  ]
 }
