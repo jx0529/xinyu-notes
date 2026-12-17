@@ -1144,7 +1144,7 @@ function viewRank(){var h="";h+="<div class=\"card\" style=\"padding:13px 14px\"
     return"<div class=\"muted rkhead\" style=\"margin:0 2px 10px\">搜索「"+esc(st.q)+"」，命中 <b style=\"color:#2f5cf6\">"+hit+"</b> 所（模糊匹配，含简称/顺序包含）</div>"}
   return"<div class=\"muted rkhead\" style=\"margin:0 2px 10px\">"+st.year+" 年院校最低分排名 · 专科 "+all+" 所 + 本科 "+Object.keys((DATA&&DATA.bkschools)||{}).length+" 所混排</div>"}function rankRows(){
   var arr=[];
-  Object.keys(IX[st.year]).forEach(function(code){
+  if(st.level!=="bk") Object.keys(IX[st.year]).forEach(function(code){
     var sc=S[code]; if(!sc) return;
     if(st.nature!=="全部" && sc.t!==st.nature) return;
     var fs=st.q?fuzzyScore(sc.n,st.q):0;
@@ -1341,7 +1341,7 @@ function invDo(mode,btn){var el=document.getElementById("invIn");var code=(el&&e
     try{render()}catch(e3){}
     try{toastMsg(q?"已排队，等前一张到期自动接上":(on?"已领取并启用":"已存入卡包，未启用"))}catch(e4){}
    }).catch(function(){if(btn){btn.disabled=false;btn.textContent=old}try{toastMsg("网络不通，稍后再试")}catch(e){}})}
-function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.48";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
+function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.49";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
 function webNotesHTML(l){
   var cl=(l&&l.webNotes)||[];
   if(!cl.length)return"";
