@@ -19,7 +19,7 @@
  ],
  "date": "2026-12-16",
  "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
- "webVersion": "2026.12.18.0",
+ "webVersion": "2026.12.18.1",
  "webAt": "2026-12-17",
  "webNotes": [
   "新增版本守卫：打开旧页面时会自动在底部提示「网页已更新到 x」，点一下即刷新到新版",
