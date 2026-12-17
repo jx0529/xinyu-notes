@@ -216,7 +216,12 @@
 
   function pull(full) {
     var tk = token(), dv = devId();
-    if (!tk && !dv) { $('state').textContent = '请先登录后再联系客服'; return; }
+    /* 客服只对登录用户开放：没登录直接提示，连请求都不发 */
+    if (!tk || tk === 'guest' || tk === 'local') {
+      $('state').innerHTML = '客服需要登录后使用<br>'
+        + '<span style="font-size:12px;color:#8d99ad">请在主界面的「账号」里登录，再回来这里</span>';
+      return;
+    }
     var q = '?after=' + (full ? 0 : LAST) + '&t=' + Date.now();
     if (tk) q += '&token=' + encodeURIComponent(tk); else q += '&dev=' + encodeURIComponent(dv);
     req('GET', API + '/api/chat/history' + q, '', function (code, j) {
@@ -268,6 +273,11 @@
   }
 
   function send() {
+    var tk0 = token();
+    if (!tk0 || tk0 === 'guest' || tk0 === 'local') {
+      dlg('客服需要登录后才能发消息，请先在主界面「账号」里登录');
+      return;
+    }
     var inp = $('inp');
     var t = (inp.value || '').trim();
     if (!t) return;
