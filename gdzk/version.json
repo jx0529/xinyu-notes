@@ -1,29 +1,29 @@
 {
  "name": "择校雷达",
  "package": "com.gdzk.score",
- "versionName": "1.2.22",
- "versionCode": 140,
+ "versionName": "1.2.23",
+ "versionCode": 141,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 599396,
  "updatedAt": "2026-12-17",
- "note": "院校页可切本科院校；本科页瀑布流；院校详情开通后可见",
- "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.22.apk",
+ "note": "院校排名把本科混排进来，可区分本科/专科、按最低分/平均分/最高分排序，手机 1 列、平板电脑 2 列",
+ "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.23.apk",
  "force": false,
  "forceBelow": 40,
  "changelog": [
-  "院校页新增「专科院校／本科院校」切换，本科院校与专科同一套列表",
-  "本科招生专业页改瀑布流，去掉大块空白",
-  "院校详情改为开通后可见"
+  "院校排名把本科院校混入同一榜单，本科条目标「本科」、专科标「专科」",
+  "本科按合成总分、专科按最低投档分，支持最低分/平均分/最高分三档排序",
+  "筛选条分两行显示：全部院校/仅专科/仅本科 + 全部/公办/民办/收藏",
+  "手机一行 1 个、平板与电脑一行 2 个，卡片模板与专科完全一致"
  ],
  "date": "2026-12-17",
  "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
- "webVersion": "v2026.12.17.47",
+ "webVersion": "v2026.12.17.48",
  "webAt": "2026-12-17",
  "webNotes": [
-  "院校页可切「专科院校／本科院校」，本科院校同款列表",
-  "本科招生专业页瀑布流排版",
-  "院校详情需开通后查看"
+  "院校排名支持本科与专科混排、可分档排序",
+  "筛选条换行显示，民办/收藏不再被挤出屏幕"
  ]
 }
