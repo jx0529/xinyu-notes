@@ -1,24 +1,22 @@
 {
-  "name": "择校雷达",
-  "package": "com.gdzk.score",
-  "versionName": "1.2.13",
-  "versionCode": 131,
-  "minSdk": 21,
-  "targetSdk": 34,
-  "apk": "gdzk-score-latest.apk",
-  "size": 587108,
-  "updatedAt": "2026-12-17",
-  "note": "特邀码可仅领取暂不启用；有效期精确到时分秒；同码一账号一张",
-  "apkUrl": "https://api.xinyu828.asia/api/apk/latest",
-  "force": false,
-  "forceBelow": 40,
-  "changelog": [
-    "特邀码新增「仅领取，暂不启用」",
-    "有效期精确到时分秒（30 天=30×24 小时）",
-    "同码一账号一张，再领需管理员下发",
-    "未到期时新卡排队，到期自动接上",
-    "卡包显示卡型与特邀码来源，7 天内提醒",
-    "后台可按账号批量删除卡密"
-  ],
-  "date": "2026-12-16"
+ "name": "择校雷达",
+ "package": "com.gdzk.score",
+ "versionName": "1.2.18",
+ "versionCode": 136,
+ "minSdk": 21,
+ "targetSdk": 34,
+ "apk": "gdzk-score-latest.apk",
+ "size": 587108,
+ "updatedAt": "2026-12-17",
+ "note": "特邀码可仅领取暂不启用；有效期精确到时分秒；同码一账号一张",
+ "apkUrl": "https://api.xinyu828.asia/api/apk/latest",
+ "force": false,
+ "forceBelow": 40,
+ "changelog": [
+  "App 选项卡改名「设置」",
+  "清除授权码彻底生效，不再被云端拉回",
+  "修复弹层里「支付宝付款」点了没反应",
+  "授权码卡片：购买入口改为胶囊按钮"
+ ],
+ "date": "2026-12-16"
 }
