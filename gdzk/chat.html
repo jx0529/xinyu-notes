@@ -92,6 +92,7 @@
         return;
       }
     } catch (e) {}
+    try { if (window.parent && window.parent !== window) { var pd2 = window.parent.document; var f2 = pd2.getElementById('__chatFrame') || pd2.getElementById('__webchat'); if (f2 && f2.parentNode) f2.parentNode.removeChild(f2); } } catch (e) {}
     location.href = '/gdzk/';
   }
   function loginGate(msg) {
@@ -295,6 +296,14 @@
 
   $('back').addEventListener('click', function () {
     try { if (window.CH && CH.close) { CH.close(); return; } } catch (e) {}
+    try {
+      if (window.parent && window.parent !== window) {
+        var pd = window.parent.document;
+        var f = pd.getElementById('__chatFrame') || pd.getElementById('__webchat');
+        if (f && f.parentNode) { f.parentNode.removeChild(f); return; }
+      }
+    } catch (e) {}
+    try { location.replace('/gdzk/'); return; } catch (e) {}
     try { history.back(); } catch (e) {}
   });
   $('state').addEventListener('click', function (e) {

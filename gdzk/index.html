@@ -1253,9 +1253,9 @@ var PAYAPI="https://pay.xinyu828.asia",PAY_TIMER=null;
 function myPhone(){var ph="";try{var u=JSON.parse(localStorage.getItem("gdzk_user")||"null");ph=(u&&u.phone)||""}catch(e){}if(!/^1[3-9]\d{9}$/.test(String(ph))){try{ph=localStorage.getItem("gdzk_claim_phone")||""}catch(e){}}return /^1[3-9]\d{9}$/.test(String(ph))?String(ph):""}
 function payStop(){if(PAY_TIMER){clearInterval(PAY_TIMER);PAY_TIMER=null}}
 function payStartOnline(){var ph=myPhone();if(!ph){openSheet("<h3>先登录账号</h3><div class=\"note\" style=\"margin-top:10px\">付款要绑定手机号才能自动发卡。登录后再点一次。</div><div class=\"btnline\"><button class=\"pri\" data-gologin=\"1\">去登录</button></div>");return}var cur=null;PLANS.forEach(function(q){if(q.id===BUY.plan)cur=q});if(!cur)return;toastMsg("正在创建订单…");fetch(PAYAPI+"/api/create",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({amount:String(cur.price),subject:"择校雷达 "+cur.label,channel:"alipay",uid:ph,plan:cur.id,return_url:location.origin+location.pathname.replace(/[^/]*$/,"")+"?paid=1"})}).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok){toastMsg((d&&d.msg)||"下单失败");return}BUY.no=d.no;try{localStorage.setItem("gdzk_payno",d.no);localStorage.setItem("gdzk_payph",ph)}catch(e){}var url=d.pay_url||(PAYAPI+"/pay?no="+encodeURIComponent(d.no));openSheet("<h3>去支付宝付款 ¥"+cur.price+"</h3><div class=\"note\" style=\"margin-top:10px;line-height:1.9\">订单号：<b>"+esc(d.no||"")+"</b><br>付完自动出卡密，别关这个页面。</div><div class=\"buyrow\" style=\"margin-top:12px\"><button class=\"buybtn ali\" data-openpay=\""+esc(url)+"\">打开支付宝收银台</button></div><div class=\"note\" style=\"margin-top:10px;font-size:12.5px\">没自动跳转就点上面按钮。付完回到这里会自动出卡。</div>");try{window.open(url,"_blank")}catch(e){}payPoll(d.no,ph,cur.name)}).catch(function(){toastMsg("网络不太好，再试一次")})}
-function payPoll(no,ph,pn){payStop();if(!no)return;var n=0;PAY_TIMER=setInterval(function(){n++;if(n>100){payStop();return}fetch(PAYAPI+"/api/status?no="+encodeURIComponent(no)+"&uid="+encodeURIComponent(ph||"")).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok||!d.order)return;var o=d.order;if(o.status==="paid"){payStop();if(o.card)payGranted(o.card,pn);else openSheet("<h3>已付款</h3><div class=\"note\" style=\"margin-top:10px\">卡密稍后到账，1 分钟还没出就点「我付过了，查询卡密」。</div>")}}).catch(function(){})},3000)}
+function payPoll(no,ph,pn){payStop();if(!no)return;var n=0;PAY_TIMER=setInterval(function(){n++;if(n>100){payStop();return}fetch(PAYAPI+"/api/status?no="+encodeURIComponent(no)+"&uid="+encodeURIComponent(ph||"")).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok||!d.order)return;var o=d.order;if(o.status==="paid"&&!(o.refund&&o.refund.st)&&!o.rr){payStop();if(o.card)payGranted(o.card,pn);else openSheet("<h3>已付款</h3><div class=\"note\" style=\"margin-top:10px\">卡密稍后到账，1 分钟还没出就点「我付过了，查询卡密」。</div>")}}).catch(function(){})},3000)}
 function payGranted(code,pn){try{localStorage.setItem("gdzk_paidn",String(paidCount()+1))}catch(e){}var r=null;try{r=LIC.activate(code)}catch(e){}try{localStorage.removeItem("gdzk_payno")}catch(e){}try{render()}catch(e){}openSheet("<h3>🎉 支付成功</h3><div class=\"note\" style=\"margin-top:12px;line-height:1.9\">"+(pn?"套餐：<b>"+esc(pn)+"</b><br>":"")+(r&&r.ok?(r.forever?"有效期：<b>永久</b>":"有效期至：<b>"+r.exp+" 00:00</b>"):"卡密已到账，请手动激活")+"<br><br>你的授权码（截图保存）：<br><b id=\"__copySrc\" style=\"font-size:15px;letter-spacing:1px;user-select:all;-webkit-user-select:all\">"+esc(code)+"</b></div><div class=\"btnline\"><button class=\"pri\" data-copy=\""+esc(code)+"\">复制授权码</button></div><div class=\"note\" style=\"margin-top:10px;font-size:12px\">已经自动开通，回到查询页就能用；卡密也存到你账号里了。</div>")}
-function payCheck(){var no="",ph="";try{no=localStorage.getItem("gdzk_payno")||"";ph=localStorage.getItem("gdzk_payph")||""}catch(e){}if(!ph)ph=myPhone();if(!ph){toastMsg("先登录账号：卡密是按手机号自动绑定的");return}if(no){toastMsg("正在查询这一单…");fetch(PAYAPI+"/api/status?no="+encodeURIComponent(no)+"&uid="+encodeURIComponent(ph)).then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&d.order){var o=d.order;if(o.status==="paid"&&o.card){payGranted(o.card,"");return}if(o.status==="paid"){toastMsg("已付款，卡密生成中，稍等几秒再查");return}if(o.status==="expired"){try{localStorage.removeItem("gdzk_payno")}catch(e){}}}payByPhone(ph)}).catch(function(){payByPhone(ph)});return}toastMsg("正在按手机号查你的订单…");payByPhone(ph)}
+function payCheck(){var no="",ph="";try{no=localStorage.getItem("gdzk_payno")||"";ph=localStorage.getItem("gdzk_payph")||""}catch(e){}if(!ph)ph=myPhone();if(!ph){toastMsg("先登录账号：卡密是按手机号自动绑定的");return}if(no){toastMsg("正在查询这一单…");fetch(PAYAPI+"/api/status?no="+encodeURIComponent(no)+"&uid="+encodeURIComponent(ph)).then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&d.order){var o=d.order;if(o.status==="paid"&&o.card&&!(o.refund&&o.refund.st)&&!o.rr){payGranted(o.card,"");return}if(o.status==="paid"){toastMsg("已付款，卡密生成中，稍等几秒再查");return}if(o.status==="expired"){try{localStorage.removeItem("gdzk_payno")}catch(e){}}}payByPhone(ph)}).catch(function(){payByPhone(ph)});return}toastMsg("正在按手机号查你的订单…");payByPhone(ph)}
 /* 我的订单 · 申请退款 */
 function refundSheet(){
   var ph=myPhone();
@@ -1282,12 +1282,12 @@ function refundSheet(){
     openSheet(h);
   }).catch(function(){openSheet('<h3>我的订单 · 退款</h3><div class="note" style="margin-top:10px">连不上服务器，检查网络后再试。</div>')})}
 function doRefundApply(no){
-  var why=prompt('说明一下退款原因（卖家能看到）','买错了/用不上');
-  if(why===null)return;
+  var why="买错了/用不上";
+  try{var _w=prompt('说明一下退款原因（卖家能看到）','买错了/用不上');if(_w===null)return;if(_w&&_w.trim())why=_w.trim();}catch(e){}
   toastMsg('正在提交…');
   fetch(PAYAPI+"/api/refund/apply",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({no:no,uid:myPhone(),why:why})})
   .then(function(r){return r.json()}).then(function(d){
-    if(d&&d.ok){openSheet('<h3>已提交退款申请</h3><div class="note" style="margin-top:10px;line-height:1.9">'+esc(d.msg||'等卖家审核')+'<br><br>单号：<b>'+esc(no)+'</b></div><div class="btnline"><button class="pri" data-refreshorders="1">看我的订单</button></div>');return}
+    if(d&&d.ok){try{payStop()}catch(e){};try{localStorage.removeItem("gdzk_payno")}catch(e){};openSheet('<h3>已提交退款申请</h3><div class="note" style="margin-top:10px;line-height:1.9">'+esc(d.msg||'等卖家审核')+'<br><br>单号：<b>'+esc(no)+'</b></div><div class="btnline"><button class="pri" data-refreshorders="1">看我的订单</button><button class="licghost" onclick="document.getElementById(\'sheetClose\').click()">关闭</button></div>');return}
     toastMsg((d&&d.msg)||'提交失败，稍后再试');
   }).catch(function(){toastMsg('网络不太好，等会儿再试')})}
 /* 从支付宝跳回来（?paid=1）后自动确认一次，直接弹卡密 */
@@ -1357,7 +1357,7 @@ function invDo(mode,btn){var el=document.getElementById("invIn");var code=(el&&e
     try{render()}catch(e3){}
     try{toastMsg(q?"已排队，等前一张到期自动接上":(on?"已领取并启用":"已存入卡包，未启用"))}catch(e4){}
    }).catch(function(){if(btn){btn.disabled=false;btn.textContent=old}try{toastMsg("网络不通，稍后再试")}catch(e){}})}
-function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.56";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
+function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.57";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
 function webNotesHTML(l){
   var cl=(l&&l.webNotes)||[];
   if(!cl.length)return"";
