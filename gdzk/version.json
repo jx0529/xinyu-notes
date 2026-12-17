@@ -19,7 +19,7 @@
  ],
  "date": "2026-12-16",
  "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
- "webVersion": "2026.12.20.1",
+ "webVersion": "2026.12.20.2",
  "webAt": "2026-12-17",
  "webNotes": [
   "特邀码改成「领取到卡包」：领完不自动启用，弹窗问你现在启用还是先放着，以后可在「设置 → 授权码」里启用",
