@@ -769,7 +769,21 @@ body.printing #chatFab{display:none!important}
   .card{padding:20px 22px;border-radius:16px;margin:14px 0}
   /* 年份条跟着主内容一起居中，别贴到屏幕最左边 */
   #yrbar{margin-left:auto;margin-right:auto}
-  #nav{left:0;right:0;width:auto;max-width:520px;margin:0 auto;bottom:14px;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(20,40,90,.18)}
+  /* 年份按钮别被拉成 5 个等宽大块，按内容宽度从左排 */
+  .yearcard{padding:8px 10px}
+  .years button{flex:0 0 auto;padding:8px 20px;font-size:13px}
+  /* 宽屏主内容两列，跟 App 平板版一致 */
+  #app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:14px 16px;align-items:start}
+  #app>.card{margin:0}
+  #app>#res{grid-column:1/-1}
+  body[data-pg="inv"] #app{grid-template-columns:minmax(0,620px);justify-content:center}
+  body[data-pg="rank"] #app,body[data-pg="czsch"] #app{display:block}
+  /* 宽屏不再悬浮遮挡内容：改成条文流内的吸底条，滚到底才固定 */
+  #nav{position:static;left:auto;right:auto;width:auto;max-width:520px;margin:18px auto 10px;bottom:auto;
+    border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(20,40,90,.14);border-top:0;
+    padding:8px 0 8px}
+  body{padding-bottom:24px}
   #chatFab{right:26px;bottom:92px}
   .subtabs{max-width:520px;margin:14px auto 0}
   /* 卡片多的页面（说明 / 数据 / 特邀码）自动两列，手机竖屏不受影响 */
