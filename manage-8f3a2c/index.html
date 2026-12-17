@@ -1,0 +1,3856 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>管理系统 · 投档线小册</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6fb;color:#17213a;padding:18px 14px 90px;line-height:1.6;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:760px;margin:0 auto}
+@media(max-width:520px){td.code{font-size:11.5px;letter-spacing:0}td.exp{font-size:11.5px}th,td{padding:8px 4px}h1{font-size:20px}.panel{padding:14px}.row{gap:10px}input[type=number]{width:92px}.radios label{padding:8px 10px;font-size:12px}button{padding:11px 16px;font-size:14px}th,td{padding:8px 6px;font-size:12px}td.code{font-size:12px;letter-spacing:0}.tools{flex-wrap:wrap}td.idx{width:30px}}
+h1{font-size:24px;letter-spacing:.5px;margin-bottom:6px}
+.sub{color:#7b889c;font-size:13px;margin-bottom:18px}
+.warn{background:#fdecec;border-left:3px solid #dc2626;color:#b91c1c;padding:10px 14px;border-radius:6px;font-size:13px;margin-bottom:20px}
+.panel{background:#ffffff;border:1px solid #e6ebf5;border-radius:12px;padding:18px;margin-bottom:18px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;color:#7b889c}
+input[type=number]{width:130px;background:#f4f6fb;border:1px solid #dfe6f2;color:#17213a;padding:9px 11px;border-radius:8px;font-size:14px}
+input[type=number]:disabled{opacity:.4}
+.radios{display:flex;gap:8px}
+.radios label{display:flex;align-items:center;gap:6px;background:#f4f6fb;border:1px solid #dfe6f2;padding:9px 14px;border-radius:8px;font-size:13px;cursor:pointer;color:#3a4761}
+.radios input{accent-color:#2f5cf6}
+button{background:#2f5cf6;color:#fff;border:0;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+button:hover{background:#1f4ae0}
+button.ghost{background:#eef2fb;color:#3a4761}
+button.ghost:hover{background:#e2e9f8}
+button:disabled{opacity:.45;cursor:not-allowed}
+.tools{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+#saved{flex-basis:100%;text-align:right;margin-left:0!important}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+th:nth-child(1),td:nth-child(1){width:30px}
+th:nth-child(2),td:nth-child(2){width:42%}
+th:nth-child(3),td:nth-child(3){width:21%}
+th:nth-child(4),td:nth-child(4){width:31%}
+td.meta{font-size:11px;color:#7b889c;line-height:1.4}
+.carditem{background:#ffffff;border:1px solid #e6ebf5;border-radius:10px;padding:11px 13px;margin-bottom:9px}
+.cline{display:flex;align-items:center;gap:9px}
+.cline .idx2{color:#98a4b8;font-size:11px;width:16px;flex:none;text-align:right}
+.cline .code{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.1px;color:#0f9d63;word-break:break-all;line-height:1.3;min-width:0}
+.cmeta{font-size:11px;color:#7b889c;margin-top:6px;padding-left:25px;line-height:1.5}
+.del{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid #f6cfcf;background:#fdecec;color:#c0392b;font-size:14px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center}
+.del:active{background:#fbdada}
+.cmp{background:#f7f9fd;border:1px solid #dfe6f2;border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:12.5px;color:#3a4761;line-height:1.7}
+.cmp b{color:#0f9d63}
+.cmp .dim{color:#7b889c}
+.cmp .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cmp button{padding:8px 12px;font-size:12px;border-radius:8px}
+.cmp button.danger{background:#fdecec;color:#b91c1c;border:1px solid #f3c6c6}
+.hlist{max-height:170px;overflow:auto;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#7b889c;margin-top:8px;border-top:1px solid #e6ebf5;padding-top:8px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #e6ebf5}
+th{color:#7b889c;font-weight:500;font-size:12px}
+td.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;letter-spacing:.3px;color:#0f9d63;white-space:nowrap}
+td.idx{color:#98a4b8;width:44px}
+td.exp{color:#3a4761;white-space:nowrap}
+.tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:11px;background:#e6f7ef;color:#0f9d63}
+.tag.p{background:#fdf3e2;color:#b9812a}
+.empty{color:#98a4b8;font-size:13px;padding:18px 0;text-align:center}
+.gsep{margin:12px 0 2px;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.3px}
+.gsep.on{background:rgba(16,157,99,.10);color:#0f9d63;border:1px solid rgba(16,157,99,.26)}
+.gsep.off{background:rgba(120,140,170,.12);color:#94a3b8;border:1px solid rgba(120,140,170,.3)}
+.segbar{display:flex;gap:6px;margin:0 0 10px}
+.segbar button{flex:1;border:1px solid rgba(20,40,90,.12);background:rgba(47,92,246,.05);color:#5a6880;font:inherit;font-size:12.5px;padding:8px 0;border-radius:10px;cursor:pointer}
+.segbar button.on{background:rgba(47,92,246,.10);border-color:rgba(47,92,246,.45);color:#2f5cf6;font-weight:700}
+.st{font-size:10.5px;padding:1px 6px;border-radius:6px;margin-left:5px;white-space:nowrap}
+.st.on{background:rgba(16,157,99,.13);color:#0f9d63}
+.st.off{background:rgba(120,140,170,.16);color:#8b98ad}
+.warn{margin:9px 0 2px;padding:9px 11px;border-radius:9px;background:rgba(217,119,6,.09);border:1px solid rgba(217,119,6,.28);color:#b45309;font-size:11.5px;line-height:1.75}
+.warn b{color:#d97706}
+.dupwarn{margin-top:4px;font-size:11px;color:#d97706;overflow:hidden}
+.tabs{display:flex;gap:6px;margin:0 0 14px;background:#eef1f8;border:1px solid #e6ebf5;border-radius:12px;padding:5px}
+.tabs button{flex:1;border:0;background:transparent;color:#7b889c;font:inherit;font-size:13px;font-weight:700;padding:9px 0;border-radius:9px}
+.tabs button.on{background:#2f5cf6;color:#fff}
+.pg{display:none}
+.pg.on{display:block}
+.wrow,.ignbar,.dupwarn{display:flex;gap:8px;align-items:flex-start;margin-top:5px}
+.wrow span,.ignbar span,.dupwarn span{flex:1;min-width:0}
+.ign{flex:0 0 auto;padding:0;border:0;background:none;font-family:inherit;font-size:10.5px;color:#d97706;text-decoration:underline;line-height:1.7;white-space:nowrap;cursor:pointer}
+.ign:active{background:rgba(217,119,6,.12)}
+.ignbar{margin:7px 0 2px;font-size:11px;color:#7c8aa3;overflow:hidden}
+.ignbar .ign{border-color:rgba(120,140,170,.45);color:#6b7a92}
+
+/* ---------- 亮色美化：柔和卡片、圆角、层次 ---------- */
+html{-webkit-text-size-adjust:100%}
+body{background:linear-gradient(180deg,#f7f9ff 0%,#f2f5fb 40%,#eef2fa 100%) fixed;
+  color:#17213a;padding:20px 14px 96px}
+.wrap{max-width:760px;margin:0 auto;animation:fadein .28s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font-size:23px;font-weight:800;letter-spacing:.4px;color:#152048;
+  display:flex;align-items:center;gap:9px}
+h1::before{content:"";width:8px;height:22px;border-radius:4px;
+  background:linear-gradient(180deg,#2f5cf6,#5b8cff);display:block}
+.sub{color:#7b889c;font-size:12.5px;margin:8px 0 16px;line-height:1.65}
+.warn{background:#fff7ed;border:1px solid #fde3c4;border-left:3px solid #f59e0b;
+  color:#b45309;padding:10px 13px;border-radius:10px;font-size:12.5px;margin-bottom:16px}
+.panel,.carditem,.cmp{background:#fff;border:1px solid #e8edf7;
+  box-shadow:0 2px 10px rgba(20,40,90,.045)}
+.panel{border-radius:16px;padding:18px}
+.carditem{border-radius:13px;transition:box-shadow .15s ease,border-color .15s ease}
+.carditem:active{border-color:#cfdcf7}
+input[type=number]{background:#f7f9fd;border:1px solid #e2e9f5;color:#17213a;
+  border-radius:10px;transition:border-color .15s,background .15s,box-shadow .15s}
+input[type=number]:focus{outline:none;border-color:#2f5cf6;background:#fff;box-shadow:0 0 0 3px rgba(47,92,246,.12)}
+.radios label{background:#f7f9fd;border:1px solid #e2e9f5;color:#3a4761;border-radius:10px}
+.radios label:has(input:checked){background:#eef3ff;border-color:#b8cdfb;color:#1b3f8f;font-weight:600}
+button{border-radius:11px;background:linear-gradient(135deg,#3b6cf8,#2b53e6);
+  box-shadow:0 4px 12px rgba(47,92,246,.22);transition:transform .1s ease,box-shadow .15s ease,opacity .15s}
+button:active{transform:translateY(1px);box-shadow:0 2px 6px rgba(47,92,246,.2)}
+button:hover{background:linear-gradient(135deg,#2f5cf6,#1f4ae0)}
+button.ghost{background:#f2f5fc;color:#33415c;box-shadow:none;border:1px solid #e2e9f5}
+button.ghost:hover{background:#e9eefb}
+.tabs{background:#fff;border:1px solid #e8edf7;border-radius:14px;padding:5px;
+  box-shadow:0 2px 10px rgba(20,40,90,.05)}
+.tabs button{color:#7b889c;border-radius:10px;box-shadow:none;background:transparent;transition:all .18s}
+.tabs button.on{background:linear-gradient(135deg,#3b6cf8,#2b53e6);color:#fff;
+  box-shadow:0 4px 12px rgba(47,92,246,.28)}
+.segbar button{border:1px solid #e6ebf5;background:#fff;color:#5a6880;border-radius:11px;box-shadow:none}
+.segbar button.on{background:#eef3ff;border-color:#b8cdfb;color:#1b3f8f}
+.gsep{border-radius:9px;font-weight:700}
+.gsep.on{background:#eafaf2;color:#0c8a57;border:1px solid #cdeee0}
+.gsep.off{background:#f4f6fb;color:#68758a;border:1px solid #e6ebf5}
+.cline .code{color:#0f7d52;font-weight:600}
+td{border-bottom:1px solid #eff2f9}
+th{color:#8695aa;font-weight:600;background:#fafbfe}
+.tag{background:#eafaf2;color:#0c8a57;border:1px solid #cdeee0;font-weight:600}
+.tag.p{background:#fdf4e4;color:#a8761f;border-color:#f5e2c0}
+.st.on{background:#eafaf2;color:#0c8a57;font-weight:600}
+.st.off{background:#f1f4fa;color:#7b889c}
+.del{border:1px solid #f3d6d6;background:#fdf1f1;color:#cc4040;box-shadow:none}
+.del:active{background:#fbe3e3}
+.empty{color:#9aa6b9;padding:26px 0}
+.cmp{border-radius:13px;color:#33415c}
+.cmp b{color:#0b7a4d}
+.cmp .dim{color:#8695aa}
+.cmp button.danger{background:#fdf1f1;color:#b91c1c;border:1px solid #f3d6d6;box-shadow:none}
+.hlist{border-top:1px solid #eff2f9;color:#8695aa}
+.ign{color:#d97706}
+.ignbar{color:#7b889c}
+.warn b{color:#b45309}
+
+
+/* ---------- 细节收紧 ---------- */
+.cline .code{font-size:11.5px;letter-spacing:-.2px;line-height:1.45}
+.tools{gap:8px}
+.tools button{padding:9px 13px;font-size:13px;border-radius:11px}
+#saved{font-size:12px;color:#8695aa}
+.cline .idx2{width:14px;color:#a8b3c4}
+.cmeta{color:#8695aa}
+.gsep{margin:14px 0 8px}
+.carditem{padding:12px 13px;margin-bottom:10px}
+.del{width:25px;height:25px;border-radius:9px;font-size:13px}
+
+.cline{flex-wrap:nowrap}
+.cline .code{font-size:11px;letter-spacing:-.35px;min-width:0}
+.tag,.st{flex:none;font-size:10px;padding:1px 5px;letter-spacing:.2px}
+.cline .idx2{flex:none}
+
+.tabs button{font-size:12.5px;padding:9px 0}
+#acSearch:focus{border-color:#2f5cf6!important;background:#fff!important;box-shadow:0 0 0 3px rgba(47,92,246,.12)}
+#pg-acct .carditem+.carditem{margin-top:9px}
+.endb{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid #e3e9f2;background:#f7f9fc;color:#9aa6b8;margin-right:6px}
+.endb.on{border-color:#c6e8d7;background:#eefaf3;color:#0f7d52}
+.endb .tm{font-weight:500;color:#8b98ab;font-size:10.5px;margin-left:1px}
+
+</style>
+
+<body>
+<script>
+(function(){
+  try{
+    if(localStorage.getItem('kg_gate')==='ok') return;
+    var PASS='gdzk2026';
+    var d=document.createElement('div');
+    d.style.cssText='position:fixed;inset:0;z-index:99999;background:#0b1326;display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    d.innerHTML='<div style="width:100%;max-width:320px;background:#121c33;border:1px solid #2a3a58;border-radius:18px;padding:22px;text-align:center">'
+      +'<div style="color:#f5f9ff;font-size:16px;font-weight:800;margin-bottom:6px">管理后台</div>'
+      +'<div style="color:#b9c7e0;font-size:12.5px;margin-bottom:14px">请输入访问口令</div>'
+      +'<input id="kgp" type="password" inputmode="text" style="width:100%;padding:11px 12px;border-radius:11px;border:1px solid #2a3a58;background:#16233c;color:#fff;font-size:15px;outline:none;text-align:center">'
+      +'<button id="kgb" style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:11px;background:#4b7bff;color:#fff;font-size:14.5px;font-weight:800">进入</button>'
+      +'<div id="kge" style="color:#ff9d9d;font-size:12px;margin-top:9px;height:14px"></div></div>';
+    document.documentElement.appendChild(d);
+    var go=function(){
+      var v=(document.getElementById('kgp').value||'').trim();
+      if(v===PASS){ try{localStorage.setItem('kg_gate','ok')}catch(e){} d.remove(); }
+      else { document.getElementById('kge').textContent='口令不对'; }
+    };
+    d.querySelector('#kgb').addEventListener('click',go);
+    d.querySelector('#kgp').addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
+    setTimeout(function(){ try{ d.querySelector('#kgp').focus(); }catch(e){} },120);
+  }catch(e){}
+})();
+</script>
+
+<div class="wrap">
+  <h1>管理系统<span id="verTag" style="display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;background:#eef3ff;border:1px solid #cfdcf7;color:#1b3f8f;font-size:12px;font-weight:700;vertical-align:middle">v6.10</span></h1>
+  <div class="sub">卡密、账号、使用记录集中在这一处。生成后点「同步到云端」，网页版立刻认这张卡。</div>
+  <div class="warn">这个软件里有生成密钥，只自己用，别发给任何人。</div>
+
+  <div class="tabs" id="mainTabs">
+    <button data-grp="card" class="on">卡密</button>
+    <button data-grp="inv">特邀码</button>
+    <button data-grp="acct">账号与日志</button>
+    <button data-updlog="1">更新</button>
+  </div>
+
+  <section class="pg on" id="pg-gen">
+  <div class="panel">
+    <div class="row">
+      <div class="field">
+        <label>类型</label>
+        <div class="radios">
+          <label><input type="radio" name="t" value="d" checked>限时卡</label>
+          <label><input type="radio" name="t" value="p">永久卡</label>
+          <label><input type="radio" name="t" value="k">限次卡</label>
+          <label><input type="radio" name="t" value="b">限时+限次</label>
+        </div>
+        <div style="font-size:11px;color:#8695aa;margin-top:5px;line-height:1.6">
+          限时卡只限时间不限次数 · 限次卡只限次数不限时间 · 永久卡两者都不限 · 组合卡时间或次数任一用完即失效
+        </div>
+      </div>
+      <div class="field" id="fDays">
+        <label>有效天数</label>
+        <input type="number" id="days" value="30" min="1" max="65534">
+      </div>
+      <div class="field" id="fTimes">
+        <label>次数（1–255）</label>
+        <input type="number" id="times" value="20" min="1" max="255">
+      </div>
+      <div class="field">
+        <label>生成数量</label>
+        <input type="number" id="cnt" value="1" min="1" max="200">
+      </div>
+      <button id="go">生成</button>
+    </div>
+  </div>
+
+  </section>
+
+  <section class="pg" id="pg-cards">
+  <div class="tools">
+    <button class="ghost" id="bsel">全选</button>
+    <button class="ghost" id="bdel" disabled>批量删除</button>
+    <button class="ghost" id="copy" disabled>复制全部</button>
+    <button class="ghost" id="csv" disabled>分享全部</button>
+    <button class="ghost" id="trash">回收站</button>
+    <button class="ghost" id="revchk">刷新状态</button>
+    <button class="ghost" id="sync">同步到云端</button>
+    <button class="ghost" id="clear" disabled>清空</button>
+    <span id="saved" style="align-self:center;margin-left:auto;font-size:12px;color:#7b889c"></span>
+  </div>
+  <div id="synced" style="font-size:12px;color:#0f7d52;margin:-4px 0 12px"></div>
+
+  <div class="segbar" id="segCards">
+    <button data-cf="all" class="on">全部</button>
+    <button data-cf="on">已激活</button>
+    <button data-cf="off">未激活</button>
+    <button data-cf="rev">已作废</button>
+  </div>
+  <div class="panel" id="out"><div class="empty">还没有生成</div></div>
+  </section>
+
+  <section class="pg" id="pg-acct">
+  <div class="tools">
+    <input id="acSearch" placeholder="搜姓名 / 手机号" autocomplete="off" enterkeyhint="search"
+      style="flex:1;min-width:150px;padding:9px 12px;border:1px solid #e2e9f5;border-radius:11px;background:#f7f9fd;font:inherit;font-size:13.5px;color:#17213a;outline:none">
+    <button class="ghost" id="acSearchGo" style="padding:9px 14px">搜索</button>
+    <button class="ghost" id="acReload" style="padding:9px 14px">刷新</button>
+  </div>
+  <div class="segbar" id="acSeg">
+    <button data-af="all" class="on">全部</button>
+    <button data-af="multi">多设备</button>
+    <button data-af="has">有卡</button>
+    <button data-af="none">无卡</button>
+    <button data-af="web">网页用过</button>
+    <button data-af="app">App 用过</button>
+    <button data-af="ban">封禁中</button>
+  </div>
+  <div id="acStats"></div>
+  <div class="cmp" id="acStat" style="display:none"></div>
+  <div id="askBox"></div>
+  <div id="acbox"><div class="empty">点「刷新」读取云端账号</div></div>
+  </section>
+
+  <section class="pg" id="pg-logs">
+  <div class="tools">
+    <button class="ghost" id="usage">刷新使用记录</button>
+    <button class="ghost" id="cmp">云端对照</button>
+  </div>
+  <div class="segbar" id="segLogs" style="display:none">
+    <button data-lf="all" class="on">全部</button>
+    <button data-lf="normal">正常记录</button>
+    <button data-lf="ign">已忽略</button>
+  </div>
+  <div id="cmpbox"></div>
+  </section>
+
+  <section class="pg" id="pg-audit">
+  <div class="tools">
+    <button class="ghost" id="auditReload" style="padding:9px 14px">刷新</button>
+    <button class="ghost" id="auditAll" style="padding:9px 14px;display:none">全部记录</button>
+    <span style="font-size:11.5px;color:#8695aa;align-self:center">只能查看，不能删除</span>
+  </div>
+  <div class="segbar" id="auditSeg">
+    <button data-ag="all" class="on">全部</button>
+    <button data-ag="acct">账号操作</button>
+    <button data-ag="card">卡密操作</button>
+  </div>
+  <div id="auditbox"><div class="empty">点「刷新」读取操作日志</div></div>
+  </section>
+
+  <section class="pg" id="pg-inv">
+  <div class="panel">
+    <div class="row">
+      <div class="field">
+        <label>特邀码</label>
+        <input id="ivCode" placeholder="留空自动生成" maxlength="10" autocomplete="off"
+          style="text-transform:uppercase;letter-spacing:1px;font-weight:800">
+      </div>
+      <div class="field">
+        <label>卡密类型</label>
+        <div class="radios">
+          <label><input type="radio" name="it" value="days" checked>限时卡</label>
+          <label><input type="radio" name="it" value="forever">永久卡</label>
+          <label><input type="radio" name="it" value="times">限次卡</label>
+          <label><input type="radio" name="it" value="both">限时+限次</label>
+        </div>
+      </div>
+      <div class="field" id="ivDaysF">
+        <label>有效天数</label>
+        <input type="number" id="ivDays" value="30" min="1" max="3650">
+      </div>
+      <div class="field" id="ivTimesF">
+        <label>次数（1–255）</label>
+        <input type="number" id="ivTimes" value="20" min="1" max="255">
+      </div>
+      <div class="field">
+        <label>一次放进池子多少张</label>
+        <input type="number" id="ivCount" value="50" min="1" max="200">
+      </div>
+      <button id="ivNew">创建特邀码</button>
+    </div>
+    <div style="font-size:12px;color:#8695aa;line-height:1.75;margin-top:9px">
+      特邀码就是一口卡池：用户在注册时或登录后填这个码，系统自动从池里按顺序取一张<b>还没发出去</b>的卡，绑到他的账号上，同一张卡不会发给两个人。
+      池子里的卡规格可以不一样（比如先放 50 张 30 天，再追加 20 张永久），领到哪张就是哪张。
+    </div>
+  </div>
+  <div class="tools">
+    <button class="ghost" id="ivReload" style="padding:9px 14px">刷新列表</button>
+    <span id="ivStat" style="align-self:center;margin-left:auto;font-size:12px;color:#7b889c"></span>
+  </div>
+  <div id="ivbox"><div class="empty">点「刷新列表」读取特邀码</div></div>
+  </section>
+
+</div>
+
+<script>
+/* ---- 用桩环境复用小程序端的同一份源码，保证算法零偏差 ---- */
+var module = { exports: {} };
+var wx = {
+  getStorageSync: function () { return ''; },
+  setStorageSync: function () {},
+  removeStorageSync: function () {}
+};
+/* ============================================================
+   utils/license.js —— 卡密（授权码）核心
+   多层结构：随机盐 + 流加密 + HMAC 签名 + Base32 混淆 + 加密落盘
+   纯离线，不联网、不依赖后端。
+   ============================================================ */
+
+/* ---------- 三层密钥（生成器与小程序必须完全一致） ---------- */
+var K1 = 'gdzk.enc.2026.a7f3c19e5b';
+var K2 = 'gdzk.mac.2026.77e2d40b91';
+var K3 = 'gdzk.store.2026.c3a8f0d2';
+
+/* Base32 字母表：去掉 I O 0 1，避免手抄混淆 */
+var ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+var STORE_KEY = 'gdzk_lic_v2';
+
+/* 到期日基准：2026-01-01（东八区） */
+var EPOCH_DAY = Math.floor((Date.UTC(2026, 0, 1) + 8 * 3600000) / 86400000);
+
+/* ---------- SHA-256（纯 JS，小程序无 crypto 模块） ---------- */
+var K256 = [
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+];
+
+function rotr(x, n) { return ((x >>> n) | (x << (32 - n))) >>> 0; }
+
+function sha256(bytes) {
+  var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  var msg = bytes.slice(0);
+  var l = msg.length, i, t;
+  msg.push(0x80);
+  while (msg.length % 64 !== 56) msg.push(0);
+  var bits = l * 8;
+  msg.push(0, 0, 0, 0);
+  msg.push((bits >>> 24) & 255, (bits >>> 16) & 255, (bits >>> 8) & 255, bits & 255);
+  for (i = 0; i < msg.length; i += 64) {
+    var w = new Array(64);
+    for (t = 0; t < 16; t++) {
+      w[t] = ((msg[i + t * 4] << 24) | (msg[i + t * 4 + 1] << 16) | (msg[i + t * 4 + 2] << 8) | msg[i + t * 4 + 3]) >>> 0;
+    }
+    for (t = 16; t < 64; t++) {
+      var s0 = (rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3)) >>> 0;
+      var s1 = (rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10)) >>> 0;
+      w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+    }
+    var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (t = 0; t < 64; t++) {
+      var S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+      var ch = ((e & f) ^ ((~e) & g)) >>> 0;
+      var t1 = (h + S1 + ch + K256[t] + w[t]) >>> 0;
+      var S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+      var maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+      var t2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+  var out = [];
+  for (i = 0; i < 8; i++) out.push((H[i] >>> 24) & 255, (H[i] >>> 16) & 255, (H[i] >>> 8) & 255, H[i] & 255);
+  return out;
+}
+
+function utf8(s) {
+  var out = [], i, c;
+  s = String(s);
+  for (i = 0; i < s.length; i++) {
+    c = s.charCodeAt(i);
+    if (c < 0x80) out.push(c);
+    else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+    else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+  }
+  return out;
+}
+
+function hmac(key, msg) {
+  var k = utf8(key).slice(0, 64);
+  while (k.length < 64) k.push(0);
+  var ipad = [], opad = [], i;
+  for (i = 0; i < 64; i++) { ipad.push(k[i] ^ 0x36); opad.push(k[i] ^ 0x5c); }
+  return sha256(opad.concat(sha256(ipad.concat(msg))));
+}
+
+/* ---------- Base32 ---------- */
+function b32enc(arr) {
+  var out = [], buf = 0, bits = 0, i;
+  for (i = 0; i < arr.length; i++) {
+    buf = (buf << 8) | (arr[i] & 255); bits += 8;
+    while (bits >= 5) { bits -= 5; out.push(ALPH[(buf >> bits) & 31]); }
+  }
+  if (bits > 0) out.push(ALPH[(buf << (5 - bits)) & 31]);
+  return out.join('');
+}
+
+function b32dec(str) {
+  var out = [], buf = 0, bits = 0, v, i;
+  for (i = 0; i < str.length; i++) {
+    v = ALPH.indexOf(str.charAt(i));
+    if (v < 0) return null;
+    buf = (buf << 5) | v; bits += 5;
+    if (bits >= 8) { bits -= 8; out.push((buf >> bits) & 255); }
+  }
+  return out;
+}
+
+/* ---------- 卡密生成（只在生成器里用，小程序端不调用） ---------- */
+function rnd() { return Math.floor(Math.random() * 256); }
+
+/* 四种卡：1 限时（只限时间）2 永久（都不限）3 限次（只限次数）4 限时+限次 */
+function makeCode(days, forever, times) {
+  var p = [0, 0, 0, 0];
+  var cntT = Math.round(Number(times) || 0);
+  var dysT = Math.round(Number(days) || 0);
+  if (cntT > 255) cntT = 255;
+  if (cntT > 0 && dysT > 0) p[0] = 4;
+  else if (cntT > 0) p[0] = 3;
+  else p[0] = forever ? 2 : 1;
+  var base = todayDay() - EPOCH_DAY;          /* 从今天起算，days 即有效天数 */
+  if (p[0] === 4) {
+    var d4 = Math.max(0, Math.min(65534, base + dysT));
+    p[1] = (d4 >> 8) & 255; p[2] = d4 & 255; p[3] = cntT;
+  } else if (p[0] === 3) {
+    var d3 = Math.max(1, Math.min(65535, cntT));
+    p[1] = (d3 >> 8) & 255; p[2] = d3 & 255; p[3] = rnd();
+  } else {
+    var d2 = forever ? 0xFFFF : Math.max(0, Math.min(65534, base + Math.max(0, dysT)));
+    p[1] = (d2 >> 8) & 255; p[2] = d2 & 255; p[3] = rnd();
+  }
+  var n = [rnd(), rnd(), rnd(), rnd()];
+  var ks = hmac(K1, n).slice(0, 4);
+  var ct = [0, 0, 0, 0], i;
+  for (i = 0; i < 4; i++) ct[i] = p[i] ^ ks[i];
+  var mac = hmac(K2, n.concat(ct)).slice(0, 4);
+  var s = b32enc(n.concat(ct, mac));          /* 12 字节 = 20 位 */
+  return s.slice(0, 5) + '-' + s.slice(5, 10) + '-' + s.slice(10, 15) + '-' + s.slice(15, 20);
+}
+
+/* ---------- 校验 ---------- */
+function norm(code) {
+  var s = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (s.indexOf('GDZK') === 0) s = s.slice(4);
+  return s;
+}
+
+function dayToDate(day) {
+  var ms = day * 86400000;
+  var d = new Date(ms + 8 * 3600000 - 8 * 3600000);
+  var y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, dd = d.getUTCDate();
+  return y + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd;
+}
+
+function todayDay() {
+  return Math.floor((Date.now() + 8 * 3600000) / 86400000);
+}
+
+function parse(code) {
+  var s = norm(code);
+  if (s.length !== 20) return { ok: false, reason: '卡密长度不对，应为 20 位' };
+  var b = b32dec(s);
+  if (!b || b.length < 12) return { ok: false, reason: '卡密字符有误' };
+  var n = b.slice(0, 4), ct = b.slice(4, 8), mac = b.slice(8, 12);
+  var m = hmac(K2, n.concat(ct)).slice(0, 4), i;
+  for (i = 0; i < 4; i++) if (m[i] !== mac[i]) return { ok: false, reason: '卡密无效' };
+  var ks = hmac(K1, n).slice(0, 4);
+  var p = [0, 0, 0, 0];
+  for (i = 0; i < 4; i++) p[i] = ct[i] ^ ks[i];
+  if (p[0] === 2) return { ok: true, forever: true, exp: '永久', left: -1 };
+  if (p[0] === 3) {
+    var cnt = (p[1] << 8) | p[2];
+    if (!cnt) return { ok: false, reason: '卡密无效' };
+    return { ok: true, ticket: true, total: cnt, exp: '限次 ' + cnt + ' 次', left: -1 };
+  }
+  if (p[0] === 4) {
+    var c4 = p[3] & 255;
+    if (!c4) return { ok: false, reason: '卡密无效' };
+    var day4 = EPOCH_DAY + ((p[1] << 8) | p[2]);
+    var exp4 = dayToDate(day4), left4 = day4 - todayDay();
+    if (left4 < 0) return { ok: false, expired: true, exp: exp4, reason: '卡密已于 ' + exp4 + ' 到期' };
+    return { ok: true, both: true, ticket: true, total: c4, exp: exp4, left: left4 };
+  }
+  if (p[0] !== 1) return { ok: false, reason: '卡密无效' };
+  var d = (p[1] << 8) | p[2];
+  var day = EPOCH_DAY + d;
+  var exp = dayToDate(day);
+  var left = day - todayDay();
+  if (left <= 0) return { ok: false, expired: true, exp: exp, reason: '卡密已于 ' + exp + ' 00:00 到期' };
+  return { ok: true, forever: false, exp: exp, left: left };
+}
+
+/* ---------- 落盘加密（防止直接改 storage） ---------- */
+function seal(plain) {
+  var n = [rnd(), rnd(), rnd(), rnd()];
+  var ks = hmac(K3, n).slice(0, 32);
+  var pt = utf8(plain), ct = [], i;
+  for (i = 0; i < pt.length; i++) ct.push(pt[i] ^ ks[i % 32]);
+  var mac = hmac(K3, n.concat(ct)).slice(0, 4);
+  return b32enc(n.concat(mac, ct));
+}
+
+function unseal(blob) {
+  var b = b32dec(String(blob || ''));
+  if (!b || b.length < 9) return '';
+  var n = b.slice(0, 4), mac = b.slice(4, 8), ct = b.slice(8);
+  var m = hmac(K3, n.concat(ct)).slice(0, 4), i;
+  for (i = 0; i < 4; i++) if (m[i] !== mac[i]) return '';
+  var ks = hmac(K3, n).slice(0, 32), pt = [];
+  for (i = 0; i < ct.length; i++) pt.push(ct[i] ^ ks[i % 32]);
+  var s = '';
+  for (i = 0; i < pt.length; i++) s += String.fromCharCode(pt[i]);
+  return s;
+}
+
+/* ---------- 对外接口 ---------- */
+function readStored() {
+  try {
+    var blob = wx.getStorageSync(STORE_KEY);
+    if (!blob) return '';
+    return unseal(blob);
+  } catch (e) { return ''; }
+}
+
+function activate(code) {
+  var r = parse(code);
+  if (!r.ok) return r;
+  try { wx.setStorageSync(STORE_KEY, seal(norm(code))); } catch (e) {}
+  return r;
+}
+
+function clear() {
+  try { wx.removeStorageSync(STORE_KEY); } catch (e) {}
+}
+
+function status() {
+  var code = readStored();
+  if (!code) return { active: false };
+  var r = parse(code);
+  if (!r.ok) { clear(); return { active: false, reason: r.reason, expired: !!r.expired }; }
+  return { active: true, forever: r.forever, exp: r.exp, left: r.left, code: code };
+}
+
+module.exports = {
+  makeCode: makeCode,
+  parse: parse,
+  activate: activate,
+  status: status,
+  clear: clear,
+  seal: seal,
+  unseal: unseal,
+  norm: norm,
+  sha256: sha256,
+  hmac: hmac,
+  ALPH: ALPH
+};
+
+var L = module.exports;
+</script>
+
+<script>
+/* ---------- 白色弹窗：替掉系统深色 alert / confirm / prompt ---------- */
+(function () {
+  function wrap(msg) {
+    return String(msg == null ? '' : msg)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/\n/g, '<br>');
+  }
+  /* 弹窗配色：日间→深色底白字；夜间→白色底深字。永远保证字看得清 */
+  function kgDark() {
+    try {
+      if (document.documentElement.classList.contains('dark') || (document.body && document.body.dataset && document.body.dataset.theme === 'dark')) return true;
+      return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    } catch (e) { return false; }
+  }
+  function kgSkin() {
+    return kgDark()
+      ? { bg: '#ffffff', fg: '#0b1326', sub: '#41506b', line: '#d5dfef', code: '#12337f',
+          codeBg: '#eef4ff', ok: '#0f7d52', danger: '#b91c1c', item: '#f4f7fd', btn: '#2f5cf6', btnFg: '#ffffff' }
+      : { bg: '#0b1326', fg: '#f5f9ff', sub: '#b9c7e0', line: '#2a3a58', code: '#a8c8ff',
+          codeBg: '#152a4d', ok: '#6ee7b7', danger: '#ff9d9d', item: '#16233c', btn: '#4b7bff', btnFg: '#ffffff' };
+  }
+  function mask() {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(8,14,28,.66);'
+      + 'display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto';
+    return d;
+  }
+  /* 改卡 / 销卡结果：卡片底色按日夜反过来，字一定是高对比 */
+  window.KCode = function (title, code, lines, cb) {
+    var d = mask();
+    var S = kgSkin();
+    var h = '<div style="font-size:16.5px;font-weight:800;color:' + S.fg + ';margin-bottom:11px">' + cesc(title) + '</div>';
+    if (code) {
+      h += '<div style="background:' + S.codeBg + ';border:1px solid ' + S.line + ';border-radius:14px;padding:15px 12px;text-align:center">'
+        + '<div style="font-size:11.5px;color:' + S.sub + ';letter-spacing:1.4px;margin-bottom:7px">新卡密</div>'
+        + '<div id="kcodeTxt" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;font-weight:800;letter-spacing:1.2px;color:' + S.code + ';word-break:break-all;line-height:1.35">' + cesc(code) + '</div>'
+        + '<button data-copycode="1" style="margin-top:11px;padding:9px 18px;font-size:12.5px;border-radius:9px;background:' + S.btn + ';color:' + S.btnFg + ';border:0;font-weight:700">复制卡密</button>'
+        + '</div>';
+    }
+    if (lines && lines.length) {
+      h += '<div style="margin-top:12px;font-size:14px;color:' + S.fg + ';line-height:1.9">' + lines.join('') + '</div>';
+    }
+    h += '<button data-ok="1" style="width:100%;margin-top:16px;padding:12px;border-radius:12px;font-size:14.5px;background:' + S.btn + ';color:' + S.btnFg + ';border:0;font-weight:800">知道了</button>';
+    d.innerHTML = '<div style="width:100%;max-width:360px;background:' + S.bg + ';border:1px solid ' + S.line + ';border-radius:20px;padding:20px;box-shadow:0 26px 70px rgba(4,10,24,.55)">' + h + '</div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-copycode],[data-ok]') : null;
+      if (b && b.hasAttribute('data-copycode')) {
+        var t = (document.getElementById('kcodeTxt') || {}).textContent || '';
+        try {
+          if (!window.__kgCopy) {
+            window.__kgCopy = function (txt) {
+              try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt); return true; } } catch (e2) {}
+              try {
+                var ta = document.createElement('textarea');
+                ta.value = txt; ta.style.position = 'fixed'; ta.style.top = '-999px';
+                document.body.appendChild(ta); ta.focus(); ta.select();
+                var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+              } catch (e3) { return false; }
+            };
+          }
+          if (!window.__kgCopy(t)) { try { prompt('复制这张卡密', t); } catch (e4) {} }
+        } catch (e5) {}
+        b.textContent = '已复制';
+        setTimeout(function () { b.textContent = '复制卡密'; }, 1400);
+        return;
+      }
+      if ((b && b.hasAttribute('data-ok')) || e.target === d) {
+        d.remove();
+        if (cb) { try { cb(); } catch (x) {} }
+      }
+    });
+  };
+  window.KAlert = function (msg, cb) {
+    var d = mask();
+    var S0 = kgSkin();
+    d.innerHTML = card(body(msg) + '<button data-ok="1" style="' + B1 + 'background:' + S0.btn + ';color:' + S0.btnFg + '">知道了</button>');
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if ((b && b.hasAttribute('data-ok')) || e.target === d) {
+        d.remove();
+        if (cb) { try { cb(); } catch (x) {} }
+      }
+    });
+  };
+  /* 更新日志：内置最近几条，联网时用站点 changelog.json 刷新 */
+  var CLOG_ADMIN = [
+    { v: '6.10', d: '2026-12-16', items: ['特邀码可「删除」：码直接消失，双确认后不可恢复', '删码时它发出去的所有卡密立刻作废，领过的人回到免费版', '作废记录进云端吊销清单，重装或换设备也认不回来'] },
+    { v: '6.9', d: '2026-12-16', items: ['账号卡新增「改卡/销卡」：加/减天数、减次数、永久卡转有限卡、直接销卡', '改卡后换新卡自动顶替旧卡，对方刷新授权即生效', '特邀码发的卡与普通卡密走同一套改卡能力', '修掉「下载装了还是旧版」：安装包版本号不再固定写 6.6'] },
+    { v: '6.7', d: '2026-12-16', items: ['新增「特邀码」页：一个码就是一口卡池，可一次批量生成 50 张放进池子', '池子里的卡规格可以不一样，领到哪张算哪张', '可查看每个特邀码的已领人数、剩余张数和领取明细'] },
+    { v: '6.6', d: '2026-12-16', items: ['账号页每张卡右上角加「选择」，勾好几个后一起「批量授权」或「批量升级」', '批量授权只给没卡的账号发，已有卡自动跳过'] },
+    { v: '6.5', d: '2026-12-16', items: ['「删除云端多余卡密」的确认框换成应用内的白色弹层', '确认仍要输入 DELETE，点取消就什么都不动'] },
+    { v: '6.3', d: '2026-12-16', items: ['账号上直接看卡型与剩余次数', '移除卡后不再出现在授权列表，可「重新启用」', '远程授权不再二次确认', '无卡账号只发新卡，不出现升级', '云端按卡号解析判定，修掉「有卡却说没卡」'] },
+    { v: '6.0', d: '2026-12-16', items: ['已用次数/剩余次数显示', '移除卡、升级、发卡全流程打通'] },
+    { v: '5.7', d: '2026-12-16', items: ['远程授权分「发卡」和「升级」两支', '升级支持 +30/+90/+365 天、+10/+50 次、转永久', '卡密不能重复添加'] }
+  ];
+  function cesc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function clogHTML(list) {
+    var h = '';
+    (list || []).forEach(function (o) {
+      h += '<div class="clog-row" style="padding:11px 0;border-top:1px solid #eef2f9">'
+        + '<div class="clog-v" style="font-size:14px;font-weight:800;color:#17213a">v' + cesc(o.v || '')
+        + '<span style="font-weight:500;color:#8695aa;font-size:11.5px;margin-left:8px">' + cesc(o.d || '') + '</span></div>';
+      (o.items || []).forEach(function (x) {
+        h += '<div class="clog-it" style="font-size:12.8px;line-height:1.85;color:#3c4a63;margin-top:4px">· ' + cesc(x) + '</div>';
+      });
+      h += '</div>';
+    });
+    return h || '<div style="color:#8695aa;font-size:12.5px">暂无记录</div>';
+  }
+  window.openClog = function () {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:0;z-index:9998;background:rgba(12,20,40,.55);'
+      + 'display:flex;align-items:center;justify-content:center;padding:18px';
+    d.id = 'clogMask';
+    d.innerHTML = '<div class="clog-card" style="width:100%;max-width:380px;background:#fff;border-radius:18px;padding:18px;'
+      + 'box-shadow:0 24px 60px rgba(10,25,60,.28);max-height:86vh;overflow:auto">'
+      + '<div class="clog-t" style="font-size:15.5px;font-weight:800;color:#17213a">更新日志</div>'
+      + '<div id="clogBody" style="margin-top:6px">' + clogHTML(CLOG_ADMIN) + '</div>'
+      + '<button class="clog-x" data-cx="1" style="width:100%;margin-top:12px;padding:10px;border-radius:11px;border:1px solid #e6ebf5;'
+      + 'background:#fff;color:#7b889c;box-shadow:none;font-size:13px">关闭</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) {
+      if (e.target === d) { d.remove(); return; }
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (b && b.hasAttribute('data-cx')) d.remove();
+    });
+    try {
+      httpReq('GET', 'https://xinyu828.asia/gdzk/changelog.json?t=' + Date.now(), '', function (c, tx) {
+        try {
+          var j = JSON.parse(tx);
+          if (j && j.admin && j.admin.length) {
+            var b2 = document.getElementById('clogBody');
+            if (b2) b2.innerHTML = clogHTML(j.admin);
+          }
+        } catch (e) {}
+      });
+    } catch (e) {}
+  };
+
+  /* 轻提示：1.6 秒自动消失，不打断操作 */
+  /* 兜底补挂：卡已经生成但云端没写进账号时，自动再挂几次（最多 3 轮，每次隔 1.2 秒） */
+  window.ensureBound = function (phone, code, done) {
+    var k = 0;
+    function step() {
+      var body = JSON.stringify({ key: '80992e199b6c33642241475e4863cf39', action: 'rebind', phone: phone, code: code });
+      httpReq('POST', 'https://api.xinyu828.asia/api/acctadmin', body, function (c, tx) {
+        var r = null; try { r = JSON.parse(tx); } catch (e) { r = null; }
+        if (r && r.bound) { done(true, k + 1); return; }
+        k++;
+        if (k < 3) { setTimeout(step, 1200); return; }
+        done(false, k);
+      });
+    }
+    step();
+  };
+
+  window.KToast = function (msg) {
+    try {
+      var d = document.createElement('div');
+      d.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:10060;'
+        + 'background:rgba(23,33,58,.92);color:#fff;padding:10px 16px;border-radius:12px;font-size:12.5px;'
+        + 'max-width:86vw;line-height:1.6;box-shadow:0 10px 30px rgba(10,25,60,.25);word-break:break-all';
+      d.textContent = String(msg || '');
+      document.body.appendChild(d);
+      setTimeout(function () { try { d.remove(); } catch (e) {} }, 1600);
+    } catch (e) {}
+  };
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-updlog]');
+    if (b) { try { openClog(); } catch (err) {} }
+  });
+
+  window.KConfirm = function (msg, cb) {
+    var d = mask();
+    d.innerHTML = card(body(msg)
+      + '<div style="display:flex;gap:9px;margin-top:16px">'
+      + '<button data-no="1" style="flex:1;padding:11px;border-radius:12px;border:1px solid #e6ebf5;background:#fff;'
+      + 'color:#5a6880;box-shadow:none;font-size:14px">取消</button>'
+      + '<button data-yes="1" style="flex:1;padding:11px;border-radius:12px">确定</button></div>');
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (b && b.hasAttribute('data-yes')) { d.remove(); if (cb) cb(true); return; }
+      if (b && b.hasAttribute('data-no')) { d.remove(); if (cb) cb(false); return; }
+      if (e.target === d) { d.remove(); if (cb) cb(false); }
+    });
+  };
+  window.KPrompt = function (msg, ph, cb) {
+    var d = mask();
+    d.innerHTML = card(body(msg)
+      + '<input id="kpin" placeholder="' + wrap(ph || '') + '" autocomplete="off" autocapitalize="characters"'
+      + ' style="width:100%;margin-top:12px;padding:11px 12px;border:1px solid #e2e9f5;border-radius:11px;'
+      + 'background:#f7f9fd;font:inherit;font-size:15px;color:#17213a;outline:none;letter-spacing:.5px">'
+      + '<div style="display:flex;gap:9px;margin-top:12px">'
+      + '<button data-no="1" style="flex:1;padding:11px;border-radius:12px;border:1px solid #e6ebf5;background:#fff;'
+      + 'color:#5a6880;box-shadow:none;font-size:14px">取消</button>'
+      + '<button data-yes="1" style="flex:1;padding:11px;border-radius:12px">确定</button></div>');
+    document.body.appendChild(d);
+    var inp = d.querySelector('#kpin');
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 120);
+    function fin(v) { d.remove(); if (cb) cb(v); }
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (b && b.hasAttribute('data-yes')) { fin(inp ? inp.value : ''); return; }
+      if (b && b.hasAttribute('data-no')) { fin(null); return; }
+      if (e.target === d) fin(null);
+    });
+    if (inp) inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') fin(inp.value); });
+  };
+})();
+
+var rows = [];
+var SEL = {};
+
+/* ---------- 原生桥：复制 / 分享 / 本机存档（浏览器里自动降级） ---------- */
+function nCopy(t) {
+  try { if (window.Native && Native.copy) { Native.copy(String(t)); return true; } } catch (e) {}
+  return false;
+}
+function nShare(t) {
+  try { if (window.Native && Native.share) { Native.share(String(t)); return true; } } catch (e) {}
+  return false;
+}
+function nSave(j) {
+  try { if (window.Native && Native.saveStore) { Native.saveStore(String(j)); return true; } } catch (e) {}
+  return false;
+}
+function nLoad() {
+  try { if (window.Native && Native.loadStore) { return Native.loadStore() || ''; } } catch (e) {}
+  return '';
+}
+
+/* ---------- 本机存档：退出再进也还在 ---------- */
+function persist(){
+  var j = '[]';
+  try { j = JSON.stringify(rows); } catch (e) { return; }
+  nSave(j);
+  try { localStorage.setItem('kg_rows', j); } catch (e) {}
+}
+function restore(){
+  var j = nLoad();
+  if (!j || j === '[]') { try { j = localStorage.getItem('kg_rows') || '[]'; } catch (e) { j = '[]'; } }
+  try {
+    var a = JSON.parse(j);
+    if (Object.prototype.toString.call(a) === '[object Array]') {
+      var seen = {}, uniq = [], dupN = 0, fixN = 0;
+      a.forEach(function (r) {
+        if (!r || !r.code) return;
+        var kn = normCode(r.code);
+        if (seen[kn]) { dupN++; return; }
+        seen[kn] = 1;
+        /* 卡型一律按卡号本身重算：永久卡不带次数，老记录的误标会被纠正 */
+        try {
+          var v = L.parse(r.code);
+          if (v && v.ok) {
+            var tt = !!v.ticket, bb = !!v.both, nn = tt ? (v.total || 0) : 0, ff = !!v.forever;
+            if (r.ticket !== tt || r.both !== bb || (r.total || 0) !== nn || r.forever !== ff || (v.exp && r.exp !== v.exp)) {
+              r.ticket = tt; r.both = bb; r.total = nn; r.forever = ff;
+              if (v.exp) r.exp = v.exp;
+              fixN++;
+            }
+          }
+        } catch (e) {}
+        uniq.push(r);
+      });
+      rows = uniq;
+      if (fixN > 0) setTimeout(function () { try { persist(); } catch (e) {} }, 200);
+      if (dupN > 0) setTimeout(function () { KAlert('本机存档里有 ' + dupN + ' 张重复卡密，已自动清掉'); }, 400);
+    }
+  } catch (e) { rows = []; }
+}
+var $ = function (s) { return document.querySelector(s); };
+
+function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+function nowStamp() {
+  var d = new Date();
+  return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '_' + pad2(d.getHours()) + pad2(d.getMinutes());
+}
+
+/* ---------- 设备与时间 ---------- */
+var DEV_NAME = '', DEV_ID = '';
+function deviceInfo() {
+  if (DEV_NAME) return DEV_NAME;
+  var raw = '';
+  try { if (window.Native && Native.device) raw = String(Native.device() || ''); } catch (e) { raw = ''; }
+  var p = raw.split('|');
+  DEV_NAME = (p[0] || '未知机型').trim();
+  DEV_ID = (p[1] || '').trim();
+  return DEV_NAME;
+}
+
+/* 设备名：优先用上报的机型，老数据从 UA / 设备号里认 */
+function devLabel(x) {
+  if (!x) return '';
+  if (x.dn) return x.dn;
+  var ua = String(x.dev || '');
+  if (!ua) return '';
+  if (/Mozilla|Chrome|Safari|Firefox/i.test(ua)) {
+    var os = /iPhone|iPad/.test(ua) ? 'iPhone' : (/Android/.test(ua) ? 'Android' : (/Windows/.test(ua) ? 'Windows' : 'Mac'));
+    var br = /Edg\//.test(ua) ? 'Edge' : (/MicroMessenger/.test(ua) ? '微信' : (/Firefox\//.test(ua) ? 'Firefox' : (/Chrome\//.test(ua) ? 'Chrome' : 'Safari')));
+    return os + ' · ' + br + ' 网页版';
+  }
+  return '安卓 App · ' + ua.slice(0, 6).toUpperCase();
+}
+function fmtAt(t) {
+  if (!t) return '—';
+  var ss = String(t);
+  var m = ss.match(/^(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(?:_(\d{2}))?/);
+  if (m) return m[1] + '-' + m[2] + '-' + m[3] + ' ' + m[4] + ':' + m[5] + ':' + (m[6] || '00');
+  var m2 = ss.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
+  if (m2) return m2[1] + '-' + m2[2] + '-' + m2[3] + ' ' + m2[4] + ':' + m2[5] + ':' + (m2[6] || '00');
+  if (/^\d{12,13}$/.test(ss)) { var d = new Date(parseInt(ss, 10)); return fmtAt(fullStamp(d)); }
+  if (/^\d{4}-\d{2}-\d{2}T/.test(ss)) { var d2 = new Date(ss); if (!isNaN(d2.getTime())) return fmtAt(fullStamp(d2)); }
+  return ss;
+}
+function fullStamp(d) {
+  d = d || new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' '
+    + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+}
+function sha256hex(str) {
+  var b = sha256(utf8(str)), o = '', i, h;
+  for (i = 0; i < b.length; i++) { h = b[i].toString(16); o += h.length < 2 ? '0' + h : h; }
+  return o;
+}
+function normCode(c) { return String(c || '').toUpperCase().replace(/[^0-9A-Z]/g, ''); }
+
+/* 打开软件先读回本机存档 */
+restore();
+render();
+
+/* ---------- 吊销（作废）清单：卡密页「刷新状态」 ---------- */
+window.__REV = null; window.__REVAT = 0;
+/* 网页版由收款台 worker 同源转发（避免跨域/第三方拦截），App 内仍读站点绝对地址 */
+var REV_URL = (/^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname))
+  ? '/api/revoked' : 'https://xinyu828.asia/gdzk/revoked.json';
+function loadRevoked(cb, _try) {
+  _try = _try || 0;
+  httpReq('GET', REV_URL + '?t=' + Date.now(), '', function (c, t) {
+    var map = {};
+    try { (JSON.parse(t).list || []).forEach(function (x) { if (x && x.h) map[x.h] = x.at || 1; }); } catch (e) { map = null; }
+    if (c !== 200 || !map) {
+      if (_try < 1) { setTimeout(function () { loadRevoked(cb, _try + 1); }, 900); return; }
+      if (cb) cb(false); return;
+    }
+    window.__REV = map; window.__REVAT = Date.now();
+    if (cb) cb(true);
+  });
+}
+(function () {
+  var b = document.getElementById('revchk');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    b.disabled = true; b.textContent = '刷新中…';
+    loadRevoked(function (ok) {
+      b.disabled = false; b.textContent = '刷新状态';
+      try { render(); } catch (e) {}
+      if (!ok) { KAlert('刷新失败：服务器没返回正常数据，过几秒再点一次'); return; }
+      /* 只统计本机还留着的卡，已删掉的卡不再算进「作废」 */
+      var rev = window.__REV || {};
+      var mine = 0, expd = 0, live = 0;
+      (rows || []).forEach(function (r) {
+        try {
+          if (rev[sha256hex(normCode(r.code))]) { mine++; return; }
+          var v = L.parse(r.code);
+          if (v && v.ok) live++; else if (v && v.expired) expd++;
+        } catch (e) { live++; }
+      });
+      var total = Object.keys(rev).length;
+      var msg = '已是最新\n\n本机卡密 ' + rows.length + ' 张：';
+      if (mine) msg += '\n· 已作废 ' + mine + ' 张（点「已作废」可只看这些）';
+      msg += '\n· 可正常使用 ' + live + ' 张';
+      if (expd) msg += '\n· 已过期 ' + expd + ' 张';
+      if (!mine) msg += '\n\n本机没有作废的卡。';
+      if (total > mine) msg += '\n\n云端作废清单累计 ' + total + ' 条（包含以前删掉、已不在本机的卡，不影响这里）。';
+      KAlert(msg);
+    });
+  });
+})();
+setTimeout(function () { loadRevoked(function () { try { render(); } catch (e) {} }); }, 900);
+
+function syncKind() {
+  var k = (document.querySelector('input[name=t]:checked') || {}).value || 'd';
+  var fd = document.getElementById('fDays'), ft = document.getElementById('fTimes');
+  if (fd) fd.style.display = (k === 'd' || k === 'b') ? '' : 'none';
+  if (ft) ft.style.display = (k === 'k' || k === 'b') ? '' : 'none';
+}
+document.querySelectorAll('input[name=t]').forEach(function (r) {
+  r.addEventListener('change', syncKind);
+});
+syncKind();
+
+$('#go').addEventListener('click', function () {
+  var kind = document.querySelector('input[name=t]:checked').value;
+  var forever = kind === 'p';
+  var hasDays = (kind === 'd' || kind === 'b');
+  var hasTimes = (kind === 'k' || kind === 'b');
+  var days = hasDays ? parseInt($('#days').value, 10) : 0;
+  var tkv = hasTimes ? parseInt($('#times').value, 10) : 0;
+  var cnt = parseInt($('#cnt').value, 10);
+  if (hasDays && (isNaN(days) || days < 1 || days > 65534)) { KAlert('有效天数填 1 到 65534 之间的整数'); return; }
+  if (hasTimes && (isNaN(tkv) || tkv < 1 || tkv > 255)) { KAlert('次数填 1 到 255 之间的整数'); return; }
+  if (isNaN(cnt) || cnt < 1) cnt = 1;
+  if (cnt > 200) cnt = 200;
+
+  var batch = [];
+  for (var i = 0; i < cnt; i++) {
+    var code = L.makeCode(hasDays ? days : 0, forever, hasTimes ? tkv : 0);
+    var v = L.parse(code);
+    if (!v.ok) { KAlert('自检失败，请勿使用这批卡密'); return; }
+    batch.push({
+      code: code, exp: v.exp, forever: !!v.forever, ticket: !!v.ticket, both: !!v.both,
+      kind: forever ? 'p' : (hasDays && hasTimes ? 'b' : (hasTimes ? 'k' : 'd')),
+      total: v.total || 0,
+      at: fullStamp(), ts: Date.now(),
+      dev: deviceInfo(), did: DEV_ID
+    });
+  }
+  rows = batch.concat(rows);          /* 新生成的排在最前面，旧的往后接，不覆盖 */
+  if (rows.length > 1000) rows = rows.slice(0, 1000);
+  render();
+  persist();
+  if (typeof showPg === 'function') showPg('cards');
+});
+
+/* 提醒忽略名单：name:xxx / phone:xxx */
+function ignList() {
+  try { var a = JSON.parse(localStorage.getItem('kg_ign') || '[]'); return Array.isArray(a) ? a : []; }
+  catch (e) { return []; }
+}
+
+/* 「已移除」的卡：管理员在账号里移除后，这张卡不再出现在授权列表，需要手动恢复才会再用 */
+function goneMap() {
+  try { var o = JSON.parse(localStorage.getItem('kg_gone') || '{}'); return o && typeof o === 'object' ? o : {}; }
+  catch (e) { return {}; }
+}
+function goneMark(codes) {
+  var m = goneMap(), n = 0;
+  (codes || []).forEach(function (c) {
+    var k = normCode(c || '');
+    if (!k) return;
+    if (!m[k]) { m[k] = Date.now(); n++; }
+  });
+  try { localStorage.setItem('kg_gone', JSON.stringify(m)); } catch (e) {}
+  return n;
+}
+function goneClear(code) {
+  var m = goneMap(), k = normCode(code || '');
+  if (m[k]) { delete m[k]; try { localStorage.setItem('kg_gone', JSON.stringify(m)); } catch (e) {} }
+}
+
+function render() {
+  var out = $('#out');
+  if (!rows.length) {
+    out.innerHTML = '<div class="empty">还没有生成</div>';
+    ['#copy', '#csv', '#clear'].forEach(function (s) { $(s).disabled = true; });
+    $('#saved').textContent = '本机已存 0 张';
+    return;
+  }
+  var USED = window.__USED || {};
+  var dup = window.__DUP || { name: {}, phone: {} };
+  var REV = window.__REV || {};
+  var isRev = function (r) { return !!REV[sha256hex(normCode(r.code))]; };
+  var item = function (r, i) {
+    var tag = r.both ? '<span class="tag">限时+限次</span>'
+      : (r.ticket ? '<span class="tag">限次</span>'
+        : (r.forever ? '<span class="tag p">永久</span>' : '<span class="tag">限时</span>'));
+    var u = USED[normCode(r.code)];
+    var meta = (r.both ? ('到期 ' + (r.exp ? r.exp + ' 00:00' : '—') + ' · 共 ' + (r.total || 0) + ' 次')
+      : (r.ticket ? ('共 ' + (r.total || 0) + ' 次')
+        : (r.forever ? '永久有效' : ('到期 ' + (r.exp ? r.exp + ' 00:00' : '—')))))
+      + ' · ' + fmtAt(r.at) + (r.dev ? (' · ' + r.dev) : '');
+    var synced = !!window.__USEDAT;
+    var dead = isRev(r);
+    var gone = !!goneMap()[normCode(r.code)];
+    var st = gone
+      ? '<span class="st" style="background:#f3f5f9;color:#8695aa">已移除</span>'
+      : dead
+      ? '<span class="st" style="background:#ffe9e9;color:#c53030">已作废' + (window.__REVAT ? '' : '?') + '</span>'
+      : (u
+        ? '<span class="st on">已使用' + (u.times && u.times > 1 ? ' ' + u.times + ' 次' : '') + '</span>'
+        : (synced ? '<span class="st off">未使用</span>' : '<span class="st off">同步中…</span>'));
+    var who = u ? ((u.name || '未登录') + (u.phone ? ' · ' + u.phone : '')) : '';
+    return '<div class="carditem">'
+      + '<div class="cline">'
+      + '<input type="checkbox" data-pick="' + r.code + '"' + (SEL[r.code] ? ' checked' : '') + ' style="width:16px;height:16px;accent-color:#4a7dff;margin-right:2px">'
+      + '<span class="idx2">' + (i + 1) + '</span>'
+      + '<span class="code" data-c="' + r.code + '" onclick="oneCopy(this)">' + r.code + '</span>'
+      + tag + st
+      + (gone ? '<button class="ghost" data-gback="' + r.code + '" style="padding:1px 8px;font-size:11px;border-radius:99px;box-shadow:none">重新启用</button>' : '')
+      + '<button class="del" data-del="' + i + '">\u2715</button>'
+      + '</div>'
+      + '<div class="cmeta">' + meta + (who ? ' · ' + who : '') + (gone ? ' · 已从账号移除，不再出现在授权列表' : '') + '</div>'
+      + '<div class="cmeta" style="margin-top:2px">' + (u ? ('使用设备：' + (devLabel(u) || '未知')) : '还没人激活') + '</div>'
+      + '</div>';
+  };
+  var ga = [], gb = [], gr = [];
+  rows.forEach(function (r, i) {
+    var t = { r: r, i: i };
+    if (isRev(r)) gr.push(t);
+    else if (USED[normCode(r.code)]) ga.push(t);
+    else gb.push(t);
+  });
+  var h = '';
+  var f = window.__CF || 'all';
+  if (ga.length && f !== 'off' && f !== 'rev') {
+    h += '<div class="gsep on">已激活 ' + ga.length + ' 张</div>';
+    ga.forEach(function (x) { h += item(x.r, x.i); });
+  }
+  if (gb.length && f !== 'on' && f !== 'rev') {
+    h += '<div class="gsep off">未激活 ' + gb.length + ' 张</div>';
+    gb.forEach(function (x) { h += item(x.r, x.i); });
+  }
+  if (gr.length && f !== 'on' && f !== 'off') {
+    h += '<div class="gsep" style="color:#c53030">已作废 ' + gr.length + ' 张 · 授权时可复活成新卡</div>';
+    gr.forEach(function (x) { h += item(x.r, x.i); });
+  }
+  if (!h) h = '<div class="empty">这一栏暂时没有卡密</div>';
+  var bOn = document.querySelector('#segCards button[data-cf="on"]');
+  if (bOn) bOn.textContent = (window.__USEDAT ? '已激活 ' : '已激活 ') + ga.length;
+  var bOff = document.querySelector('#segCards button[data-cf="off"]');
+  if (bOff) bOff.textContent = '未激活 ' + gb.length;
+  var bRev = document.querySelector('#segCards button[data-cf="rev"]');
+  if (bRev) bRev.textContent = '已作废 ' + gr.length;
+  out.innerHTML = h;
+  ['#copy', '#csv', '#clear'].forEach(function (s) { $(s).disabled = false; });
+  $('#saved').textContent = '本机已存 ' + rows.length + ' 张';
+  paintSel();
+}
+function selList() {
+  return rows.filter(function (r) { return SEL[r.code]; }).map(function (r) { return r.code; });
+}
+function paintSel() {
+  var n = selList().length;
+  var b = document.getElementById('bdel');
+  if (b) { b.disabled = !n; b.textContent = n ? ('批量删除 ' + n) : '批量删除'; }
+  var a = document.getElementById('bsel');
+  if (a) a.textContent = (n && n === rows.length) ? '取消全选' : '全选';
+}
+
+$('#copy').addEventListener('click', function () {
+  var txt = rows.map(function (r) { return r.code + ',' + (r.forever ? '永久' : r.exp) + (r.ticket ? (',' + (r.total || 0) + ' 次') : ''); }).join('\n');
+  if (nCopy(txt)) {
+    $('#copy').textContent = '已复制 ' + rows.length + ' 张';
+    setTimeout(function () { $('#copy').textContent = '复制全部'; }, 1400);
+    return;
+  }
+  navigator.clipboard.writeText(txt).then(function () {
+    $('#copy').textContent = '已复制';
+    setTimeout(function () { $('#copy').textContent = '复制全部'; }, 1200);
+  }, function () {
+    var ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    $('#copy').textContent = '已复制';
+    setTimeout(function () { $('#copy').textContent = '复制全部'; }, 1200);
+  });
+});
+
+$('#csv').addEventListener('click', function () {
+  var lines = ['序号,卡密,类型,到期日'];
+  rows.forEach(function (r, i) {
+    lines.push([i + 1, r.code, r.forever ? '永久' : (r.both ? '限时+限次' : (r.ticket ? '限次' : '限时')), r.forever ? '永久' : r.exp, r.ticket ? (r.total || 0) : ''].join(','));
+  });
+  var txt = lines.join('\n');
+  if (nShare(txt)) return;
+  var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '卡密_' + nowStamp() + '.csv';
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+});
+
+function oneCopy(td) {
+  var c = td.getAttribute('data-c');
+  if (nCopy(c)) {
+    td.style.color = '#fff';
+    setTimeout(function () { td.style.color = '#0f7d52'; }, 600);
+  }
+}
+
+/* ---------- 云端：明文库（私有仓库，可对比可显示）+ 指纹库（公开，网页版校验） ---------- */
+var PRIV_API = 'https://api.github.com/repos/jx0529/gdzk-users/contents/cards.json';
+var TRASH_API = 'https://api.github.com/repos/jx0529/gdzk-users/contents/deleted.json';
+var PUB_API = 'https://api.github.com/repos/jx0529/xinyu-notes/contents/gdzk/lic.json';
+
+var _cbSeq = 0, _cbs = {};
+window.__httpCb = function (id, code, text) {
+  var f = _cbs[id];
+  if (f) { delete _cbs[id]; f(code, text); }
+};
+function httpReq(method, url, body, cb) {
+  var id = ++_cbSeq;
+  _cbs[id] = cb;
+  /* 通知：原生侧回来时统一进 window.__httpCb(id, code, text) */
+  try {
+    if (!window.Native || !Native.http) { delete _cbs[id]; cb(-1, '本机不支持联网，请更新生成器'); return; }
+    Native.http(method, url, (Native.token ? Native.token() : ''), body || '', id);
+  } catch (e) { delete _cbs[id]; cb(-1, String(e)); }
+}
+function b64utf8(str) { return btoa(unescape(encodeURIComponent(str))); }
+function unb64utf8(b) { return decodeURIComponent(escape(atob(String(b).replace(/\s/g, '')))); }
+
+function readJson(url, cb) {
+  httpReq('GET', url, '', function (code, text) {
+    if (code !== 200) { cb(code, null, String(text).slice(0, 140)); return; }
+    var j, obj = null;
+    try { j = JSON.parse(text); } catch (e) { cb(-1, null, '返回格式异常'); return; }
+    try { obj = JSON.parse(unb64utf8(j.content || '')); } catch (e) { obj = null; }
+    cb(200, { sha: j.sha, obj: obj }, '');
+  });
+}
+function writeJson(url, sha, obj, msg, cb) {
+  var body = JSON.stringify({
+    message: msg, content: b64utf8(JSON.stringify(obj)), branch: 'main', sha: sha
+  });
+  httpReq('PUT', url, body, function (code, text) { cb(code, String(text).slice(0, 200)); });
+}
+
+/* 明文库（私有）：{cards:[{code,forever,exp,at,dev,did,m}]} */
+function loadPriv(cb) {
+  readJson(PRIV_API, function (code, r, err) {
+    if (code !== 200) { cb(code, null, err); return; }
+    var cards = (r.obj && r.obj.cards) ? r.obj.cards.filter(function (c) { return c && c.code; }) : [];
+    cb(200, { sha: r.sha, cards: cards }, '');
+  });
+}
+function savePriv(sha, cards, msg, cb) {
+  writeJson(PRIV_API, sha, {
+    v: 1, updated: new Date().toISOString(), count: cards.length, cards: cards
+  }, msg, cb);
+}
+/* 回收站（私有）：删掉的卡先存这里，误删能捞回来 */
+function pushTrash(cards, why, cb) {
+  readJson(TRASH_API, function (tc, tr) {
+    var obj = (tc === 200 && tr.obj) ? tr.obj : { v: 1, list: [] };
+    var tsha = (tc === 200) ? tr.sha : null;
+    var list = obj.list || [];
+    var now = new Date().toISOString();
+    cards.forEach(function (c) {
+      list = list.filter(function (x) { return normCode(x.code) !== normCode(c.code); });
+      list.push({
+        code: normCode(c.code), forever: !!c.forever, exp: c.exp || '',
+        at: c.at || now, delAt: now, why: why || '删除'
+      });
+    });
+    writeJson(TRASH_API, tsha, { v: 1, updated: now, list: list.slice(-1000) }, '回收站备份 ' + cards.length + ' 张', function () {
+      cb();
+    });
+  });
+}
+
+/* 卡型统一文案，供列表、导出、云端清单共用 */
+function cardText(c) {
+  var n = c.total || 0;
+  if (c.forever) return '永久';
+  var e = c.exp ? ('至 ' + c.exp + ' 00:00') : '';
+  if (c.both) return '限时+限次 ' + e + ' / ' + n + ' 次';
+  if (c.ticket) return '限次 ' + n + ' 次';
+  return '限时 ' + e;
+}
+
+/* 指纹库（公开）：只增不减，网页版据此认卡 */
+function publishPub(cards, cb) {
+  readJson(PUB_API, function (code, r, err) {
+    if (code !== 200) { cb(code, 0, 0); return; }
+    var cur = {}, add = 0;
+    ((r.obj && r.obj.cards) || []).forEach(function (c) { if (c && c.h) cur[c.h] = c; });
+    cards.forEach(function (c) {
+      var h = sha256hex(normCode(c.code));
+      /* 卡型与次数每次都按当前卡面重算，老记录会被纠正（永久卡一律不带次数） */
+      var rec = {
+        h: h, t: c.at || '', dev: c.dev || '', did: String(c.did || '').slice(0, 8),
+        m: cardText(c),
+        k: c.forever ? 'p' : (c.both ? 'b' : (c.ticket ? 'k' : 'd')),
+        n: (c.forever || !c.ticket) ? 0 : (c.total || 0),
+        e: (!c.forever && c.exp) ? c.exp : ''
+      };
+      if (!cur[h]) { cur[h] = rec; add++; }
+      else {
+        var o = cur[h];
+        if (o.m !== rec.m || o.k !== rec.k || o.n !== rec.n || o.e !== rec.e) {
+          o.m = rec.m; o.k = rec.k; o.n = rec.n; o.e = rec.e;
+          if (rec.e) o.e = rec.e;
+        }
+      }
+    });
+    var arr = Object.keys(cur).map(function (k) { return cur[k]; });
+    writeJson(PUB_API, r.sha, { v: 1, updated: new Date().toISOString(), count: arr.length, cards: arr },
+      '卡密指纹清单同步', function (c2) { cb(c2, arr.length, add); });
+  });
+}
+function dropPub(hashList, cb) {
+  readJson(PUB_API, function (code, r) {
+    if (code !== 200) { cb(code, 0); return; }
+    var cur = {};
+    ((r.obj && r.obj.cards) || []).forEach(function (c) { if (c && c.h) cur[c.h] = c; });
+    hashList.forEach(function (h) { delete cur[h]; });
+    var arr = Object.keys(cur).map(function (k) { return cur[k]; });
+    writeJson(PUB_API, r.sha, { v: 1, updated: new Date().toISOString(), count: arr.length, cards: arr },
+      '删除卡密指纹', function (c2) { cb(c2, arr.length); });
+  });
+}
+
+function rowToCard(x) {
+  return {
+    code: x.code, forever: !!x.forever, exp: x.exp || '',
+    at: fmtAt(x.at), dev: x.dev || '', did: String(x.did || '').slice(0, 8),
+    m: cardText(x),
+    k: x.forever ? 'p' : (x.both ? 'b' : (x.ticket ? 'k' : 'd')),
+    n: x.total || 0,
+    e: (!x.forever && x.exp) ? x.exp : ''
+  };
+}
+
+/* ---------- 同步到云端：本机 -> 私有明文库 -> 公开指纹库 ---------- */
+function syncNow(cb) {
+  if (!rows.length) { if (cb) cb(-1, 'empty'); return; }
+  loadPriv(function (code, r, err) {
+    if (code !== 200) { if (cb) cb(code, err); return; }
+    var map = {}, added = 0;
+    r.cards.forEach(function (c) { map[normCode(c.code)] = c; });
+    rows.forEach(function (x) {
+      var k = normCode(x.code);
+      if (!map[k]) { map[k] = rowToCard(x); added++; }
+    });
+    var arr = Object.keys(map).map(function (k) { return map[k]; });
+    savePriv(r.sha, arr, '生成器同步卡密', function (c2, t2) {
+      if (c2 !== 200 && c2 !== 201) { if (cb) cb(c2, t2); return; }
+      publishPub(arr, function (c3, total, addPub) {
+        try {
+          document.getElementById('synced').textContent =
+            '本机 ' + rows.length + ' 张 · 云端 ' + arr.length + ' 张 · ' + fullStamp();
+        } catch (e) {}
+        if (cb) cb(200, { added: added, total: total, addPub: addPub, cloud: arr.length });
+      });
+    });
+  });
+}
+window.__syncNow = syncNow;
+
+var syncBtn = document.getElementById('sync');
+if (syncBtn) syncBtn.addEventListener('click', function () {
+  if (!rows.length) { KAlert('本机还没有卡密'); return; }
+  var btn = syncBtn;
+  btn.disabled = true; btn.textContent = '同步中…';
+  syncNow(function (c, info) {
+    btn.disabled = false; btn.textContent = '同步到云端';
+    if (c !== 200) { KAlert('同步失败（' + c + '）\n' + (info && info.msg ? info.msg : (info || ''))); return; }
+    KAlert('同步完成\n本机 ' + rows.length + ' 张，本次新增 ' + info.added + ' 张\n'
+      + '云端明文库共 ' + info.cloud + ' 张\n网页版指纹清单共 ' + (info.total || '?') + ' 张（补了 ' + (info.addPub || 0) + ' 条）');
+  });
+});
+
+/* ---------- 批量选择 / 批量删除（先进回收站，可恢复） ---------- */
+document.addEventListener('change', function (e) {
+  var cb = e.target;
+  if (!cb || !cb.getAttribute || !cb.getAttribute('data-pick')) return;
+  var c = cb.getAttribute('data-pick');
+  if (cb.checked) SEL[c] = 1; else delete SEL[c];
+  paintSel();
+});
+
+document.getElementById('bsel').addEventListener('click', function () {
+  var all = selList().length === rows.length && rows.length > 0;
+  SEL = {};
+  if (!all) rows.forEach(function (r) { SEL[r.code] = 1; });
+  render();
+});
+
+document.getElementById('bdel').addEventListener('click', function () {
+  var codes = selList();
+  if (!codes.length) return;
+  var self = this;
+  KConfirm('批量删除 ' + codes.length + ' 张卡？\n\n会同时删掉：本机、云端明文库、网页版指纹库。\n删除的卡会先进「回收站」，误删可以在回收站恢复。', function (yes) {
+    if (!yes) return;
+    KPrompt('确认删除 ' + codes.length + ' 张？\n这一步会让这些卡立刻失效，已卖出去的也会退回免费版。\n\n输入 DELETE 继续：', 'DELETE', function (typed) {
+      if (typed === null) return;
+      if (String(typed).trim().toUpperCase() !== 'DELETE') { KAlert('已取消，什么都没删'); return; }
+      runBatchDelete(codes, self);
+    });
+  });
+});
+
+function runBatchDelete(codes, btn) {
+
+  btn.disabled = true; btn.textContent = '删除中…';
+  var idx = {};
+  codes.forEach(function (c) { idx[normCode(c)] = 1; });
+
+  /* 1) 先进回收站，保证误删能捞回来 */
+  var picked = codes.map(function (c) {
+    var src = null;
+    rows.forEach(function (r) { if (r.code === c) src = r; });
+    return src || { code: c };
+  });
+  pushTrash(picked, '批量删除', function () {
+      /* 2) 本机 */
+      rows = rows.filter(function (r) { return !idx[normCode(r.code)]; });
+      SEL = {}; render(); persist();
+      /* 3) 云端明文库 */
+      loadPriv(function (code, res, err) {
+        if (code !== 200) { btn.disabled = false; paintSel(); KAlert('本机已删、已进回收站，云端没连上：' + (err || code)); return; }
+        var keep = res.cards.filter(function (c) { return !idx[normCode(c.code)]; });
+        savePriv(res.sha, keep, '批量删除 ' + codes.length + ' 张卡密', function (c2) {
+          if (c2 !== 200 && c2 !== 201) { btn.disabled = false; paintSel(); KAlert('云端明文库删除失败 ' + c2 + '（本机已删）'); return; }
+          /* 4) 指纹库 */
+          var hs = codes.map(function (c) { return sha256hex(normCode(c)); });
+          dropPub(hs, function (c3, pubN) {
+            btn.disabled = false; paintSel();
+            document.getElementById('synced').textContent =
+              '本机 ' + rows.length + ' 张 · 云端 ' + keep.length + ' 张 · ' + fullStamp();
+            KAlert('已删除 ' + codes.length + ' 张\n云端明文库剩 ' + keep.length + ' 张，网页版指纹清单剩 ' + (pubN || '?') + ' 张\n\n删错了？点「回收站」可以恢复。');
+          });
+        });
+      });
+    });
+}
+
+/* ---------- 回收站：恢复误删的卡 ---------- */
+document.getElementById('trash').addEventListener('click', function () {
+  var btn = this, box = document.getElementById('cmpbox');
+  btn.disabled = true; btn.textContent = '读取中…';
+  readJson(TRASH_API, function (code, r) {
+    btn.disabled = false; btn.textContent = '回收站';
+    if (code !== 200) { box.innerHTML = '<div class="cmp">回收站还没用过，或者没连上（' + code + '）。</div>'; return; }
+    var list = (r.obj && r.obj.list) || [];
+    if (!list.length) { box.innerHTML = '<div class="cmp">回收站是空的。</div>'; return; }
+    var h = '<div class="cmp"><b>回收站 ' + list.length + ' 张</b>'
+      + '<div class="dim" style="margin:6px 0;font-size:11.5px">这些卡已从本机/云端/指纹库删除。点「恢复」会重新放回本机和云端（网页版需再点一次「同步到云端」）。</div>';
+    list.slice().reverse().forEach(function (x) {
+      h += '<div style="padding:7px 0;border-top:1px solid rgba(20,40,90,.07);font-size:12px">'
+        + '<span style="font-family:ui-monospace,monospace;color:#0f7d52">' + esc2(x.code) + '</span>'
+        + '<span style="color:#8695aa;margin-left:8px">删于 ' + fmt(x.delAt) + '</span>'
+        + '<button class="ghost" data-restore="' + esc2(x.code) + '" style="margin-left:8px;padding:1px 8px;font-size:11px;border-radius:99px">恢复</button>'
+        + '</div>';
+    });
+    h += '<div style="margin-top:10px"><button class="ghost" id="trashAll">全部恢复</button></div></div>';
+    box.innerHTML = h;
+
+    var restore = function (codes, done) {
+      var got = 0;
+      codes.forEach(function (c) {
+        var src = null;
+        list.forEach(function (x) { if (normCode(x.code) === normCode(c)) src = x; });
+        var card = { code: normCode(c), forever: src ? !!src.forever : true, exp: (src && src.exp) || '', at: (src && src.at) || new Date().toISOString(), dev: '' };
+        var dup = false;
+        rows.forEach(function (r) { if (normCode(r.code) === normCode(card.code)) dup = true; });
+        if (!dup) rows.push(card);
+        if (++got === codes.length) { persist(); render(); if (done) done(); }
+      });
+    };
+    box.querySelectorAll('[data-restore]').forEach(function (b) {
+      b.onclick = function () {
+        var c = b.getAttribute('data-restore');
+        restore([c], function () {
+          b.disabled = true; b.textContent = '已放回本机';
+          KAlert('已放回本机：' + c + '\n\n再点「同步到云端」，网页版才会认这张卡。');
+        });
+      };
+    });
+    document.getElementById('trashAll').onclick = function () {
+      var all = list.map(function (x) { return x.code; });
+      restore(all, function () {
+        KAlert('已放回本机 ' + all.length + ' 张\n再点「同步到云端」推上去。');
+      });
+    };
+  });
+});
+
+/* ---------- 「重新启用」：清掉已移除标记，这张卡可以再次授权 ---------- */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-gback]');
+  if (!b) return;
+  var code = b.getAttribute('data-gback') || '';
+  goneClear(code);
+  try { render(); } catch (err) {}
+  try { if (window.KToast) KToast('已恢复：' + code + ' 可以再次授权'); } catch (err) {}
+});
+
+/* ---------- 单张删除：本机 + 明文库 + 指纹库 ---------- */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-del]');
+  if (!b) return;
+  var i = parseInt(b.getAttribute('data-del'), 10);
+  var r = rows[i];
+  if (!r) return;
+  KConfirm('删除这张卡？\n\n' + r.code + '\n\n本机、云端明文库、网页版指纹库会一起删掉。\n删错了可以在「回收站」里恢复。', function (yes) {
+    if (!yes) return;
+    pushTrash([r], '单张删除', function () { delOne(); });
+  });
+  function delOne() {
+  rows.splice(i, 1); render(); persist();
+  loadPriv(function (code, res, err) {
+    if (code !== 200) { KAlert('本机已删，云端没连上：' + (err || code)); return; }
+    var keep = res.cards.filter(function (c) { return normCode(c.code) !== normCode(r.code); });
+    savePriv(res.sha, keep, '删除卡密 ' + r.code, function (c2, t2) {
+      if (c2 !== 200 && c2 !== 201) { KAlert('云端明文库删除失败 ' + c2); return; }
+      dropPub([sha256hex(normCode(r.code))], function (c3, pubN) {
+        document.getElementById('synced').textContent =
+          '本机 ' + rows.length + ' 张 · 云端 ' + keep.length + ' 张 · ' + fullStamp();
+        KAlert('已删除\n云端明文库剩 ' + keep.length + ' 张，网页版指纹清单剩 ' + (pubN || '?') + ' 张');
+      });
+    });
+  });
+  }
+});
+
+/* ---------- 使用记录：谁用了哪张卡 ---------- */
+(function () {
+  var btn = document.getElementById('usage');
+  if (!btn) return;
+  var API = 'https://api.xinyu828.asia';
+  var KEY = '80992e199b6c33642241475e4863cf39';
+
+  function esc2(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function fmt(t) {
+    if (!t) return '—';
+    var d = new Date(t);
+    if (isNaN(d.getTime())) return esc2(t);
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' '
+      + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+
+  /* 远程授权：选一张空闲卡，直接挂到对方账号，他登录后自动开通 */
+  /* 这个账号名下有没有还在生效的卡（本地卡号自解码 + 吊销表判断） */
+  function liveCardOf(phone) {
+    var USED = window.__USED || {}, REV = window.__REV || {};
+    var best = null;
+    var today = (function () {
+      var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    })();
+    Object.keys(USED).forEach(function (k) {
+      var u = USED[k];
+      if (!u || u.phone !== phone) return;
+      var code = String(u.code || '');
+      if (code.length !== 20) return;
+      if (REV[sha256hex(code)]) return;
+      try { if (goneMap()[normCode(code)]) return; } catch (e0) {}   /* 已被「移除卡」摘掉的不算 */
+      var v = null;
+      try { v = L.parse(code); } catch (e) { return; }
+      if (!v || !v.ok) return;
+      var exp = String(v.exp || '');
+      if (!v.forever && exp && exp !== '永久' && exp < today) return;
+      best = { code: code, forever: !!v.forever, ticket: !!v.ticket, both: !!v.both,
+        total: v.total || 0, exp: exp };
+    });
+    return best;
+  }
+
+  function upgradeGrant(phone, nm, lc) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(12,20,40,.55);'
+      + 'display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(2px)';
+    var kindTxt = lc.forever ? '永久' : (lc.both ? ('至 ' + lc.exp + ' · ' + lc.total + ' 次')
+      : (lc.ticket ? ('限次 ' + lc.total + ' 次') : ('到期 ' + lc.exp)));
+    var h = '<div style="width:100%;max-width:390px;background:#fff;border-radius:18px;padding:18px;'
+      + 'box-shadow:0 24px 60px rgba(10,25,60,.28);max-height:86vh;overflow:auto">'
+      + '<div style="font-size:15.5px;font-weight:800;color:#17213a">升级 ' + esc2(nm || '这位用户') + ' 的卡密</div>'
+      + '<div style="font-size:12px;color:#8695aa;margin:6px 0 12px;line-height:1.7">手机号 ' + esc2(phone)
+      + ' 已有一张生效的卡，不能再挂第二张。</div>'
+      + '<div style="padding:11px;border-radius:12px;background:#f2fbf6;border:1px solid #c6e8d7">'
+      + '<div style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#0b5f3f;word-break:break-all">'
+      + esc2(lc.code) + '</div>'
+      + '<div style="font-size:11.5px;color:#0f7d52;margin-top:4px">' + esc2(kindTxt) + '</div></div>';
+
+    if (lc.forever) {
+      h += '<div style="font-size:12.5px;color:#b45309;margin-top:12px;line-height:1.7">'
+        + '已经是永久卡，不能再加时间或次数。要换更长/更多次的卡，先到账号卡上点「移除卡」再授权。</div>';
+    } else {
+      h += '<div style="font-size:11.5px;color:#8695aa;margin:12px 0 7px">在这张卡基础上加，旧卡同时作废，生成一个新卡号：</div>'
+        + '<div style="display:flex;gap:7px;flex-wrap:wrap">';
+      if (!lc.ticket || lc.both) {
+        h += '<button data-gup="days:30" style="padding:10px 13px;border-radius:11px;font-size:12.5px">+30 天</button>'
+          + '<button data-gup="days:90" style="padding:10px 13px;border-radius:11px;font-size:12.5px">+90 天</button>'
+          + '<button data-gup="days:365" style="padding:10px 13px;border-radius:11px;font-size:12.5px">+365 天</button>';
+      }
+      if (lc.total > 0) {
+        h += '<button data-gup="times:10" style="padding:10px 13px;border-radius:11px;font-size:12.5px">+10 次</button>'
+          + '<button data-gup="times:50" style="padding:10px 13px;border-radius:11px;font-size:12.5px">+50 次</button>';
+      }
+      h += '<button data-gup="forever" style="padding:10px 13px;border-radius:11px;font-size:12.5px;'
+        + 'background:#eefaf3;border:1px solid #c6e8d7;color:#0f7d52">转成永久</button>'
+        + '</div>';
+    }
+    h += '<button data-gx="1" style="width:100%;margin-top:12px;padding:10px;border-radius:11px;'
+      + 'border:1px solid #e6ebf5;background:#fff;color:#7b889c;box-shadow:none;font-size:13px">取消</button></div>';
+    d.innerHTML = h;
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) {
+      if (e.target === d) { d.remove(); return; }
+      var bt = e.target.closest ? e.target.closest('button') : null;
+      if (!bt) return;
+      if (bt.hasAttribute('data-gx')) { d.remove(); return; }
+      var spec = bt.getAttribute('data-gup');
+      if (!spec) return;
+      var add2 = 'days', n2 = 0;
+      if (spec === 'forever') add2 = 'forever';
+      else { add2 = spec.split(':')[0]; n2 = parseInt(spec.split(':')[1], 10) || 0; }
+      var old = bt.textContent;
+      bt.disabled = true; bt.textContent = '处理中…';
+      var body = JSON.stringify({ key: KEY, action: 'upgrade', phone: phone, add: add2, n: n2 });
+      httpReq('POST', API + '/api/acctadmin', body, function (c, tx) {
+        var r = null; try { r = JSON.parse(tx); } catch (e) { r = null; }
+        bt.disabled = false; bt.textContent = old;
+        if (!r || !r.ok) { KAlert('升级失败：' + String((r && r.msg) || tx || c).slice(0, 100)); return; }
+        d.remove();
+        var fin = function (head) {
+          KAlert(head + '：新卡 ' + r.code + '\n' + ((r.meta && r.meta.m) || '')
+            + '\n\n旧卡已作废，他打开软件就生效，不用手动输卡号。');
+          try { refreshUsage(true); } catch (e) {}
+          try { loadRevoked(function () { try { render(); } catch (e2) {} }); } catch (e3) {}
+        };
+        if (r.bound === false) {
+          if (window.KToast) KToast('升级完成，正在确认挂到账号上…');
+          window.ensureBound(phone, r.code, function (okb, tn) {
+            if (okb) fin('已升级');
+            else fin('新卡已生成（自动补挂 ' + tn + ' 次没成功，可再点一次升级或稍后刷新）');
+          });
+          return;
+        }
+        fin('已升级');
+      });
+    });
+  }
+
+  /* 用云端实时卡列表算「这张号名下还有没有生效的卡」，避免本地快照过期导致误判 */
+  function liveCardOfList(list) {
+    var best = null;
+    var today = (function () {
+      var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    })();
+    (list || []).forEach(function (c0) {
+      var code = String((c0 && c0.code) || '');
+      if (!code) return;
+      try { if (goneMap()[normCode(code)]) return; } catch (e0) {}
+      var v = null;
+      try { v = L.parse(code); } catch (e) { return; }
+      if (!v || !v.ok) return;
+      var exp = String(v.exp || '');
+      if (!v.forever && exp && exp !== '永久' && exp < today) return;
+      var o = { code: code, forever: !!v.forever, ticket: !!v.ticket, both: !!v.both, total: v.total || 0, exp: exp };
+      if (o.forever) best = o;
+      else if (!best) best = o;
+    });
+    return best;
+  }
+
+  function grantPicker(phone, nm) {
+    /* 先问云端：这个号现在到底还有没有生效的卡 */
+    httpReq('POST', API + '/api/acctadmin', JSON.stringify({ key: KEY, action: 'get', phone: phone }), function (c, tx) {
+      var live = null, okNet = false;
+      try {
+        var d0 = JSON.parse(tx);
+        if (d0 && d0.ok) {
+          okNet = true;
+          var cards0 = (d0.cards || []).filter(function (x) {
+            try { return !(goneMap()[normCode(x.code || '')]); } catch (e1) { return true; }
+          });
+          live = liveCardOfList(cards0);
+        }
+      } catch (e2) { okNet = false; }
+      if (!okNet) { try { live = liveCardOf(phone); } catch (e3) { live = null; } }
+      grantPicker2(phone, nm, live);
+    });
+  }
+
+  function grantPicker2(phone, nm, LIVE0) {
+    if (LIVE0) { upgradeGrant(phone, nm, LIVE0); return; }
+    var USED = window.__USED || {};
+    var REV = window.__REV || {};
+    var isDead = function (c) { return !!REV[sha256hex(normCode(c))]; };
+    var allRows = (typeof rows !== 'undefined' ? rows : []);
+    var free = [], dead = [];
+    var GONE = goneMap();
+    allRows.forEach(function (r) {
+      var u = USED[normCode(r.code)];
+      if (GONE[normCode(r.code)]) return;      /* 已被「移除卡」摘掉的卡，不再自动出现 */
+      if (isDead(r.code)) { if (!u || !u.phone) dead.push(r); return; }
+      if (u) return;                 /* 用过的卡不再列出来，避免重复挂 */
+      free.push(r);
+    });
+    var pick = free.slice(0, 6);
+    if (pick.length < 6) pick = pick.concat(dead.slice(0, 6 - pick.length + 2));
+
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(12,20,40,.55);'
+      + 'display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(2px)';
+    var h = '<div style="width:100%;max-width:390px;background:#fff;border-radius:18px;padding:18px;'
+      + 'box-shadow:0 24px 60px rgba(10,25,60,.28);max-height:86vh;overflow:auto">'
+      + '<div style="font-size:15.5px;font-weight:800;color:#17213a">授权给 ' + esc2(nm || '这位用户') + '</div>'
+      + '<div style="font-size:12px;color:#8695aa;margin:6px 0 12px;line-height:1.7">手机号 ' + esc2(phone)
+      + '<br>选一张卡挂到他账号上，他打开软件或网页就自动开通。原来绑定过的设备会清掉，等于一张全新的卡。</div>';
+
+    if (!pick.length) {
+      h += '<div style="font-size:12.5px;color:#8b97ad;padding:6px 0 10px">本地没有可用的卡密。'
+        + '可以先在「生成」页生成，或直接在下面手输卡密。</div>';
+    } else {
+      pick.forEach(function (r) {
+        var dd = isDead(r.code);
+        h += '<button data-gc="' + r.code + '" style="display:block;width:100%;text-align:left;margin-bottom:7px;'
+          + 'padding:10px 12px;border-radius:11px;border:1px solid ' + (dd ? '#f6cccc' : '#e6ebf5') + ';'
+          + 'background:' + (dd ? '#fff6f6' : '#f7f9fd') + ';color:' + (dd ? '#b03a3a' : '#1b3f8f') + ';'
+          + 'font-family:ui-monospace,Menlo,monospace;font-size:12.5px;box-shadow:none">'
+          + r.code + '<span style="color:#8695aa;font-family:inherit;font-size:11.5px;margin-left:8px">'
+          + (r.forever ? '永久' : (r.both ? ('至 ' + (r.exp || '—') + ' · ' + (r.total || 0) + ' 次') : (r.ticket ? ('限次 ' + (r.total || 0) + ' 次') : ('到期 ' + (r.exp || '—')))))
+          + (dd ? ' · <b style="color:#c53030">已作废，点此复活</b>' : '') + '</span></button>';
+      });
+    }
+
+    h += '<div style="display:flex;gap:7px;margin:12px 0 4px">'
+      + '<input id="gcMan" placeholder="也可直接输入 20 位卡密" autocomplete="off" autocapitalize="characters"'
+      + ' style="flex:1;min-width:0;padding:10px 11px;border:1px solid #e2e9f5;border-radius:11px;background:#f7f9fd;'
+      + 'font:inherit;font-size:12.5px;color:#17213a;outline:none;letter-spacing:.4px">'
+      + '<button data-man="1" style="width:auto;padding:10px 13px;font-size:13px;border-radius:11px">授权</button></div>'
+      + '<div style="font-size:11.5px;color:#8695aa;margin:12px 0 6px">本地没有合适的卡？直接生成一张再授权（会同时同步到云端）：</div>'
+      + '<div style="display:flex;gap:7px">'
+      + '<button data-gnew="p" style="flex:1;padding:10px;border-radius:11px;font-size:12.5px">生成永久卡</button>'
+      + '<button data-gnew="30" style="flex:1;padding:10px;border-radius:11px;font-size:12.5px">生成 30 天卡</button>'
+      + '</div>'
+      + '<div style="display:flex;gap:7px;margin-top:7px">'
+      + '<input id="gnewDays" inputmode="numeric" maxlength="4" placeholder="自定义天数，如 90" '
+      + 'style="flex:1;min-width:0;padding:10px 11px;border:1px solid #e2e9f5;border-radius:11px;background:#f7f9fd;'
+      + 'font:inherit;font-size:12.5px;color:#17213a;outline:none">'
+      + '<button data-gnew="d" style="width:auto;padding:10px 13px;font-size:12.5px;border-radius:11px">生成并授权</button>'
+      + '</div>'
+      + '<div style="display:flex;gap:7px;margin-top:7px">'
+      + '<input id="gnewTimes" inputmode="numeric" maxlength="4" placeholder="限次卡次数，如 20" '
+      + 'style="flex:1;min-width:0;padding:10px 11px;border:1px solid #e2e9f5;border-radius:11px;background:#f7f9fd;'
+      + 'font:inherit;font-size:12.5px;color:#17213a;outline:none">'
+      + '<button data-gnew="t" style="width:auto;padding:10px 13px;font-size:12.5px;border-radius:11px">生成限次卡并授权</button>'
+      + '</div>'
+      + '<div style="display:flex;gap:7px;margin-top:7px">'
+      + '<input id="gbothDays" inputmode="numeric" maxlength="4" placeholder="天数" '
+      + 'style="flex:1;min-width:0;padding:10px 11px;border:1px solid #e2e9f5;border-radius:11px;background:#f7f9fd;'
+      + 'font:inherit;font-size:12.5px;color:#17213a;outline:none">'
+      + '<input id="gbothTimes" inputmode="numeric" maxlength="3" placeholder="次数" '
+      + 'style="flex:1;min-width:0;padding:10px 11px;border:1px solid #e2e9f5;border-radius:11px;background:#f7f9fd;'
+      + 'font:inherit;font-size:12.5px;color:#17213a;outline:none">'
+      + '<button data-gnew="b" style="width:auto;padding:10px 13px;font-size:12.5px;border-radius:11px">限时+限次并授权</button>'
+      + '</div>'
+      + '<button data-gx="1" style="width:100%;margin-top:8px;padding:10px;border-radius:11px;border:1px solid #e6ebf5;'
+      + 'background:#fff;color:#7b889c;box-shadow:none;font-size:13px">取消</button></div>';
+    d.innerHTML = h;
+    document.body.appendChild(d);
+
+    function newAndGrant(kind, bt) {
+      var forever = (kind === 'p');
+      /* 限次卡（t）不能带天数：以前 parseInt('t') 得 NaN 被兜底成 30 天，生成出来变成「限时+限次」 */
+      var days = forever ? 0 : (kind === 't' ? 0 : (parseInt(kind, 10) || 30));
+      var times = 0;
+      if (kind === 't') {
+        var tb = document.getElementById('gnewTimes');
+        var tv = parseInt((tb ? tb.value : '') || '', 10);
+        if (isNaN(tv) || tv < 1 || tv > 255) { KAlert('限次卡次数请填 1 到 255 之间的整数'); return; }
+        times = tv;
+      }
+      if (kind === 'd') {
+        var box = document.getElementById('gnewDays');
+        var dv = parseInt((box ? box.value : '') || '', 10);
+        if (isNaN(dv) || dv < 1 || dv > 3650) { KAlert('自定义天数请填 1 到 3650 之间的整数'); return; }
+        days = dv;
+      }
+      if (kind === 'b') {
+        var bd = parseInt((document.getElementById('gbothDays') || {}).value || '', 10);
+        var bt2 = parseInt((document.getElementById('gbothTimes') || {}).value || '', 10);
+        if (isNaN(bd) || bd < 1 || bd > 3650) { KAlert('组合卡天数请填 1 到 3650'); return; }
+        if (isNaN(bt2) || bt2 < 1 || bt2 > 255) { KAlert('组合卡次数请填 1 到 255'); return; }
+        days = bd; times = bt2;
+      }
+      var code = '';
+      try { code = L.makeCode(days, forever, times); } catch (e) { code = ''; }
+      if (!code) { KAlert('生成失败，去「生成」页重试'); return; }
+      var v = null;
+      try { v = L.parse(code); } catch (e) { v = null; }
+      if (!v || !v.ok) { KAlert('生成自检失败，请重试'); return; }
+      try {
+        rows.unshift({ code: code, exp: v.exp, forever: !!v.forever, ticket: !!v.ticket, total: v.total || 0, at: fullStamp(), ts: Date.now(), dev: deviceInfo(), did: DEV_ID });
+        if (rows.length > 1000) rows = rows.slice(0, 1000);
+        persist();
+        render();
+      } catch (e) {}
+      try { if (window.__syncNow) window.__syncNow(function () {}); } catch (e) {}
+      doGrant(code, bt);
+    }
+
+    function doGrant(code, bt) {
+      var revive = isDead(code);
+      var run = function () {
+        var old = bt ? bt.innerHTML : '';
+        if (bt) { bt.disabled = true; bt.textContent = '授权中…'; }
+        var body = JSON.stringify({ key: KEY, phone: phone, code: code, revive: revive });
+        var done = function (c, t) {
+          var r = null;
+          try { r = JSON.parse(t); } catch (err) { r = null; }
+          if (!r || !r.ok) {
+            if (bt) { bt.disabled = false; bt.innerHTML = old; }
+            KAlert('授权失败：' + String((r && r.msg) || t || c).slice(0, 90));
+            return;
+          }
+          d.remove();
+          if (r.bound === false) {
+            if (window.KToast) KToast('已授权 ' + code + '，正在确认挂载…');
+            window.ensureBound(phone, code, function (okb, tn) {
+              if (!okb) KAlert('卡已生成：' + code + '\n但还没写进他的账号（自动补挂 ' + tn + ' 次都没成）。\n先别急，卡是有效的，稍后在账号列表里再看一眼，或再点一次授权。');
+              else if (window.KToast) KToast('已授权并挂上 ' + code);
+              try { refreshUsage(true); } catch (e) {}
+              try { loadRevoked(function () { try { render(); } catch (e2) {} }); } catch (e3) {}
+            });
+            return;
+          }
+          try { if (window.KToast) KToast((r.revived ? '已复活并授权 ' : '已授权 ') + code); } catch (e0) {
+            try { alert('已授权 ' + code); } catch (e1) {}
+          }
+          try { refreshUsage(true); } catch (err) {}
+          loadRevoked(function () { try { render(); } catch (err) {} });
+        };
+        httpReq('POST', API + '/api/grant', body, function (c, t) {
+          if (c === 200) { done(c, t); return; }
+          httpReq('POST', 'https://gdzk-cloud.qx13715318557.workers.dev/api/grant', body, done);
+        });
+      };
+      /* 授权不再二次确认：点了就是同意，直接执行 */
+      run();
+    }
+
+    d.addEventListener('click', function (e) {
+      if (e.target === d) { d.remove(); return; }
+      var bt = e.target.closest ? e.target.closest('button') : null;
+      if (!bt) return;
+      if (bt.hasAttribute('data-gx')) { d.remove(); return; }
+      if (bt.hasAttribute('data-gnew')) { newAndGrant(bt.getAttribute('data-gnew'), bt); return; }
+      if (bt.hasAttribute('data-man')) {
+        var v = normCode((document.getElementById('gcMan') || {}).value || '');
+        if (v.length !== 20) { KAlert('卡密要是 20 位'); return; }
+        doGrant(v, bt);
+        return;
+      }
+      var code = bt.getAttribute('data-gc');
+      if (!code) return;
+      doGrant(normCode(code), bt);
+    });
+  }
+
+  /* 客户端自助提交的「待开通设备」与「换绑申请」 */
+  function escA(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function loadAsks() {
+    var box = document.getElementById('askBox');
+    if (!box) return;
+    httpReq('GET', API + '/api/asks?key=' + encodeURIComponent(KEY) + '&t=' + Date.now(), '', function (st, txt) {
+      var d = null;
+      try { d = JSON.parse(txt); } catch (e) { d = null; }
+      var asks = (d && d.ok && d.list) ? d.list : [];
+      var rbs = (d && d.ok && d.rebinds) ? d.rebinds : [];
+      if (!asks.length && !rbs.length) { box.innerHTML = ''; return; }
+      var h = '';
+      if (asks.length) {
+        h += '<div class="carditem" style="border:1px solid #ffd9a8;background:#fffaf1;margin-bottom:10px">'
+          + '<div style="font-size:13px;font-weight:800;color:#8a5a00;margin-bottom:7px">有 ' + asks.length + ' 台设备提交了开通申请</div>';
+        asks.slice(0, 8).forEach(function (a) {
+          var t = new Date(a.at || 0);
+          var ts = (t.getMonth() + 1) + '-' + t.getDate() + ' ' + ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
+          h += '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed #f0e2c8">'
+            + '<div style="flex:1;min-width:0">'
+            + '<div style="font-size:13.5px;font-weight:700;color:#17213a">' + escA(a.phone || '') + (a.name ? ' · ' + escA(a.name) : '') + '</div>'
+            + '<div style="font-size:11.5px;color:#8b93a3;margin-top:2px">' + ts + ' · 设备 ' + escA(String(a.dev || '').slice(0, 12)) + '</div>'
+            + '</div>'
+            + '<button class="ghost" data-askgrant="' + escA(a.phone || '') + '" style="padding:7px 11px;font-size:12.5px">去授权</button>'
+            + '</div>';
+        });
+        h += '<div style="font-size:11.5px;color:#a58b53;margin-top:7px">按手机号授权后，这台设备约 1 分钟内自动开通。</div></div>';
+      }
+      if (rbs.length) {
+        h += '<div class="carditem" style="border:1px solid #cfe0ff;background:#f5f9ff;margin-bottom:10px">'
+          + '<div style="font-size:13px;font-weight:800;color:#1a4fbf;margin-bottom:7px">有 ' + rbs.length + ' 个换绑申请</div>';
+        rbs.slice(0, 8).forEach(function (r) {
+          var t = new Date(r.at || 0);
+          var ts = (t.getMonth() + 1) + '-' + t.getDate() + ' ' + ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
+          h += '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed #d8e5ff">'
+            + '<div style="flex:1;min-width:0">'
+            + '<div style="font-size:13px;font-weight:700;color:#17213a">换到 ' + escA(r.phone || '') + (r.name ? ' · ' + escA(r.name) : '') + '</div>'
+            + '<div style="font-size:11.5px;color:#7a8699;margin-top:2px">卡密 ' + escA(String(r.code || '').slice(0, 8)) + '… / 原手机号 ' + escA(r.fromPhone || '—') + ' · ' + ts + '</div>'
+            + '</div>'
+            + '<button class="ghost" data-rbgo="' + escA((r.phone || '') + '|' + (r.code || '')) + '" style="padding:7px 11px;font-size:12.5px">同意换绑</button>'
+            + '</div>';
+        });
+        h += '<div style="font-size:11.5px;color:#5a7bbd;margin-top:7px">同意后这张卡归到新手机号名下，原设备绑定清空，约 1 分钟生效。</div></div>';
+      }
+      box.innerHTML = h;
+      box.querySelectorAll('[data-askgrant]').forEach(function (b) {
+        b.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          grantPicker(b.getAttribute('data-askgrant'), '');
+        });
+      });
+      box.querySelectorAll('[data-rbgo]').forEach(function (b) {
+        b.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          var parts = String(b.getAttribute('data-rbgo') || '').split('|');
+          var ph = parts[0] || '', cd = parts[1] || '';
+          KConfirm('确认换绑？\n这张卡会归到 ' + ph + ' 名下，原设备绑定清空。', function (ok) {
+            if (!ok) return;
+            httpReq('POST', API + '/api/rebind', JSON.stringify({ key: KEY, code: cd, phone: ph }), function (c, t) {
+              var r = null; try { r = JSON.parse(t); } catch (x) { r = null; }
+              if (r && r.ok) { KAlert('已换绑到 ' + ph); loadAsks(); if (typeof load === 'function') load(); }
+              else KAlert((r && r.msg) || '换绑失败');
+            });
+          });
+        });
+      });
+    });
+  }
+  window.__loadAsks = loadAsks;
+
+  function refreshUsage(manual) {
+    var box = document.getElementById('cmpbox');
+    if (!box) return;
+    btn.disabled = true; btn.textContent = '读取中…';
+    /* 先清空：旧的记录不再留在屏幕上，避免看着像已经刷新过 */
+    try { box.innerHTML = '<div class="cmp">正在读取最新记录…</div>'; } catch (e) {}
+    var done = function () { btn.disabled = false; btn.textContent = '使用记录'; };
+    var url = API + '/api/usage?key=' + encodeURIComponent(KEY) + '&t=' + Date.now();
+    httpReq('GET', url, '', function (code, text) {
+      // 主域名不通就换备用
+      if (code !== 200) {
+        httpReq('GET', 'https://gdzk-cloud.qx13715318557.workers.dev/api/usage?key=' + encodeURIComponent(KEY) + '&t=' + Date.now(), '', function (c2, t2) {
+          done();
+          if (c2 !== 200) { box.innerHTML = '<div class="cmp">读取失败：' + esc2(String(t2).slice(0, 80)) + '</div>'; return; }
+          show(t2);
+        });
+        return;
+      }
+      done();
+      show(text);
+    });
+
+    function show(text) {
+      var d;
+      try { d = JSON.parse(text); } catch (e) { box.innerHTML = '<div class="cmp">返回格式异常</div>'; return; }
+      if (!d || !d.ok) { box.innerHTML = '<div class="cmp">读取失败：' + esc2(d && d.msg) + '</div>'; return; }
+      var list = d.list || [];
+      if (!list.length) {
+        window.__USED = {}; window.__USEDAT = Date.now();
+        try { render(); } catch (e) {}
+        box.innerHTML = '<div class="cmp">还没有使用记录。等有人激活卡密，这里就会显示。</div>';
+        return;
+      }
+      /* 顺带拉吊销清单 + 账号设备情况，再一起画 */
+      httpReq('GET', 'https://xinyu828.asia/gdzk/revoked.json?t=' + Date.now(), '', function (cv, tv) {
+        var rev = {};
+        try { (JSON.parse(tv).list || []).forEach(function (x) { rev[x.h] = 1; }); } catch (e) {}
+        httpReq('GET', API + '/api/sessions?key=' + encodeURIComponent(KEY) + '&t=' + Date.now(), '', function (cs, ts) {
+          var m = {};
+          try { (JSON.parse(ts).list || []).forEach(function (u) { m[u.phone] = u; }); } catch (e) {}
+          window.__SESS = m;
+          renderList(rev);
+        });
+      });
+      return;
+
+      function renderList(rev) {
+      /* 缓存给卡密列表用：明文卡密 -> 使用信息 */
+      var U = {}, N = {}, P = {};
+      list.forEach(function (x) {
+        if (x.code) U[normCode(x.code)] = x;
+        if (x.name) { N[x.name] = N[x.name] || []; N[x.name].push(x.code || x.h); }
+        if (x.phone) { P[x.phone] = P[x.phone] || []; P[x.phone].push(x.code || x.h); }
+      });
+      window.__USED = U; window.__DUP = { name: N, phone: P }; window.__USEDAT = Date.now();
+      try { render(); } catch (e) {}
+
+      /* 老版本留下的「未登录」重复条目：同一张卡若能认出主人，就并入主人那条，不再单列 */
+      (function () {
+        var own = {};
+        list.forEach(function (x) { if (x.phone && x.h) own[x.h] = x; });
+        var drop = [], extra = {};
+        list.forEach(function (x) {
+          if (!x.phone && x.h && own[x.h]) { drop.push(x); extra[x.h] = (extra[x.h] || 0) + 1; }
+        });
+        if (!drop.length) return;
+        list = list.filter(function (x) { return drop.indexOf(x) < 0; });
+        Object.keys(extra).forEach(function (h) { if (own[h]) own[h]._extra = extra[h]; });
+      })();
+      var t = function (x) { return new Date(x.last || x.at || 0).getTime() || 0; };
+      var usedA = list.filter(function (x) { return x.name || x.phone || x.bind || (x.times || 1) > 1; }).sort(function (a, b) { return t(b) - t(a); });
+      var usedB = list.filter(function (x) { return !(x.name || x.phone || x.bind || (x.times || 1) > 1); }).sort(function (a, b) { return t(b) - t(a); });
+
+      var IG = ignList();
+      var isIgn = function (t) { return IG.indexOf(t) >= 0; };
+      var dn = Object.keys(N).filter(function (k) { return N[k].length > 1 && !isIgn('name:' + k); });
+      var dp = Object.keys(P).filter(function (k) { return P[k].length > 1 && !isIgn('phone:' + k); });
+      var ignoredN = Object.keys(N).filter(function (k) { return N[k].length > 1 && isIgn('name:' + k); }).length
+                   + Object.keys(P).filter(function (k) { return P[k].length > 1 && isIgn('phone:' + k); }).length;
+      var warn = '';
+      if (dn.length || dp.length) {
+        warn = '<div class="warn"><b>⚠ 需要留意</b>';
+        dn.forEach(function (k) {
+          warn += '<div class="wrow"><span>「' + esc2(k) + '」这个姓名出现在 ' + N[k].length + ' 张卡上，可能有人在倒卖或共用账号。</span>'
+            + '<button class="ign" data-ign="name:' + esc2(k) + '">忽略</button></div>';
+        });
+        dp.forEach(function (k) {
+          warn += '<div class="wrow"><span>「' + esc2(k) + '」这个电话出现在 ' + P[k].length + ' 张卡上，建议核对是不是本人多买。</span>'
+            + '<button class="ign" data-ign="phone:' + esc2(k) + '">忽略</button></div>';
+        });
+        warn += '</div>';
+      }
+      if (ignoredN) {
+        warn += '<div class="ignbar"><span>已忽略 ' + ignoredN + ' 项提醒，已单独收进「已忽略」</span>'
+          + '<button class="ign" data-lfgo="ign">去看看</button></div>';
+      }
+
+      /* 记录分两栏：正常（按谁在用排序）与已忽略（这些人不再提醒共用/倒卖） */
+      var isIgnRec = function (x) {
+        var ig = ignList();
+        if (x.name && ig.indexOf('name:' + x.name) >= 0) return 'name:' + x.name;
+        if (x.phone && ig.indexOf('phone:' + x.phone) >= 0) return 'phone:' + x.phone;
+        return '';
+      };
+      var recNormal = list.filter(function (x) { return !isIgnRec(x); })
+        .sort(function (a, b) { return t(b) - t(a); });
+      var recIgn = list.filter(isIgnRec).sort(function (a, b) { return t(b) - t(a); });
+
+      var lf = window.__LF || 'all';
+      var stamp = '';
+      try { stamp = fmt(d.at || new Date().toISOString()); } catch (e) { stamp = ''; }
+      window.__USAGE_STAMP = stamp;
+      var h = '<div class="cmp"><b>使用记录 ' + list.length + ' 条</b>'
+        + '<span style="font-size:11.5px;color:#8695aa;margin-left:6px">本次读取 ' + esc2(stamp) + '</span>' + warn;
+      var IGALL = ignList();
+      if (lf !== 'ign') {
+        if (recNormal.length) {
+          h += '<div class="gsep on">正常记录 ' + recNormal.length + ' 条</div><div>';
+          recNormal.forEach(function (x) { h += row(x); });
+          h += '</div>';
+        } else if (!list.length) {
+          h += '<div class="empty">还没有使用记录</div>';
+        }
+        if (recIgn.length) {
+          h += '<div style="margin-top:14px;padding:12px;border-radius:13px;background:#f7f9fd;'
+            + 'border:1px solid #e6ebf5;display:flex;align-items:center;gap:10px">'
+            + '<span style="flex:1;font-size:12.5px;color:#5a6880">已忽略 ' + recIgn.length
+            + ' 条记录，不再混在正常记录里</span>'
+            + '<button class="ghost" data-lfgo="ign" style="flex:none;padding:8px 13px;font-size:12.5px;'
+            + 'border-radius:99px">打开已忽略</button></div>';
+        }
+      } else {
+        h += '<div style="display:flex;align-items:center;gap:10px;padding:2px 0 10px">'
+          + '<span style="flex:1;font-size:12.5px;color:#5a6880">已忽略 ' + recIgn.length + ' 条记录 · '
+          + '名单 ' + IGALL.length + ' 项</span>'
+          + (IGALL.length ? '<button class="ign" data-ignclear="1" style="flex:none">全部删除</button>' : '')
+          + '</div>';
+        if (recIgn.length) {
+          h += '<div class="gsep off">已忽略的记录</div><div>';
+          recIgn.forEach(function (x) { h += row(x); });
+          h += '</div>';
+        }
+        if (IGALL.length) {
+          h += '<div class="gsep off" style="margin-top:12px">忽略名单（点删除就不再忽略）</div><div>';
+          IGALL.forEach(function (tg) {
+            var isName = tg.indexOf('name:') === 0;
+            h += '<div style="display:flex;align-items:center;gap:8px;padding:9px 0;'
+              + 'border-top:1px solid rgba(20,40,90,.07)">'
+              + '<span style="flex:1;min-width:0;font-size:12.5px;color:#3a4a66">'
+              + (isName ? '姓名 ' : '电话 ') + esc2(tg.slice(isName ? 5 : 6)) + '</span>'
+              + '<button class="ign" data-unign="' + esc2(tg) + '">删除</button></div>';
+          });
+          h += '</div>';
+        }
+        if (!recIgn.length && !IGALL.length) h += '<div class="empty">没有已忽略的项</div>';
+      }
+      h += '</div>';
+      var sb = document.getElementById('segLogs');
+      if (sb) {
+        sb.style.display = '';
+        var ln = sb.querySelector('button[data-lf="normal"]'), li = sb.querySelector('button[data-lf="ign"]');
+        if (ln) ln.textContent = '正常记录 ' + recNormal.length;
+        if (li) li.textContent = '已忽略 ' + recIgn.length;
+      }
+
+      function row(x) {
+        var dupTxt = [];
+        var ig = ignList();
+        if (x.name && N[x.name] && N[x.name].length > 1 && ig.indexOf('name:' + x.name) < 0) dupTxt.push('姓名重复 ' + N[x.name].length + ' 张');
+        if (x.phone && P[x.phone] && P[x.phone].length > 1 && ig.indexOf('phone:' + x.phone) < 0) dupTxt.push('电话重复 ' + P[x.phone].length + ' 张');
+        return '<div style="padding:10px 0;border-top:1px solid rgba(20,40,90,.07)">'
+          + '<div style="font-family:ui-monospace,monospace;font-size:11.5px;color:#0f7d52;letter-spacing:-.2px;word-break:break-all">' + esc2(x.code || ('(仅指纹) ' + String(x.h || '').slice(0, 10))) + '</div>'
+          + '<div style="font-size:12px;color:#5a6880;margin-top:4px;display:flex;align-items:center;gap:8px">'
+          + '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'
+          + (x.name ? esc2(x.name) : '未登录') + (x.phone ? ' · ' + esc2(x.phone) : '') + '</span>'
+          + (x.phone && String(x.phone).length === 11
+              ? '<button class="ghost" data-grant="' + esc2(x.phone) + '" data-gname="' + esc2(x.name || '')
+                + '" style="flex:none;padding:2px 10px;font-size:11px;border-radius:99px;background:#eef3ff;border:1px solid #cfdcf7;color:#1b3f8f">远程授权</button>'
+              : '')
+          + '</div>'
+          + '<div style="font-size:11.5px;color:#8695aa;margin-top:2px">'
+          + '首次 ' + fmt(x.at) + ' · 最近 ' + fmt(x.last) + ' · ' + (x.times || 1) + ' 次'
+          + (devLabel(x) ? ' · ' + esc2(devLabel(x)) : '')
+          + (x._extra ? ' · 另有 ' + x._extra + ' 台未登录设备用过' : '') + '</div>'
+          + (x.bind
+              ? '<div style="font-size:11.5px;margin-top:3px;color:#a8761f">已绑定设备 '
+                + esc2(String(x.bind).slice(0, 26))
+                + ' <button class="ghost" data-unbind="' + esc2(x.code || x.h) + '" style="margin-left:6px;padding:1px 8px;font-size:11px;border-radius:99px">解绑</button>'
+                + '</div>'
+              : '<div style="font-size:11.5px;margin-top:3px;color:#8695aa">未绑定设备（网页激活或还没激活过）</div>')
+          + (rev[x.h]
+              ? '<div style="font-size:11.5px;margin-top:3px;color:#ff7b7b">已作废，用户那边会退回免费版 '
+                + '<button class="ghost" data-revoke="' + esc2(x.code || '') + '" data-undo="1" style="margin-left:6px;padding:1px 8px;font-size:11px;border-radius:99px">恢复</button></div>'
+              : '<div style="margin-top:3px"><button class="ghost" data-revoke="' + esc2(x.code || '') + '" style="padding:1px 8px;font-size:11px;border-radius:99px;color:#ff9b9b">吊销这张卡</button></div>')
+          + (dupTxt.length ? '<div class="dupwarn"><span>⚠ ' + dupTxt.join(' · ') + '，请留意是否转卖或共用</span>'
+              + (x.name ? '<button class="ign" data-ign="name:' + esc2(x.name) + '">忽略</button>' : '')
+              + '</div>' : '')
+          + (isIgnRec(x) ? '<div style="margin-top:4px"><button class="ign" data-unign="'
+              + esc2(isIgnRec(x)) + '">解除忽略</button></div>' : '')
+          + '</div>';
+      }
+      box.innerHTML = h;
+      Array.prototype.forEach.call(box.querySelectorAll('[data-ign]'), function (b) {
+        b.onclick = function () {
+          var t = b.getAttribute('data-ign');
+          var a = ignList(); if (a.indexOf(t) < 0) a.push(t);
+          localStorage.setItem('kg_ign', JSON.stringify(a));
+          try { renderList(window.__REV || rev); } catch (e) {}
+        };
+      });
+      Array.prototype.forEach.call(box.querySelectorAll('[data-ignclear]'), function (b) {
+        b.onclick = function () {
+          var n = ignList().length;
+          KConfirm('删除全部忽略名单？\n\n共 ' + n + ' 项，删掉后这些人和卡的共用/倒卖提醒会重新出现。', function (ok) {
+            if (!ok) return;
+            localStorage.removeItem('kg_ign');
+            try { renderList(window.__REV || rev); } catch (e) {}
+          });
+        };
+      });
+      Array.prototype.forEach.call(box.querySelectorAll('[data-unign]'), function (b) {
+        b.onclick = function () {
+          var tg = b.getAttribute('data-unign') || '';
+          var a = ignList().filter(function (x) { return x !== tg; });
+          if (a.length) localStorage.setItem('kg_ign', JSON.stringify(a));
+          else localStorage.removeItem('kg_ign');
+          try { renderList(window.__REV || rev); } catch (e) {}
+        };
+      });
+      Array.prototype.forEach.call(box.querySelectorAll('[data-lfgo]'), function (b) {
+        b.onclick = function () {
+          var want = b.getAttribute('data-lfgo') || 'ign';
+          var sb2 = document.getElementById('segLogs');
+          if (!sb2) return;
+          var tb = sb2.querySelector('button[data-lf="' + want + '"]');
+          if (tb) tb.click();
+        };
+      });
+      window.__REV = rev;
+      Array.prototype.forEach.call(box.querySelectorAll('[data-revoke]'), function (b) {
+        b.onclick = function () {
+          var cd = b.getAttribute('data-revoke');
+          var undo = b.getAttribute('data-undo') === '1';
+          if (!cd) { KAlert('这条记录没有明文卡密（只有指纹），请到卡密列表里操作'); return; }
+          if (!undo) {
+            KConfirm('吊销这张卡？\n吊销后：用户手机上会退回免费版，网页也会失效，并且不能再激活。\n误操作可以点「恢复」。\n\n' + cd, function (ok) {
+              if (ok) goRevoke();
+            });
+            return;
+          }
+          goRevoke();
+
+          function goRevoke() {
+          b.disabled = true; b.textContent = '处理中…';
+          var body = JSON.stringify({ key: KEY, code: cd, undo: undo });
+          var go = function (url) {
+            httpReq('POST', url, body, function (c, t) {
+              var d = null; try { d = JSON.parse(t); } catch (e) {}
+              if (!d || !d.ok) {
+                if (url.indexOf('workers.dev') < 0) { go('https://gdzk-cloud.qx13715318557.workers.dev/api/revoke'); return; }
+                b.disabled = false; b.textContent = undo ? '恢复' : '吊销这张卡';
+                KAlert('操作失败：' + String((d && d.msg) || t).slice(0, 80));
+                return;
+              }
+              b.disabled = false;
+              b.textContent = undo ? '吊销这张卡' : '已作废，点此恢复';
+              KAlert(d.action + '成功。\n用户下次打开软件/网页会收到新的状态。');
+            });
+          };
+          go(API + '/api/revoke');
+          }
+        };
+      });
+      Array.prototype.forEach.call(box.querySelectorAll('[data-grant]'), function (b) {
+        b.onclick = function () {
+          grantPicker(b.getAttribute('data-grant'), b.getAttribute('data-gname') || '');
+        };
+      });
+      Array.prototype.forEach.call(box.querySelectorAll('[data-unbind]'), function (b) {
+        b.onclick = function () {
+          var cd = b.getAttribute('data-unbind');
+          KConfirm('解绑这张卡？\n解绑后它可以登记到下一台手机。\n\n' + cd, function (ok) {
+            if (!ok) return;
+            b.disabled = true; b.textContent = '处理中…';
+            var body = JSON.stringify({ key: KEY, code: cd.length === 20 ? cd : '', h: cd.length === 20 ? '' : cd });
+            httpReq('POST', API + '/api/unbind', body, function (c, t) {
+              if (c !== 200) {
+                httpReq('POST', 'https://gdzk-cloud.qx13715318557.workers.dev/api/unbind', body, function (c2, t2) {
+                  b.disabled = false; b.textContent = '解绑';
+                  KAlert(c2 === 200 ? '已解绑，可以登记到新手机了' : ('解绑失败：' + String(t2).slice(0, 60)));
+                });
+                return;
+              }
+              b.disabled = false; b.textContent = '解绑';
+              KAlert('已解绑，可以登记到新手机了');
+            });
+          });
+        };
+      });
+      }
+    }
+  }
+
+  try { window.__grantPicker = grantPicker; } catch (e) {}
+
+  btn.addEventListener('click', function () { refreshUsage(true); });
+
+  /* 一打开生成器就自动同步云端：卡密状态、记录、设备数都不用手动点 */
+  setTimeout(function () { try { refreshUsage(false); } catch (e) {} }, 500);
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-sub="logs"],[data-pg="logs"]') : null;
+    if (!b) return;
+    if (!window.__USEDAT || Date.now() - window.__USEDAT > 60000) { try { refreshUsage(false); } catch (er) {} }
+  });
+})();
+
+/* ---------- 账号：云端库里的所有注册账号 ---------- */
+(function () {
+  var box = document.getElementById('acbox');
+  if (!box) return;
+  var API = 'https://api.xinyu828.asia';
+  var KEY = '80992e199b6c33642241475e4863cf39';
+  var ALL = [], USE = {}, loaded = false, Q = '', AF = 'all';
+  /* 关键词搜索：问服务端要结果（手机号 / 姓名 / 卡号都行），
+     不再依赖把整库拉到浏览器里筛。库变大也不会卡。 */
+  var REMOTE = null, RS_T = 0;
+  function remoteSearch(q) {
+    if (!q || q.length < 2) { REMOTE = null; render(); return; }
+    adminPost({ action: 'search', q: q }, function (r) {
+      if (Q !== q) return;
+      if (!r || !r.ok) { REMOTE = null; render(); return; }
+      REMOTE = { at: Date.now(), users: r.users || [], cards: r.cards || [] };
+      (REMOTE.users || []).forEach(function (u) {
+        var hit = null;
+        for (var i = 0; i < ALL.length; i++) { if (ALL[i].phone === u.phone) { hit = ALL[i]; break; } }
+        if (!hit) { ALL.push({ phone: u.phone, name: u.name || '', banned: u.banned || 0, multi: !!u.multi, maxDev: u.multi ? 3 : 1 }); }
+        else if (u.name) hit.name = u.name;
+      });
+      (REMOTE.cards || []).forEach(function (c) {
+        if (!c.phone) return;
+        var arr = USE[c.phone] = USE[c.phone] || [];
+        if (!arr.some(function (x) { return x.code === c.code; })) arr.push(c);
+      });
+      render();
+    });
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function fmt(t) {
+    if (!t) return '—';
+    var d = new Date(t);
+    if (isNaN(d.getTime())) return '—';
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return (d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function hm(t) {
+    if (!t) return '';
+    var d = new Date(Number(t));
+    if (isNaN(d.getTime())) return '';
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    var today = new Date();
+    var same = d.getFullYear() === today.getFullYear() && d.getMonth() === today.getMonth() && d.getDate() === today.getDate();
+    return same ? (p(d.getHours()) + ':' + p(d.getMinutes()))
+      : ((d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()));
+  }
+  /* 端使用痕迹：网页 ✓ / ✗，App ✓ / ✗ */
+  function endBadges(u) {
+    var w = Number(u.webAt) || 0, a = Number(u.appAt) || 0;
+    var b = function (on, name, t) {
+      return '<span class="endb' + (on ? ' on' : '') + '">' + name + ' ' + (on ? '✓' : '✗')
+        + (on && t ? '<span class="tm">' + esc(hm(t)) + '</span>' : '') + '</span>';
+    };
+    return b(w, '网页', w) + b(a, 'APP', a);
+  }
+  function devName(dn, dev) {
+    if (dn) return String(dn).slice(0, 22);
+    return dev ? ('设备 ' + String(dev).slice(0, 6)) : '未知设备';
+  }
+
+  var __tryN = 0;
+  function load(cb) {
+    box.innerHTML = '<div class="empty">正在读取云端账号…</div>';
+    var got = 0, A = null, U = null, S = null;
+    var __rendered = false, __force = false;
+    var fin = function () {
+      got++;
+      if (!__force && got < 3) return;
+      if (__rendered) return;
+      __rendered = true;
+      renderStats(S);
+      if (A && A.list) ALL = A.list;
+      USE = {};
+      ((U && U.list) || []).forEach(function (x) {
+        if (!x.phone) return;
+        (USE[x.phone] = USE[x.phone] || []).push(x);
+      });
+      loaded = true;
+      render();
+      if (cb) cb();
+    };
+    httpReq('GET', API + '/api/sessions?key=' + encodeURIComponent(KEY) + '&t=' + Date.now(), '', function (c, t) {
+      try { A = JSON.parse(t); } catch (e) { A = null; }
+      if (!A || !A.ok) {
+        /* 云端偶发鉴权/超时：自动再试两次，仍失败才报错 */
+        if (__tryN < 2) {
+          __tryN++;
+          box.innerHTML = '<div class="empty">正在重试读取（第 ' + (__tryN + 1) + ' 次）…</div>';
+          setTimeout(function () { load(cb); }, 1200);
+          return;
+        }
+        __tryN = 0;
+        box.innerHTML = '<div class="cmp">读取账号失败：' + esc((A && A.msg) || String(t).slice(0, 60)) + '<br><span style="font-size:11px;opacity:.75">点这里重试</span></div>';
+        try { var e2 = box.querySelector('.cmp'); if (e2) e2.onclick = function () { __tryN = 0; load(cb); }; } catch (e3) {}
+        return;
+      }
+      __tryN = 0;
+      fin();
+    });
+    httpReq('GET', API + '/api/usage?key=' + encodeURIComponent(KEY) + '&t=' + Date.now(), '', function (c, t) {
+      try { U = JSON.parse(t); } catch (e) { U = null; }
+      fin();
+    });
+    adminPost({ action: 'stats' }, function (r) {
+      S = (r && r.ok) ? r : null;
+      fin();
+    });
+    /* 任一接口卡住也不能让列表停在旧数据上 */
+    setTimeout(function () {
+      if (__rendered) return;
+      __force = true;
+      try { fin(); } catch (e) {}
+    }, 2600);
+  }
+
+  /* 卡型说明：永久 / 限时 / 限次 / 限时+限次，附剩余天数或总次数 */
+  function cardInfo(code, used, meta) {
+    var c = String(code || '');
+    var REV = window.__REV || {};
+    var revoked = false;
+    try { revoked = !!REV[sha256hex(c)]; } catch (e) { revoked = false; }
+    var v = null;
+    if (c.length === 20) { try { v = L.parse(c); } catch (e) { v = null; } }
+
+    /* 自定义卡密（自动发货 / 后台手输的那种）解析不了，
+       就直接用云端这份卡的记录来显示类型，不再显示「卡型未知」 */
+    if (!v || !v.ok) {
+      /* 云端给的卡记录里，卡型在 meta:{k,n,e,m}（k=p 永久 d 限时 k 限次 b 限时+限次）；
+         老记录是 {kind,days,times}。以前只认后者，导致自定义卡密全被当成「永久卡」、「共 1 次」。 */
+      var raw = meta || {};
+      var mk = (raw.meta && typeof raw.meta === 'object') ? raw.meta : raw;
+      var u0 = Math.max(0, Number(used) || 0);
+      var KMAP = { p: 'forever', d: 'days', k: 'times', b: 'both',
+        forever: 'forever', days: 'days', times: 'times', both: 'both' };
+      var kd = KMAP[String(mk.k || mk.kind || '').toLowerCase()] || '';
+      var dys = Number(mk.days != null ? mk.days : mk.d) || 0;
+      var ts = Number(mk.times != null ? mk.times : mk.n) || 0;
+      var desc = String(mk.m || '');
+      var e0 = String(mk.e || '');
+      if (!kd && desc) {
+        if (/永久/.test(desc)) kd = 'forever';
+        else if (/限次/.test(desc) && /限时|至\s*\d{4}-/.test(desc)) kd = 'both';
+        else if (/限次/.test(desc)) kd = 'times';
+        else if (/限时|至\s*\d{4}-/.test(desc)) kd = 'days';
+      }
+      if (!ts && desc) { var m1 = /(\d+)\s*次/.exec(desc); if (m1) ts = parseInt(m1[1], 10) || 0; }
+      if (!dys && desc) { var m2 = /(\d+)\s*天/.exec(desc); if (m2) dys = parseInt(m2[1], 10) || 0; }
+      if (!e0 && desc) { var m3 = /(\d{4}-\d{2}-\d{2})/.exec(desc); if (m3) e0 = m3[1]; }
+      if (!kd) kd = (dys > 0 && ts > 0) ? 'both' : (dys > 0 ? 'days' : (ts > 0 ? 'times' : ''));
+      var t2 = '', ex2 = '';
+      if (kd === 'forever') t2 = '永久卡';
+      else if (kd === 'both') { t2 = '限时+限次卡 · 共 ' + ts + ' 次 · 至 ' + (e0 || '—'); ex2 = '已用 ' + u0 + ' 次 · 剩 ' + Math.max(0, ts - u0) + ' 次'; }
+      else if (kd === 'times') { t2 = '限次卡 · 共 ' + ts + ' 次'; ex2 = '已用 ' + u0 + ' 次 · 剩 ' + Math.max(0, ts - u0) + ' 次'; }
+      else if (kd === 'days') { t2 = '限时卡 · 至 ' + (e0 || '—'); ex2 = mk.start ? ('开始 ' + mk.start) : ''; }
+      else { t2 = desc || '卡型未知'; if (!t2) return { txt: '无效卡', tone: 'off' }; }
+      if (revoked) return { txt: t2 + ' · 已作废', tone: 'off' };
+      return { txt: t2, extra: ex2, tone: 'on' };
+    }
+
+    if (v && !v.ok && v.expired) return { txt: '已过期 · ' + (v.exp || ''), tone: 'off' };
+    if (!v || !v.ok) return { txt: '无效卡', tone: 'off' };
+    var t = '', extra = '';
+    var u = Math.max(0, Number(used) || 0);
+    var rest2 = Math.max(0, (v.total || 0) - u);
+    if (v.forever) { t = '永久卡'; }
+    else if (v.both) { t = '限时+限次卡 · 共 ' + v.total + ' 次 · 至 ' + v.exp; extra = '已用 ' + u + ' 次 · 剩 ' + rest2 + ' 次 · 剩 ' + v.left + ' 天'; }
+    else if (v.ticket) { t = '限次卡 · 共 ' + v.total + ' 次'; extra = '已用 ' + u + ' 次 · 剩 ' + rest2 + ' 次'; }
+    else { t = '限时卡 · 至 ' + v.exp; extra = '剩 ' + v.left + ' 天'; }
+    if (revoked) return { txt: t + ' · 已作废', tone: 'off' };
+    return { txt: t, extra: extra, tone: 'on' };
+  }
+
+  function render() {
+    var q = Q.toLowerCase();
+    var okp = null;
+    if (REMOTE && Q.length >= 2) {
+      okp = {};
+      (REMOTE.users || []).forEach(function (x) { okp[x.phone] = 1; });
+    }
+    var list = ALL.filter(function (u) {
+      if (okp && !okp[u.phone]) return false;
+      if (q) {
+        var hay = ((u.name || '') + ' ' + (u.phone || '')).toLowerCase();
+        if (hay.indexOf(q) < 0 && !(okp && okp[u.phone])) return false;
+      }
+      var nc = (USE[u.phone] || []).length;
+      if (AF === 'multi') return !!u.multi;
+      if (AF === 'has') return nc > 0;
+      if (AF === 'none') return nc === 0;
+      if (AF === 'web') return !!(u.webAt || u.wat);
+      if (AF === 'app') return !!(u.appAt || u.at);
+      if (AF === 'ban') return !!u.banned;
+      return true;
+    });
+    var stat = document.getElementById('acStat');
+    if (stat) {
+      stat.style.display = '';
+      var cond = (Q ? ('含「' + esc(Q) + '」') : '全部');
+      if (AF === 'multi') cond += ' · 多设备';
+      if (AF === 'has') cond += ' · 有卡';
+      if (AF === 'none') cond += ' · 无卡';
+      if (AF === 'web') cond += ' · 网页用过';
+      if (AF === 'app') cond += ' · App 用过';
+      if (AF === 'ban') cond += ' · 封禁中';
+      stat.innerHTML = (Q || AF !== 'all'
+          ? '<b>找到 ' + list.length + ' 个</b><span style="color:#8695aa;margin-left:8px">' + cond + '</span>'
+          : '<b>共 ' + ALL.length + ' 个账号</b>')
+        + '<div style="color:#8695aa;font-size:11.5px;margin-top:3px">点「选择」勾上几个账号，可以一起授权或一起升级。</div>'
+        + '<div id="bulkBarHost">' + bulkBarHTML() + '</div>';
+    }
+    if (!list.length) {
+      box.innerHTML = '<div class="empty">没有匹配的账号'
+        + (Q ? ('：换个姓名或手机号片段试试') : '') + '</div>';
+      return;
+    }
+    var h = '';
+    list.forEach(function (u) {
+      var cards = USE[u.phone] || [];
+      var cap = u.multi ? ('多设备 ' + (u.devs || 0) + '/' + u.maxDev) : '单设备';
+      var last = u.last ? (devName(u.last.dn, u.last.dev) + ' · ' + (u.last.from === 'web' ? '网页' : 'App') + ' · ' + fmt(u.last.at)) : '还没登录过';
+      h += '<div class="carditem" style="padding:13px 14px">'
+        + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
+        + '<span style="font-size:14.5px;font-weight:700;color:#17213a">' + esc(u.name || '未填姓名') + '</span>'
+        + '<span style="font-family:ui-monospace,monospace;font-size:12px;color:#8695aa">' + esc(u.phone) + '</span>'
+        + '<span style="flex:1"></span>'
+        + '<span class="st ' + (u.multi ? 'on' : 'off') + '">' + cap + '</span>'
+        + bselCard(u)
+        + '</div>'
+        + '<div style="margin-top:7px">' + endBadges(u)
+        + (u.banned ? ('<span class="endb" style="border-color:#f6cccc;background:#fff2f2;color:#c53030">已封禁</span>') : '')
+        + '</div>'
+        + '<div class="cmeta" style="padding-left:0;margin-top:6px">名下卡 ' + cards.length + ' 张 · 最近登录 ' + esc(last) + '</div>'
+        + cards.map(function (c) {
+            var ci = cardInfo(c.code || '', c.used, c);
+            return '<div class="cmeta" style="padding-left:0;margin-top:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
+              + '<input type="checkbox" class="kgck" data-phone="' + esc(u.phone) + '" data-code="' + esc(c.code || '') + '" style="width:16px;height:16px;accent-color:#b91c1c">'
+              + '<span style="font-family:ui-monospace,monospace;color:' + (ci.tone === 'on' ? '#0f7d52' : '#9aa5b8') + '">'
+              + esc(c.code || '仅指纹') + '</span>'
+              + '<span class="endb" style="border-color:' + (ci.tone === 'on' ? '#c6e8d7' : '#e5e9f2')
+              + ';background:' + (ci.tone === 'on' ? '#eefaf3' : '#f6f8fc')
+              + ';color:' + (ci.tone === 'on' ? '#0f7d52' : '#b91c1c') + '">' + esc(ci.txt) + '</span>'
+              + (ci.extra ? '<span style="color:#8695aa">' + esc(ci.extra) + '</span>' : '')
+              + '</div>';
+          }).join('')
+        + '<div style="display:flex;gap:7px;margin-top:9px;flex-wrap:wrap">'
+        + '<button class="ghost" data-rename="' + esc(u.phone) + '" data-name="' + esc(u.name || '') + '"'
+        + ' style="padding:7px 12px;font-size:12.5px">改名</button>'
+        + '<button class="ghost" data-setpwd="' + esc(u.phone) + '" data-name="' + esc(u.name || '') + '"'
+        + ' style="padding:7px 12px;font-size:12.5px">重置密码</button>'
+        + '<button class="ghost" data-delmulti="' + esc(u.phone) + '" data-name="' + esc(u.name || '') + '"'
+        + ' style="padding:7px 12px;font-size:12.5px;color:#b91c1c;background:#fff5f5;border:1px solid #f3d6d6">删勾选的卡</button>'
+        + '<button class="ghost" data-undo="' + esc(u.phone) + '" data-name="' + esc(u.name || '') + '"'
+        + ' style="padding:7px 12px;font-size:12.5px;color:#8a6d1f;background:#fffaf0;border:1px solid #f0e0b8">撤回修改</button>'
+        + '<button class="ghost" data-ban="' + esc(u.phone) + '" data-name="' + esc(u.name || '') + '" data-banned="' + (u.banned ? '1' : '') + '"'
+        + ' style="padding:7px 12px;font-size:12.5px;' + (u.banned
+            ? 'background:#eefaf3;border:1px solid #c6e8d7;color:#0f7d52">解封</button>'
+            : 'background:#fdf1f1;border:1px solid #f3d6d6;color:#b91c1c">封号</button>')
+        + '</div>'
+        + '<div style="display:flex;gap:7px;margin-top:7px;flex-wrap:wrap">'
+        + '<button class="ghost" data-dev="' + esc(u.phone) + '" data-name="' + esc(u.name || '') + '"'
+        + ' style="padding:7px 12px;font-size:12.5px">设备限制</button>'
+        + '<button class="ghost" data-grantx="' + esc(u.phone) + '" data-name="' + esc(u.name || '') + '"'
+        + ' style="padding:7px 12px;font-size:12.5px;background:#eef3ff;border:1px solid #cfdcf7;color:#1b3f8f">远程授权</button>'
+        + '<button class="ghost" data-revise="' + esc(u.phone) + '" data-name="' + esc(u.name || '') + '"'
+        + ' style="padding:7px 12px;font-size:12.5px;background:#fff8ec;border:1px solid #f2e0c2;color:#8a5a12">改卡/销卡</button>'
+        + '<button class="ghost" data-copy="' + esc(u.phone) + '"'
+        + ' style="padding:7px 12px;font-size:12.5px">复制号</button>'
+        + (cards.length
+            ? '<button class="ghost" data-uncard="' + esc(u.phone) + '" data-name="' + esc(u.name || '') + '"'
+              + ' style="padding:7px 12px;font-size:12.5px;background:#fdf1f1;border:1px solid #f3d6d6;color:#b91c1c">移除卡</button>'
+            : '')
+        + '<button class="ghost" data-delacct="' + esc(u.phone) + '" data-name="' + esc(u.name || '') + '"'
+        + ' data-ncard="' + cards.length + '"'
+        + ' style="padding:7px 12px;font-size:12.5px;background:#b91c1c;border:1px solid #a71a1a;color:#fff">移除账号</button>'
+        + '</div></div>';
+    });
+    box.innerHTML = h;
+  }
+
+  /* ---------- 管理：改名 / 重置密码 / 封号 / 撤回 ---------- */
+  function adminPost(body, cb) {
+    var payload = { key: KEY };
+    for (var k in body) if (Object.prototype.hasOwnProperty.call(body, k)) payload[k] = body[k];
+    httpReq('POST', API + '/api/acctadmin', JSON.stringify(payload), function (c, tx) {
+      var j = null;
+      try { j = JSON.parse(tx); } catch (e) { j = null; }
+      cb(j, c);
+    });
+  }
+  function say(msg) {
+    if (window.KAlert) KAlert(msg); else try { alert(msg); } catch (e) {}
+  }
+
+  function editName(u) {
+    KPrompt('把「' + (u.name || '未填姓名') + '」改成什么名字？', '新名字（1～20 字）', function (v) {
+      if (v == null) return;
+      var nm = String(v).trim();
+      if (nm.length < 1 || nm.length > 20) { say('名字要 1～20 个字'); return; }
+      if (nm === (u.name || '')) { say('名字没变'); return; }
+      KConfirm('确认改名？\n\n' + (u.name || '未填姓名') + '  →  ' + nm + '\n\n改完可以在他卡片上点「撤回修改」还原。', function (ok) {
+        if (!ok) return;
+        adminPost({ action: 'rename', phone: u.phone, name: nm }, function (r) {
+          if (!r || !r.ok) { say('改名失败：' + ((r && r.msg) || '网络错误')); return; }
+          say('已改名为「' + nm + '」\n如需还原，点他卡片上的「撤回修改」。');
+          load();
+        });
+      });
+    });
+  }
+
+  function resetPwd(u) {
+    KPrompt('给「' + (u.name || u.phone) + '」设新密码\n\n规则：不少于 6 位，含大写 + 小写 + 数字（例：Gdzk2026）', '新密码，如 Gdzk2026', function (v) {
+      if (v == null) return;
+      var pw = String(v);
+      var w = '';
+      if (pw.length < 6) w = '至少 6 位';
+      else if (!/[A-Z]/.test(pw)) w = '要带大写字母';
+      else if (!/[a-z]/.test(pw)) w = '要带小写字母';
+      else if (!/[0-9]/.test(pw)) w = '要带数字';
+      if (w) { say('密码不合规：' + w + '\n\n规则：不少于 6 位，且同时含大写、小写、数字（例：Gdzk2026）'); return; }
+      KConfirm('确认重置密码？\n\n' + (u.name || u.phone) + ' 的旧密码立刻失效。\n改完可以点「撤回修改」还原成旧密码。', function (ok) {
+        if (!ok) return;
+        adminPost({ action: 'setpwd', phone: u.phone, password: pw }, function (r) {
+          if (!r || !r.ok) { say('重置失败：' + ((r && r.msg) || '网络错误')); return; }
+          say('密码已重置，把新密码告诉他即可。改错了可以点「撤回修改」还原旧密码。');
+          load();
+        });
+      });
+    });
+  }
+
+  function toggleBan(u, banned) {
+    var msg = banned
+      ? '确定解封「' + (u.name || u.phone) + '」？\n\n解封后他马上能正常登录和使用。'
+      : '确定封禁「' + (u.name || u.phone) + '」？\n\n封号后：\n· 网页版和 App 都会显示「账号已被封禁」\n· 查分数、看方案、导出等功能全部停用\n· 只保留「客服」，可以联系你申诉\n\n随时可以解封。';
+    KConfirm(msg, function (ok) {
+      if (!ok) return;
+      adminPost({ action: banned ? 'unban' : 'ban', phone: u.phone, reason: '账号异常' }, function (r) {
+        if (!r || !r.ok) { say((banned ? '解封' : '封号') + '失败：' + ((r && r.msg) || '网络错误')); return; }
+        say(banned ? '已解封' : '已封禁。他要申诉会走客服。');
+        load();
+      });
+    });
+  }
+
+  function undoAcct(u) {
+    KConfirm('撤回「' + (u.name || u.phone) + '」最近一次修改？\n\n名字、密码、封禁状态都会还原成改之前的样子。', function (ok) {
+      if (!ok) return;
+      adminPost({ action: 'undo', phone: u.phone }, function (r) {
+        if (!r || !r.ok) { say('撤回失败：' + ((r && r.msg) || '没有可撤回的修改')); return; }
+        say('已撤回：' + (r.act === 'rename' ? '改回原名「' + (r.name || '') + '」'
+          : r.act === 'setpwd' ? '密码已还原成修改前的'
+          : r.act === 'ban' ? '已解除封禁' : r.act === 'unban' ? '已恢复封禁' : '已还原'));
+        load();
+      });
+    });
+  }
+
+  function renderStats(S) {
+    var el = document.getElementById('acStats');
+    if (!el) return;
+    var rowsN = 0, sizeKb = 0;
+    try { rowsN = (window.__KG_ROWS || rows || []).length; } catch (e) { rowsN = 0; }
+    try {
+      var j = localStorage.getItem('kg_rows') || '';
+      sizeKb = Math.round(j.length / 1024);
+    } catch (e) { sizeKb = 0; }
+    /* 每格都能点：跳到自己对应的界面/筛选 */
+    var cells = [
+      ['账号', S && S.users != null ? S.users : ALL.length, 'acct:all'],
+      ['网页用过', S ? S.webUsers : '—', 'acct:web'],
+      ['App 用过', S ? S.appUsers : '—', 'acct:app'],
+      ['多设备', S ? S.multi : '—', 'acct:multi'],
+      ['已激活卡', S ? S.usedCards : '—', 'cards:used'],
+      ['封禁中', S ? (S.bannedUsers || 0) : '—', 'acct:ban'],
+      ['本机卡密', rowsN + ' 条', 'cards:all'],
+      ['存档', sizeKb + ' KB', 'logs:all']
+    ];
+    el.innerHTML = '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px">'
+      + cells.map(function (c) {
+        return '<div class="statcell" data-jump="' + c[2] + '" role="button" tabindex="0" '
+          + 'style="background:#f7f9fd;border:1px solid #e9eff8;border-radius:12px;padding:9px 6px;'
+          + 'text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent">'
+          + '<div style="font-size:16px;font-weight:800;color:#17213a;line-height:1.2">' + esc(String(c[1])) + '</div>'
+          + '<div style="font-size:10.5px;color:#8695aa;margin-top:3px">' + esc(c[0]) + '</div></div>';
+      }).join('') + '</div>';
+    if (!el.__bound) {
+      el.__bound = 1;
+      el.addEventListener('click', function (e) {
+        var cell = e.target.closest ? e.target.closest('[data-jump]') : null;
+        if (!cell) return;
+        var v = String(cell.getAttribute('data-jump') || '');
+        var parts = v.split(':');
+        try { statJump(parts[0], parts[1]); } catch (err) {}
+      });
+    }
+  }
+
+  /* 统计格跳转：acct 页带筛选，cards 页按状态，logs 页看存档 */
+  function statJump(pg, af) {
+    try { showPg(pg); } catch (e) {}
+    if (pg === 'acct') {
+      AF = af || 'all';
+      var seg = document.getElementById('acSeg');
+      if (seg) Array.prototype.forEach.call(seg.querySelectorAll('button'), function (x) {
+        x.classList.toggle('on', (x.getAttribute('data-af') || 'all') === AF);
+      });
+      try { render(); } catch (e) {}
+      if (!loaded) { try { load(); } catch (e) {} }
+      return;
+    }
+    if (pg === 'cards') {
+      try {
+        var sel = (af === 'used') ? 'on' : 'all';
+        var btn = document.querySelector('#segCards button[data-cf="' + sel + '"]');
+        if (btn) btn.click();
+      } catch (e) {}
+      return;
+    }
+    if (pg === 'logs') {
+      try {
+        var n = (window.__KG_ROWS || rows || []).length;
+        var kb = Math.round((localStorage.getItem('kg_rows') || '').length / 1024);
+        KAlert('本机存档：生成记录 ' + n + ' 条，占用约 ' + kb + ' KB。存档只存在这台手机里，换手机或清数据就没了；卡密的云端指纹清单不受影响。');
+      } catch (e) {}
+      return;
+    }
+  }
+  window.__statJump = statJump;
+
+  /* 收回授权：把账号名下的卡移除，卡变回空闲可再授权 */
+  function delAcct(u, ncard) {
+    KConfirm('确定移除这个账号？\n\n' + (u.name || '未填姓名') + ' · ' + u.phone
+      + '\n名下 ' + ncard + ' 张卡会解绑（卡本身还在，可以再授权给别人）\n\n'
+      + '移除后他无法再登录，这一步不能撤回。', function (ok) {
+      if (!ok) return;
+      adminPost({ action: 'del', phone: u.phone }, function (r) {
+        if (!r || !r.ok) { say('移除失败：' + ((r && r.msg) || '网络错误')); return; }
+        say('已移除 ' + (u.name || '') + ' 的账号');
+        if (window.__reloadAcct) window.__reloadAcct(); else render();
+      });
+    });
+  }
+
+  /* 改卡 / 销卡：加天数、减天数、加次数、减次数、永久转有限、直接销卡 */
+  function reviseSheet(phone, nm) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(12,20,40,.55);display:flex;'
+      + 'align-items:center;justify-content:center;padding:18px';
+    var SP = kgSkin();
+    var IN = 'style="flex:1;min-width:0;padding:10px 11px;border:1px solid ' + SP.line + ';border-radius:11px;background:' + SP.item + ';color:' + SP.fg + ';font:inherit;font-size:13px;outline:none"';
+    var h = '<div style="width:100%;max-width:400px;background:' + SP.bg + ';border:1px solid ' + SP.line + ';border-radius:18px;padding:18px;'
+      + '--kgFg:' + SP.fg + ';--kgSub:' + SP.sub + ';--kgItem:' + SP.item + ';--kgLine:' + SP.line + ';--kgCode:' + SP.code
+      + ';--kgDangerFg:' + SP.danger + ';--kgOk:' + SP.ok + ';color:' + SP.fg + ';box-shadow:0 26px 70px rgba(4,10,24,.5);max-height:88vh;overflow:auto">'
+      + '<div style="font-size:16px;font-weight:800;color:' + SP.fg + '">改卡 / 销卡</div>'
+      + '<div style="font-size:13px;color:#516078;margin:6px 0 12px;line-height:1.7">' + esc(nm || '') + ' · ' + esc(phone)
+      + (function () {
+          var cur = (USE[phone] || [])[0];
+          if (!cur) return '<br><b style="color:#8a5a12">当前名下没有卡</b>';
+          var ci2 = null;
+          try { ci2 = cardInfo(cur.code || '', cur.used, cur); } catch (e) { ci2 = null; }
+          return '<br>当前卡：<b style="font-family:ui-monospace,monospace;color:#12337f">' + esc(cur.code || '仅指纹') + '</b>'
+            + (ci2 ? ('　<span style="color:#0f7d52">' + esc(ci2.txt || '') + '</span>') : '');
+        })()
+      + '<br>改动会换一张新卡顶上去，旧卡自动作废；对方下次打开或点刷新授权就生效。</div>'
+      + '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px">'
+      + '<button data-op="plusDay" style="flex:1;min-width:calc(50% - 4px);padding:9px;border-radius:11px;font-size:12.5px">加 30 天</button>'
+      + '<button data-op="plusTime" style="flex:1;min-width:calc(50% - 4px);padding:9px;border-radius:11px;font-size:12.5px">加 10 次</button>'
+      + '</div>'
+      + '<div style="display:flex;gap:7px;margin-bottom:10px">'
+      + '<input id="rvDays" inputmode="numeric" maxlength="4" placeholder="要减掉多少天" '
+      + 'style="flex:1;min-width:0;padding:9px 11px;border:1px solid var(--kgLine);border-radius:11px;background:var(--kgItem);font:inherit;font-size:12.5px;outline:none">'
+      + '<button data-op="minusDay" style="width:auto;padding:9px 12px;font-size:12.5px;border-radius:11px">减天数</button></div>'
+      + '<div style="display:flex;gap:7px;margin-bottom:10px">'
+      + '<input id="rvTimes" inputmode="numeric" maxlength="3" placeholder="要减掉多少次" '
+      + 'style="flex:1;min-width:0;padding:9px 11px;border:1px solid var(--kgLine);border-radius:11px;background:var(--kgItem);font:inherit;font-size:12.5px;outline:none">'
+      + '<button data-op="minusTime" style="width:auto;padding:9px 12px;font-size:12.5px;border-radius:11px">减次数</button></div>'
+      + '<div style="border-top:1px dashed var(--kgLine);margin:12px 0 10px"></div>'
+      + '<div style="font-size:12.5px;font-weight:700;color:var(--kgFg);margin-bottom:7px">永久卡 → 改成有限卡</div>'
+      + '<div style="display:flex;gap:7px;margin-bottom:10px">'
+      + '<input id="rvLimDays" inputmode="numeric" maxlength="4" placeholder="剩余天数（可留空）" '
+      + 'style="flex:1;min-width:0;padding:9px 11px;border:1px solid var(--kgLine);border-radius:11px;background:var(--kgItem);font:inherit;font-size:12.5px;outline:none">'
+      + '<input id="rvLimTimes" inputmode="numeric" maxlength="3" placeholder="剩余次数（可留空）" '
+      + 'style="flex:1;min-width:0;padding:9px 11px;border:1px solid var(--kgLine);border-radius:11px;background:var(--kgItem);font:inherit;font-size:12.5px;outline:none">'
+      + '</div>'
+      + '<button data-op="limited" style="width:100%;padding:10px;border-radius:11px;font-size:12.5px">按上面数值转成有限卡</button>'
+      + '<div style="border-top:1px dashed var(--kgLine);margin:14px 0 10px"></div>'
+      + '<button data-op="kill" style="width:100%;padding:10px;border-radius:11px;font-size:12.5px;'
+      + 'background:var(--kgItem);border:1px solid var(--kgLine);color:var(--kgDangerFg);box-shadow:none">销卡（作废这张卡并从他名下摘掉）</button>'
+      + '<button data-x="1" style="width:100%;margin-top:8px;padding:10px;border-radius:11px;border:1px solid var(--kgLine);'
+      + 'background:var(--kgItem);color:var(--kgSub);box-shadow:none;font-size:13px">取消</button></div>';
+    d.innerHTML = h;
+    document.body.appendChild(d);
+
+    function post(body, done) {
+      body.key = KEY; body.phone = phone;
+      var send = function(url) {
+        httpReq('POST', url, body, function (c, t) {
+          var j = null; try { j = JSON.parse(t); } catch (e) { j = null; }
+          done(j, c, t, url);
+        });
+      };
+      send(API + '/api/acctadmin');
+    }
+    function run(label, body, btn) {
+      var old = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = '处理中…'; }
+      post(body, function (r, c, t, url) {
+        if (c !== 200) {
+          httpReq('POST', 'https://gdzk-cloud.qx13715318557.workers.dev/api/acctadmin', body, function (c2, t2) {
+            var j2 = null; try { j2 = JSON.parse(t2); } catch (e) { j2 = null; }
+            handle(j2, c2, t2, btn, old, label);
+          });
+          return;
+        }
+        handle(r, c, t, btn, old, label);
+      });
+    }
+    var op0 = '';
+    function handle(r, c, t, btn, old, label) {
+      if (btn) { btn.disabled = false; btn.textContent = old; }
+      if (c !== 200 || !r || !r.ok) {
+        window.KAlert(label + '失败：' + String((r && r.msg) || t || c).slice(0, 90));
+        return;
+      }
+      var _newCode = r.code || r.newCode || '';
+      var _kindTxt = (r.meta && r.meta.m) || r.m || '';
+      var _oldCode = (r.old && r.old.code) || (r.code && op0 === 'kill' ? r.code : '');
+      if (op0 === 'kill') {
+        USE[phone] = [];
+        d.remove();
+        try { render(); } catch (e) {}
+        window.KCode('已销卡', '', [
+          '<div>原卡 <b style="font-family:ui-monospace,monospace">' + cesc(_oldCode || '—') + '</b> 已作废</div>',
+          '<div>该账号名下已清空，客户端下次打开就是免费版</div>'
+        ]);
+        try { load(); } catch (e) {}
+        return;
+      }
+      /* 关键：先把云端返回的新卡直接写进本地列表，立刻显示，不等二次拉取 */
+      var _meta = r.meta || {};
+      USE[phone] = [{ code: _newCode, phone: phone, name: nm, used: 0,
+        meta: { k: _meta.k || '', n: _meta.n || 0, e: _meta.e || '', m: _meta.m || '' },
+        kind: _meta.k, times: _meta.n, exp: _meta.e }];
+      d.remove();
+      try { render(); } catch (e) {}
+      window.KCode(label + '完成', _newCode || '（云端未返回卡号）', [
+        '<div>卡型：<b>' + cesc(_kindTxt || '见账号卡片') + '</b></div>',
+        _oldCode ? ('<div>旧卡 <b style="font-family:ui-monospace,monospace">' + cesc(_oldCode) + '</b> 已作废并移出账号</div>') : '',
+        '<div style="color:#0f7d52">新卡已绑定到该账号，对方打开 App 或点刷新授权即生效</div>',
+        '<div style="color:#6b7a93;font-size:12.5px">列表已同步为这张新卡</div>'
+      ].filter(Boolean), function () { try { load(); } catch (e) {} });
+      try { window.__syncNow && window.__syncNow(function () {}); } catch (e) {}
+    }
+
+    d.addEventListener('click', function (e) {
+      if (e.target === d) { d.remove(); return; }
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      if (b.hasAttribute('data-x')) { d.remove(); return; }
+      var op = b.getAttribute('data-op');
+      if (!op) return;
+      op0 = op;
+      var dv = parseInt((document.getElementById('rvDays') || {}).value || '', 10);
+      var tv = parseInt((document.getElementById('rvTimes') || {}).value || '', 10);
+      if (op === 'plusDay') { run('加 30 天', { action: 'upgrade', add: 'days', n: 30 }, b); return; }
+      if (op === 'plusTime') { run('加 10 次', { action: 'upgrade', add: 'times', n: 10 }, b); return; }
+      if (op === 'minusDay') {
+        if (isNaN(dv) || dv < 1 || dv > 3650) { window.KAlert('要减的天数填 1～3650'); return; }
+        window.KConfirm('把这张卡的有效期减掉 ' + dv + ' 天？减到没有剩余时间就失效了。', function (ok) {
+          if (ok) run('减天数', { action: 'revise', op: 'minusDays', n: dv }, b);
+        });
+        return;
+      }
+      if (op === 'minusTime') {
+        if (isNaN(tv) || tv < 1 || tv > 255) { window.KAlert('要减的次数填 1～255'); return; }
+        window.KConfirm('把这张卡的剩余次数减掉 ' + tv + ' 次？', function (ok) {
+          if (ok) run('减次数', { action: 'revise', op: 'minusTimes', n: tv }, b);
+        });
+        return;
+      }
+      if (op === 'limited') {
+        var ld = parseInt((document.getElementById('rvLimDays') || {}).value || '', 10);
+        var lt = parseInt((document.getElementById('rvLimTimes') || {}).value || '', 10);
+        if (isNaN(ld) && isNaN(lt)) { window.KAlert('剩余天数、剩余次数至少填一个'); return; }
+        window.KConfirm('把这张卡改成有限卡：' + (isNaN(ld) ? '' : ('剩 ' + ld + ' 天 ')) + (isNaN(lt) ? '' : ('剩 ' + lt + ' 次')), function (ok) {
+          if (ok) run('转有限卡', { action: 'revise', op: 'limited', days: isNaN(ld) ? 0 : ld, times: isNaN(lt) ? 0 : lt }, b);
+        });
+        return;
+      }
+      if (op === 'kill') {
+        window.KConfirm('确认销卡？\n\n这张卡会立即作废，并从该账号名下摘掉；对方下次打开回到免费版，这张卡也不会再自动出现。', function (ok) {
+          if (ok) run('销卡', { action: 'revise', op: 'kill' }, b);
+        });
+        return;
+      }
+    });
+  }
+
+  function removeSheet(phone, nm) {
+    var cards = (USE[phone] || []).slice();
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(12,20,40,.55);display:flex;'
+      + 'align-items:center;justify-content:center;padding:18px';
+    function paint() {
+      var h = '<div style="width:100%;max-width:380px;background:#fff;border-radius:18px;padding:18px;'
+        + 'box-shadow:0 24px 60px rgba(10,25,60,.28);max-height:86vh;overflow:auto">'
+        + '<div style="font-size:15.5px;font-weight:800;color:#17213a">移除账号下的卡密</div>'
+        + '<div style="font-size:12px;color:#8695aa;margin:5px 0 12px">' + esc(nm || '') + ' · ' + esc(phone)
+        + '<br>移除后他立刻回到免费版；卡变回空闲，可以再授权给别人。</div>';
+      if (!cards.length) {
+        h += '<div class="empty" style="padding:16px 0">名下已经没有卡了</div>';
+      } else {
+        cards.forEach(function (c, i) {
+          h += '<div style="display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid #eff2f9">'
+            + '<span style="flex:1;min-width:0;font-family:ui-monospace,monospace;font-size:11.5px;'
+            + 'color:#0f7d52;word-break:break-all">' + esc(c.code || ('仅指纹 ' + String(c.h || '').slice(0, 8))) + '</span>'
+            + '<button data-gone="' + i + '" style="flex:none;padding:5px 12px;font-size:12px;border-radius:99px;'
+            + 'background:#fdf1f1;border:1px solid #f3d6d6;color:#b91c1c;box-shadow:none">移除</button></div>';
+        });
+        h += '<button data-all="1" style="width:100%;margin-top:14px;padding:11px;border-radius:12px;'
+          + 'background:#dc2626;color:#fff">全部移除（' + cards.length + ' 张）</button>';
+      }
+      h += '<button data-x="1" style="width:100%;margin-top:8px;padding:10px;border-radius:12px;border:1px solid #e6ebf5;'
+        + 'background:#fff;color:#7b889c;box-shadow:none;font-size:13px">关闭</button></div>';
+      d.innerHTML = h;
+    }
+    paint();
+    document.body.appendChild(d);
+
+    function doRemove(code, btn) {
+      if (btn) { btn.disabled = true; btn.textContent = '移除中…'; }
+      var body = JSON.stringify({ key: KEY, phone: phone, code: code || '' });
+      var done = function (c, t) {
+        var r = null; try { r = JSON.parse(t); } catch (err) { r = null; }
+        if (!r || !r.ok) {
+          if (btn) { btn.disabled = false; btn.textContent = '移除'; }
+          window.KAlert('移除失败：' + String((r && r.msg) || t || c).slice(0, 80));
+          return;
+        }
+        /* 记牢「这张卡已被移除」：以后不再自动出现在授权列表里 */
+        try {
+          var marked = code ? [code] : cards.map(function (x) { return x.code || ''; });
+          goneMark(marked);
+        } catch (e) {}
+        cards = cards.filter(function (x) { return code ? String(x.code || '').toUpperCase().replace(/[^0-9A-Z]/g, '') !== String(code).toUpperCase().replace(/[^0-9A-Z]/g, '') : false; });
+        paint();
+        window.KAlert('已移除 ' + (r.removed || 1) + ' 张，对方下次打开就是免费版了。\n这张卡不会再出现在授权列表；要用请在卡密页点「重新启用」。');
+        load();
+      };
+      httpReq('POST', API + '/api/ungrant', body, function (c, t) {
+        if (c === 200) { done(c, t); return; }
+        httpReq('POST', 'https://gdzk-cloud.qx13715318557.workers.dev/api/ungrant', body, done);
+      });
+    }
+
+    d.addEventListener('click', function (e) {
+      if (e.target === d) { d.remove(); return; }
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      if (b.hasAttribute('data-x')) { d.remove(); return; }
+      if (b.hasAttribute('data-gone')) {
+        var c0 = cards[Number(b.getAttribute('data-gone'))];
+        if (c0) doRemove(c0.code || '', b);
+        return;
+      }
+      if (b.hasAttribute('data-all')) {
+        window.KConfirm('把这个账号名下的 ' + cards.length + ' 张卡全部移除？\n移除后他立刻回到免费版。', function (ok) {
+          if (!ok) return;
+          doRemove('', b);
+        });
+      }
+    });
+  }
+
+  /* 设备限制：默认一台，放开后可同时在线 N 台 */
+  function deviceSheet(u) {
+    var phone = u.phone, nm = u.name || '';
+    var multi = !!u.multi, maxDev = u.maxDev || 3;
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(12,20,40,.55);display:flex;'
+      + 'align-items:center;justify-content:center;padding:18px';
+    function paint() {
+      var h = '<div style="width:100%;max-width:380px;background:#fff;border-radius:18px;padding:18px;'
+        + 'box-shadow:0 24px 60px rgba(10,25,60,.28)">'
+        + '<div style="font-size:15.5px;font-weight:800;color:#17213a">设备登录限制</div>'
+        + '<div style="font-size:12px;color:#8695aa;margin:5px 0 14px">' + esc(nm) + ' · ' + esc(phone) + '</div>'
+        + '<div class="segbar" style="margin-bottom:12px">'
+        + '<button data-single="1" class="' + (multi ? '' : 'on') + '">只能一台</button>'
+        + '<button data-multi="1" class="' + (multi ? 'on' : '') + '">允许多台</button>'
+        + '</div>';
+      if (multi) {
+        h += '<div style="font-size:12px;color:#8695aa;margin-bottom:6px">最多同时在线</div><div class="segbar" style="margin-bottom:12px">';
+        [2, 3, 5, 10].forEach(function (n) {
+          h += '<button data-max="' + n + '" class="' + (maxDev === n ? 'on' : '') + '">' + n + ' 台</button>';
+        });
+        h += '</div>';
+      }
+      h += '<div style="font-size:12px;color:#8695aa;line-height:1.8;background:#f7f9fd;border-radius:11px;padding:10px 12px">'
+        + (multi
+            ? '他现在最多 ' + maxDev + ' 台设备同时在线；再多登录会把最早的那台挤下线。'
+            : '新设备一登录，旧设备立刻掉线并提示「已在另一台设备登录」。')
+        + '</div>'
+        + '<button data-save="1" style="width:100%;margin-top:14px;padding:11px;border-radius:12px">保存</button>'
+        + '<button data-x="1" style="width:100%;margin-top:8px;padding:10px;border-radius:12px;border:1px solid #e6ebf5;'
+        + 'background:#fff;color:#7b889c;box-shadow:none;font-size:13px">取消</button></div>';
+      d.innerHTML = h;
+    }
+    paint();
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) {
+      if (e.target === d) { d.remove(); return; }
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      if (b.hasAttribute('data-x')) { d.remove(); return; }
+      if (b.hasAttribute('data-single')) { multi = false; maxDev = 1; paint(); return; }
+      if (b.hasAttribute('data-multi')) { multi = true; if (maxDev < 2) maxDev = 3; paint(); return; }
+      if (b.hasAttribute('data-max')) { maxDev = Number(b.getAttribute('data-max')) || 3; paint(); return; }
+      if (b.hasAttribute('data-save')) {
+        b.disabled = true; b.textContent = '保存中…';
+        var body = JSON.stringify({ key: KEY, phone: phone, multi: multi, maxDev: maxDev });
+        var done = function (c, t) {
+          var r = null; try { r = JSON.parse(t); } catch (err) { r = null; }
+          if (!r || !r.ok) {
+            b.disabled = false; b.textContent = '保存';
+            KAlert('保存失败：' + String((r && r.msg) || t || c).slice(0, 80));
+            return;
+          }
+          d.remove();
+          KAlert(multi ? ('已放开：最多 ' + r.maxDev + ' 台设备同时在线') : '已设为只能一台设备');
+          load();
+        };
+        httpReq('POST', API + '/api/sessions', body, function (c, t) {
+          if (c === 200) { done(c, t); return; }
+          httpReq('POST', 'https://gdzk-cloud.qx13715318557.workers.dev/api/sessions', body, done);
+        });
+      }
+    });
+  }
+
+  /* ---------- 批量：先勾账号，再一次做授权 / 升级 ---------- */
+  var BKEY = '80992e199b6c33642241475e4863cf39';
+  var BAPI = 'https://api.xinyu828.asia';
+  if (!window.__BSEL) window.__BSEL = {};
+  var BSEL = window.__BSEL;
+  function bselCount() { return Object.keys(BSEL).length; }
+  function bselCard(u) {
+    var on = !!BSEL[u.phone];
+    return '<button class="ghost" data-bsel="' + esc(u.phone) + '" style="padding:3px 10px;font-size:11.5px;'
+      + 'border-radius:99px;margin-left:2px;' + (on
+        ? 'background:#2f5cf6;border:1px solid #2f5cf6;color:#fff'
+        : 'background:#f4f7fe;border:1px solid #dfe7f7;color:#5a6880')
+      + '">' + (on ? '已选 ✓' : '选择') + '</button>';
+  }
+  function bulkBarHTML() {
+    var n = bselCount();
+    if (!n) return '';
+    return '<div style="margin-top:9px;padding:9px 10px;border-radius:13px;background:#eef3ff;border:1px solid #cfdcf7;'
+      + 'display:flex;align-items:center;gap:7px;flex-wrap:wrap">'
+      + '<b style="font-size:12.5px;color:#1b3f8f">已选 ' + n + ' 个</b>'
+      + '<button class="ghost" data-bulk="grant" style="padding:6px 12px;font-size:12.5px;background:#fff">批量授权</button>'
+      + '<button class="ghost" data-bulk="up" style="padding:6px 12px;font-size:12.5px;background:#fff">批量升级</button>'
+      + '<button class="ghost" data-bulk="clear" style="padding:6px 12px;font-size:12.5px;background:#fff;color:#7b889c">取消选择</button>'
+      + '</div>';
+  }
+  function acctOf(p) {
+    return ALL.filter(function (x) { return x.phone === p; })[0] || { phone: p, name: '' };
+  }
+  function bcall(action, extra, cb) {
+    var body = { key: BKEY, action: action };
+    for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) body[k] = extra[k];
+    httpReq('POST', BAPI + '/api/acctadmin', JSON.stringify(body), function (c, tx) {
+      var r = null; try { r = JSON.parse(tx); } catch (e) { r = null; }
+      cb(r, c);
+    });
+  }
+  function bfinish(title, ok, fail, skip) {
+    try { refreshUsage(true); } catch (e) {}
+    try { loadRevoked(function () { try { render(); } catch (e) {} }); } catch (e) {}
+    var m = title + '：成功 ' + ok.length + ' 个';
+    if (skip && skip.length) m += '\n跳过 ' + skip.length + ' 个（' + skip.slice(0, 4).join('、') + (skip.length > 4 ? '…' : '') + '）';
+    if (fail && fail.length) {
+      m += '\n没成功 ' + fail.length + ' 个：\n' + fail.slice(0, 6).map(function (x) { return '· ' + x.n + ' — ' + x.msg; }).join('\n');
+      if (fail.length > 6) m += '\n…还有 ' + (fail.length - 6) + ' 个';
+    }
+    KAlert(m);
+  }
+  function bulkGrant(phones) {
+    var q = [], skip = [];
+    phones.forEach(function (p) {
+      var u = acctOf(p);
+      if ((USE[p] || []).length) { skip.push(u.name || p); return; }
+      q.push(u);
+    });
+    if (!q.length) { KAlert('选中的账号都已经有卡了。要给它们加时间或次数，用「批量升级」。'); return; }
+    var ok = [], fail = [], i = 0;
+    function step() {
+      if (i >= q.length) { bfinish('批量授权完成', ok, fail, skip); return; }
+      var u = q[i]; i++;
+      if (window.KToast) KToast('批量授权 ' + i + '/' + q.length);
+      var body = JSON.stringify({ key: BKEY, phone: u.phone, code: '', revive: false });
+      httpReq('POST', BAPI + '/api/grant', body, function (c, tx) {
+        var r = null; try { r = JSON.parse(tx); } catch (e) { r = null; }
+        if (r && r.ok) ok.push({ n: u.name || u.phone, code: r.code });
+        else fail.push({ n: u.name || u.phone, msg: (r && r.msg) || ('HTTP ' + c) });
+        setTimeout(step, 380);
+      });
+    }
+    step();
+  }
+  function bulkUpSheet(phones) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(12,20,40,.55);'
+      + 'display:flex;align-items:center;justify-content:center;padding:18px';
+    d.innerHTML = '<div style="width:100%;max-width:380px;background:#fff;border-radius:18px;padding:18px;'
+      + 'box-shadow:0 24px 60px rgba(10,25,60,.28)">'
+      + '<div style="font-size:15.5px;font-weight:800;color:#17213a">给选中的 ' + phones.length + ' 个账号升级</div>'
+      + '<div style="font-size:12px;color:#8695aa;margin:7px 0 12px;line-height:1.7">按各自现在的卡算：'
+      + '限时卡加时间、限次卡加次数、永久的跳过、没卡的跳过。</div>'
+      + '<div style="display:flex;gap:7px;flex-wrap:wrap">'
+      + '<button data-bup="days:30" style="padding:10px 13px;border-radius:11px;font-size:12.5px">+30 天</button>'
+      + '<button data-bup="days:90" style="padding:10px 13px;border-radius:11px;font-size:12.5px">+90 天</button>'
+      + '<button data-bup="days:365" style="padding:10px 13px;border-radius:11px;font-size:12.5px">+365 天</button>'
+      + '<button data-bup="times:10" style="padding:10px 13px;border-radius:11px;font-size:12.5px">+10 次</button>'
+      + '<button data-bup="times:50" style="padding:10px 13px;border-radius:11px;font-size:12.5px">+50 次</button>'
+      + '<button data-bup="forever" style="padding:10px 13px;border-radius:11px;font-size:12.5px;'
+      + 'background:#eefaf3;border:1px solid #c6e8d7;color:#0f7d52">转成永久</button>'
+      + '</div>'
+      + '<button data-bupx="1" style="width:100%;margin-top:12px;padding:10px;border-radius:11px;border:1px solid #e6ebf5;'
+      + 'background:#fff;color:#7b889c;box-shadow:none;font-size:13px">取消</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) {
+      if (e.target === d) { d.remove(); return; }
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      if (b.hasAttribute('data-bupx')) { d.remove(); return; }
+      var spec = b.getAttribute('data-bup');
+      if (!spec) return;
+      var add = spec, n2 = 0;
+      if (spec !== 'forever') { add = spec.split(':')[0]; n2 = parseInt(spec.split(':')[1], 10) || 0; }
+      d.remove();
+      bulkUpRun(phones, add, n2);
+    });
+  }
+  function bulkUpRun(phones, add, n2) {
+    var ok = [], fail = [], skip = [], i = 0;
+    function step() {
+      if (i >= phones.length) { bfinish('批量升级完成', ok, fail, skip); return; }
+      var p = phones[i]; i++;
+      var u = acctOf(p);
+      var cs = USE[p] || [];
+      if (!cs.length) { skip.push(u.name || p); setTimeout(step, 120); return; }
+      if (window.KToast) KToast('批量升级 ' + i + '/' + phones.length);
+      bcall('upgrade', { phone: p, add: add, n: n2 }, function (r, c) {
+        if (r && r.ok) ok.push({ n: u.name || p, code: r.code });
+        else {
+          var msg = (r && r.msg) || ('HTTP ' + c);
+          if (/永久卡/.test(msg)) skip.push(u.name || p);
+          else fail.push({ n: u.name || p, msg: msg });
+        }
+        setTimeout(step, 420);
+      });
+    }
+    step();
+  }
+
+  /* 批量操作条在统计区，不在账号列表里，单独挂一次委托 */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b || !b.hasAttribute('data-bulk')) return;
+    var kind = b.getAttribute('data-bulk');
+    var phones = Object.keys(BSEL);
+    if (!phones.length) return;
+    if (kind === 'clear') {
+      Object.keys(BSEL).forEach(function (k) { delete BSEL[k]; });
+      try { render(); } catch (e1) {}
+      return;
+    }
+    if (kind === 'grant') { bulkGrant(phones); return; }
+    if (kind === 'up') { bulkUpSheet(phones); return; }
+  });
+
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    if (b.hasAttribute('data-bsel')) {
+      var bp = b.getAttribute('data-bsel');
+      if (BSEL[bp]) { delete BSEL[bp]; b.textContent = '选择'; b.style.background = '#f4f7fe';
+        b.style.border = '1px solid #dfe7f7'; b.style.color = '#5a6880'; }
+      else { BSEL[bp] = 1; b.textContent = '已选 ✓'; b.style.background = '#2f5cf6';
+        b.style.border = '1px solid #2f5cf6'; b.style.color = '#fff'; }
+      var host = document.getElementById('bulkBarHost');
+      if (host) host.innerHTML = bulkBarHTML();
+      return;
+    }
+    if (b.hasAttribute('data-bulk')) {
+      var kind = b.getAttribute('data-bulk');
+      var phones = Object.keys(BSEL);
+      if (!phones.length) return;
+      if (kind === 'clear') { BSEL = {}; window.__BSEL = BSEL; render(); return; }
+      if (kind === 'grant') { bulkGrant(phones); return; }
+      if (kind === 'up') { bulkUpSheet(phones); return; }
+      return;
+    }
+    if (b.hasAttribute('data-copy')) {
+      var cp = b.getAttribute('data-copy');
+      try { nCopy(cp); } catch (err) {}
+      b.textContent = '已复制';
+      setTimeout(function () { b.textContent = '复制号'; }, 1200);
+      return;
+    }
+    var ph = b.getAttribute('data-dev') || b.getAttribute('data-revise') || b.getAttribute('data-grantx') || b.getAttribute('data-uncard')
+      || b.getAttribute('data-rename') || b.getAttribute('data-setpwd') || b.getAttribute('data-undo')
+      || b.getAttribute('data-ban') || b.getAttribute('data-delacct') || b.getAttribute('data-delmulti');
+    if (!ph) return;
+    var u = ALL.filter(function (x) { return x.phone === ph; })[0] || { phone: ph, name: b.getAttribute('data-name') || '' };
+    if (b.hasAttribute('data-rename')) { editName(u); return; }
+    if (b.hasAttribute('data-setpwd')) { resetPwd(u); return; }
+    if (b.hasAttribute('data-undo')) { undoAcct(u); return; }
+    if (b.hasAttribute('data-ban')) { toggleBan(u, b.getAttribute('data-banned') === '1'); return; }
+    if (b.hasAttribute('data-uncard')) { removeSheet(ph, u.name || ''); return; }
+    if (b.hasAttribute('data-delacct')) { delAcct(u, b.getAttribute('data-ncard') || '0'); return; }
+    if (b.hasAttribute('data-delmulti')) {
+      var codes = [];
+      document.querySelectorAll('.kgck').forEach(function (cb) {
+        if (cb.checked && cb.getAttribute('data-phone') === ph && cb.getAttribute('data-code')) codes.push(cb.getAttribute('data-code'));
+      });
+      if (!codes.length) { KAlert('先勾选要删的卡（每张卡前面那个小方框）'); return; }
+      KConfirm('删除这个账号下的 ' + codes.length + ' 张卡？\n\n会从云端解绑这些卡，账号本身保留；如果还有排队的特邀码卡，会自动接上。', function (ok) {
+        if (!ok) return;
+        adminPost({ action: 'delmulti', phone: ph, codes: codes }, function (r) {
+          if (!r || !r.ok) { KAlert('删除失败：' + ((r && r.msg) || '网络错误')); return; }
+          KAlert('已删除 ' + (r.removed || codes.length) + ' 张卡');
+          load(); try { render(); } catch (e) {}
+        });
+      });
+      return;
+    }
+    if (b.hasAttribute('data-dev')) { deviceSheet(u); return; }
+    if (b.hasAttribute('data-revise')) { reviseSheet(ph, u.name || ''); return; }
+    if (b.hasAttribute('data-grantx')) {
+      if (window.__grantPicker) window.__grantPicker(ph, u.name || '');
+      else KAlert('请先在「记录」页刷新一次，再来授权');
+    }
+  });
+
+  var si = document.getElementById('acSearch');
+  function applyQ() { Q = (si ? si.value : '').trim(); render(); remoteSearch(Q); }
+  if (si) {
+    si.addEventListener('input', function () {
+      Q = si.value.trim(); render();
+      clearTimeout(RS_T);
+      if (Q.length < 2) { REMOTE = null; render(); return; }
+      RS_T = setTimeout(function () { remoteSearch(Q); }, 320);
+    });
+    si.addEventListener('keydown', function (e) { if (e.key === 'Enter') { applyQ(); si.blur(); } });
+  }
+  var go = document.getElementById('acSearchGo');
+  if (go) go.addEventListener('click', function () { applyQ(); if (si) si.blur(); });
+  var rb = document.getElementById('acReload');
+  if (rb) rb.addEventListener('click', function () { Q = ''; REMOTE = null; if (si) si.value = ''; load(); try { if (window.__loadAsks) window.__loadAsks(); } catch (e) {} });
+  try { if (window.__loadAsks) window.__loadAsks(); } catch (e) {}
+  var seg = document.getElementById('acSeg');
+  if (seg) seg.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    AF = b.getAttribute('data-af') || 'all';
+    Array.prototype.forEach.call(seg.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
+    render();
+  });
+
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-sub="acct"],[data-pg="acct"]') : null;
+    if (b && !loaded) load();
+  });
+
+  setTimeout(function () { try { load(); } catch (e) {} }, 900);
+})();
+
+/* ---------- 云端对照 ---------- */
+(function () {
+  var btn = document.getElementById('cmp');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var box = document.getElementById('cmpbox');
+    btn.disabled = true; btn.textContent = '读取中…';
+    loadPriv(function (code, res, err) {
+      btn.disabled = false; btn.textContent = '云端对照';
+      if (code !== 200) { box.innerHTML = '<div class="cmp">读取云端失败：' + (err || code) + '</div>'; return; }
+
+      var cloud = res.cards, cMap = {};
+      cloud.forEach(function (c) { cMap[normCode(c.code)] = c; });
+      var mMap = {};
+      rows.forEach(function (x) { mMap[normCode(x.code)] = x; });
+
+      var notUp = rows.filter(function (x) { return !cMap[normCode(x.code)]; });
+      var onlyCloud = cloud.filter(function (c) { return !mMap[normCode(c.code)]; });
+
+      var h = '<div class="cmp">'
+        + '本机 <b>' + rows.length + '</b> 张 · 云端 <b>' + cloud.length + '</b> 张<br>'
+        + '<span class="dim">本机没上传：</span><b>' + notUp.length + '</b> 张'
+        + '　<span class="dim">云端独有（本机没有）：</span><b>' + onlyCloud.length + '</b> 张'
+        + '<div class="acts">'
+        + '<button id="cmpUp">本机补传云端</button>'
+        + '<button id="cmpPull">云端合并到本机</button>'
+        + '<button class="danger" id="cmpPrune">删掉云端独有 ' + onlyCloud.length + ' 张</button>'
+        + '</div>'
+        + '<div class="dim" style="margin-top:8px;font-size:11.5px">云端卡密（点一下复制）：</div>'
+        + '<div class="hlist">' + cloud.slice(0, 200).map(function (c) {
+          return '<span data-c="' + c.code + '" onclick="oneCopy(this)" style="display:block;padding:2px 0;color:' + (cMap[normCode(c.code)] && mMap[normCode(c.code)] ? '#0f7d52' : '#c9a86a') + '">'
+            + c.code + '　' + (c.forever ? '永久' : (c.exp || '限时')) + (c.dev ? '　' + c.dev : '') + '</span>';
+        }).join('') + '</div>'
+        + '<div class="dim" style="margin-top:6px;font-size:11px">绿色＝本机也有，黄色＝只在云端</div>'
+        + '</div>';
+      box.innerHTML = h;
+
+      document.getElementById('cmpUp').onclick = function () {
+        var b2 = this; b2.disabled = true; b2.textContent = '上传中…';
+        var added = 0;
+        rows.forEach(function (x) {
+          var k = normCode(x.code);
+          if (!cMap[k]) { cloud.push(rowToCard(x)); cMap[k] = 1; added++; }
+        });
+        savePriv(res.sha, cloud, '补传本机卡密', function (c2, t2) {
+          b2.disabled = false; b2.textContent = '本机补传云端';
+          if (c2 !== 200 && c2 !== 201) { KAlert('失败 ' + c2 + ' ' + t2); return; }
+          publishPub(cloud, function (c3, total) {
+            KAlert('补传 ' + added + ' 张，云端共 ' + cloud.length + ' 张，网页版清单 ' + (total || '?') + ' 张');
+            document.getElementById('synced').textContent = '本机 ' + rows.length + ' 张 · 云端 ' + cloud.length + ' 张 · ' + fullStamp();
+          });
+        });
+      };
+
+      document.getElementById('cmpPull').onclick = function () {
+        var b2 = this; b2.disabled = true; b2.textContent = '合并中…';
+        var add = 0;
+        cloud.forEach(function (c) {
+          var k = normCode(c.code);
+          if (mMap[k]) return;
+          rows.push({ code: c.code, exp: c.exp || '', forever: !!c.forever, at: c.at || '', ts: Date.now(), dev: c.dev || '', did: c.did || '' });
+          mMap[k] = 1; add++;
+        });
+        render(); persist();
+        b2.disabled = false; b2.textContent = '云端合并到本机';
+        KAlert(add ? ('已把云端 ' + add + ' 张合并到本机，共 ' + rows.length + ' 张') : '本机已经包含云端全部卡密');
+      };
+
+      var pr = document.getElementById('cmpPrune');
+      if (pr) pr.onclick = function () {
+        if (!onlyCloud.length) { KAlert('云端没有多余的卡'); return; }
+        KPrompt('删掉云端多出来的 ' + onlyCloud.length + ' 张卡密？\n判断依据是「本机有没有这张」；如果本机只存了几张，删下去会把其它也一起删掉。\n\n输入 DELETE 确认：', 'DELETE', function (typed) {
+          if (typed === null) return;
+          if (String(typed).trim().toUpperCase() !== 'DELETE') { KAlert('没有删除，输入 DELETE 才会执行'); return; }
+          pr.disabled = true; pr.textContent = '删除中…';
+          var keep = cloud.filter(function (c) { return mMap[normCode(c.code)]; });
+          savePriv(res.sha, keep, '清理云端多余卡密', function (c2, t2) {
+            if (c2 !== 200 && c2 !== 201) { pr.disabled = false; KAlert('失败 ' + c2 + ' ' + t2); return; }
+            dropPub(onlyCloud.map(function (c) { return sha256hex(normCode(c.code)); }), function (c3, pubN) {
+              box.innerHTML = '';
+              KAlert('已清理，云端剩 ' + keep.length + ' 张，网页版清单剩 ' + (pubN || '?') + ' 张');
+              document.getElementById('synced').textContent = '本机 ' + rows.length + ' 张 · 云端 ' + keep.length + ' 张 · ' + fullStamp();
+            });
+          });
+        });
+      };
+    });
+  });
+})();
+
+$('#clear').addEventListener('click', function () {
+  if (!rows.length) return;
+  KConfirm('清空本机保存的 ' + rows.length + ' 张卡密？\n只清本机，云端和网页版不受影响，删掉的会进「回收站」。', function (ok) {
+    if (!ok) return;
+    var all = rows.slice();
+    pushTrash(all, '本机清空', function () {
+      rows = [];
+      SEL = {};
+      render();
+      persist();
+    });
+  });
+});
+/* ---------- 操作日志（只读，服务端不提供删除） ---------- */
+(function () {
+  var KEY = '80992e199b6c33642241475e4863cf39';
+  var API = 'https://api.xinyu828.asia';
+  var LOGS = [], AG = 'all', LOADED = false;
+  var NAME = {
+    rename: '改名', setpwd: '重置密码', ban: '封号', unban: '解封', multi: '设备限制',
+    del: '移除账号', issue: '发卡', uncard: '移卡', undo: '撤回修改'
+  };
+  var CARDACTS = { issue: 1, uncard: 1 };
+
+  function esc3(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fmtT(ms) {
+    var d = new Date(Number(ms) || 0);
+    function p(x) { return (x < 10 ? '0' : '') + x; }
+    return (d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function detail(x) {
+    var a = x.after || {}, b = x.before || {};
+    if (x.act === 'rename') return esc3((b.name || '未填') + ' → ' + (a.name || '未填'));
+    if (x.act === 'setpwd') return '密码已重置（新密码只有你手上）';
+    if (x.act === 'ban') return '已封禁' + (a.reason ? '：' + esc3(a.reason) : '');
+    if (x.act === 'unban') return '已解封';
+    if (x.act === 'multi') return a.multi === undefined ? '多设备开关' : (a.multi ? '已允许多设备' : '已收回多设备');
+    if (x.act === 'del') return '账号已移除，名下卡全部解绑';
+    if (x.act === 'issue') return '发出新卡 ' + esc3(a.code || '') + (a.m ? '（' + esc3(a.m) + '）' : '');
+    if (x.act === 'uncard') return '摘掉 ' + esc3(a.code || '');
+    if (x.act === 'undo') return '已撤回上一次修改';
+    return '';
+  }
+  function paint() {
+    var box = document.getElementById('auditbox');
+    if (!box) return;
+    var rows = LOGS.filter(function (x) {
+      if (AG === 'acct') return !CARDACTS[x.act];
+      if (AG === 'card') return !!CARDACTS[x.act];
+      return true;
+    });
+    if (!rows.length) { box.innerHTML = '<div class="empty">还没有操作记录</div>'; return; }
+    var h = '<div class="cmp">共 ' + rows.length + ' 条操作记录'
+      + (AG === 'all' ? '' : '（已筛选）') + ' · 服务端只增不删</div>';
+    rows.forEach(function (x) {
+      var col = x.act === 'del' ? '#c53030' : (x.act === 'ban' ? '#b45309'
+        : (CARDACTS[x.act] ? '#0f7d52' : '#1b3f8f'));
+      var bg = x.act === 'del' ? '#fdf1f1' : (x.act === 'ban' ? '#fff8ec'
+        : (CARDACTS[x.act] ? '#eefaf3' : '#eef3ff'));
+      h += '<div style="padding:10px 0;border-top:1px solid rgba(20,40,90,.07)">'
+        + '<div style="display:flex;align-items:center;gap:8px">'
+        + '<span style="flex:none;padding:3px 9px;border-radius:99px;background:' + bg + ';color:' + col
+        + ';font-size:11.5px;font-weight:700">' + (NAME[x.act] || x.act) + '</span>'
+        + '<span style="flex:1;min-width:0;font-size:12.5px;color:#3a4a66;overflow:hidden;'
+        + 'text-overflow:ellipsis;white-space:nowrap">'
+        + esc3(x.name || '未填姓名') + (x.phone ? ' · ' + esc3(x.phone) : '') + '</span>'
+        + '<span style="flex:none;font-size:11px;color:#8695aa">' + fmtT(x.at) + '</span></div>'
+        + '<div style="font-size:12px;color:#5a6880;margin-top:4px;word-break:break-all">'
+        + detail(x) + (x.undone ? ' <span style="color:#a8761f">· 已撤回</span>' : '') + '</div></div>';
+    });
+    box.innerHTML = h;
+  }
+  function load() {
+    var box = document.getElementById('auditbox');
+    if (box) box.innerHTML = '<div class="empty">正在读取…</div>';
+    httpReq('POST', API + '/api/acctadmin', JSON.stringify({ key: KEY, action: 'logs' }), function (code, tx) {
+      var j = null;
+      try { j = JSON.parse(tx); } catch (e) { j = null; }
+      if (!j || !j.ok) {
+        if (box) box.innerHTML = '<div class="empty">读取失败：' + esc3((j && j.msg) || ('HTTP ' + code)) + '</div>';
+        return;
+      }
+      LOGS = j.list || [];
+      LOADED = true;
+      paint();
+    });
+  }
+  var rb = document.getElementById('auditReload');
+  if (rb) rb.addEventListener('click', load);
+  var seg = document.getElementById('auditSeg');
+  if (seg) seg.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    AG = b.getAttribute('data-ag') || 'all';
+    Array.prototype.forEach.call(seg.querySelectorAll('button'), function (x) {
+      x.className = (x === b) ? 'on' : '';
+    });
+    paint();
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-sub="audit"],[data-pg="audit"]') : null;
+    if (b) { try { load(); } catch (er) {} }
+  });
+  window.__auditLoad = load;
+})();
+
+/* ---------- 分页切换：三组，组内分段 ---------- */
+var GRP = {
+  card: [['gen', '生成'], ['cards', '卡密列表']],
+  inv:  [['inv', '特邀码']],
+  acct: [['acct', '账号'], ['logs', '使用记录'], ['audit', '操作日志']]
+};
+function showSub(grp, sub, noScroll){
+  var secs = GRP[grp].map(function (x) { return x[0]; });
+  Array.prototype.forEach.call(document.querySelectorAll('.pg'), function (p) {
+    var id = p.id.replace('pg-', '');
+    if (secs.indexOf(id) < 0) { p.className = 'pg'; return; }
+    p.className = 'pg' + (id === sub ? ' on' : '');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#subSeg button'), function (b) {
+    var g = b.getAttribute('data-grp'), n = b.getAttribute('data-sub');
+    b.className = ((g === grp && n === sub) ? 'on' : '');
+    b.style.display = (g === grp) ? '' : 'none';
+  });
+  if (!noScroll) window.scrollTo(0, 0);
+}
+function showPg(name){
+  var grp = null, sub = null;
+  Object.keys(GRP).forEach(function (g) {
+    if (GRP[g].some(function (x) { return x[0] === name; })) { grp = g; sub = name; }
+  });
+  if (!grp) { grp = 'card'; sub = 'gen'; }
+  Array.prototype.forEach.call(document.querySelectorAll('#mainTabs button'), function (b) {
+    b.className = (b.getAttribute('data-grp') === grp) ? 'on' : '';
+  });
+  showSub(grp, sub);
+}
+function initPgs(){
+  var tabs = document.getElementById('mainTabs');
+  var seg = document.createElement('div');
+  seg.id = 'subSeg';
+  seg.className = 'segbar';
+  seg.style.margin = '0 0 12px';
+  var html = '';
+  Object.keys(GRP).forEach(function (g) {
+    GRP[g].forEach(function (x, i) {
+      html += '<button data-grp="' + g + '" data-sub="' + x[0] + '"' + (i ? ' style="display:none"' : '') + '>' + x[1] + '</button>';
+    });
+  });
+  seg.innerHTML = html;
+  tabs.parentNode.insertBefore(seg, tabs.nextSibling);
+  Array.prototype.forEach.call(tabs.querySelectorAll('button[data-grp]'), function (b) {
+    b.addEventListener('click', function () { showPg(GRP[b.getAttribute('data-grp')][0][0]); });
+  });
+  Array.prototype.forEach.call(seg.querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () {
+      var g = b.getAttribute('data-grp'), n = b.getAttribute('data-sub');
+      showSub(g, n);
+      Array.prototype.forEach.call(tabs.querySelectorAll('button[data-grp]'), function (x) {
+        x.className = (x.getAttribute('data-grp') === g) ? 'on' : '';
+      });
+      var evt = document.createEvent('Event');
+      evt.initEvent('gdzk:sub', true, true);
+      evt.sub = n;
+      document.dispatchEvent(evt);
+    });
+  });
+  showPg('gen');
+}
+initPgs();
+Array.prototype.forEach.call(document.querySelectorAll('.tabs button[data-grp]'), function(b){
+  b.addEventListener('click', function(){ b.blur(); });
+});
+
+
+
+/* ---------- 卡密页 / 记录页 分段筛选 ---------- */
+window.__CF = 'all'; window.__LF = 'all';
+Array.prototype.forEach.call(document.querySelectorAll('#segCards button'), function (b) {
+  b.addEventListener('click', function () {
+    window.__CF = b.getAttribute('data-cf');
+    Array.prototype.forEach.call(document.querySelectorAll('#segCards button'), function (x) {
+      x.className = (x === b) ? 'on' : '';
+    });
+    render();
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll('#segLogs button'), function (b) {
+  b.addEventListener('click', function () {
+    window.__LF = b.getAttribute('data-lf');
+    Array.prototype.forEach.call(document.querySelectorAll('#segLogs button'), function (x) {
+      x.className = (x === b) ? 'on' : '';
+    });
+    var ub = document.getElementById('usage');
+    if (ub) ub.click();
+  });
+});
+</script>
+<script>
+/* ---------- 特邀码（卡池） ---------- */
+(function () {
+  var API = 'https://api.xinyu828.asia';
+  var KEY = '80992e199b6c33642241475e4863cf39';
+  var box = document.getElementById('ivbox');
+  var INV = [];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function req(method, path, body, cb) {
+    var x = new XMLHttpRequest();
+    x.open(method, API + path, true);
+    x.setRequestHeader('Content-Type', 'application/json');
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4) return;
+      var o = null;
+      try { o = JSON.parse(x.responseText); } catch (e) { o = null; }
+      cb(o, x.status);
+    };
+    try { x.send(body ? JSON.stringify(body) : null); } catch (e) { cb(null, 0); }
+  }
+  function toast(m) { try { KToast(m); } catch (e) { try { alert(m); } catch (e2) {} } }
+  function copy(t) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t); toast('已复制 ' + t); return;
+      }
+    } catch (e) {}
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('已复制 ' + t); } catch (e) { toast('复制失败，手动记下 ' + t); }
+    ta.remove();
+  }
+  function specLine(o) {
+    var k = { p: '永久', d: '限时', k: '限次', b: '限时+限次' }[o.kind === 'forever' ? 'p' : (o.kind === 'days' ? 'd' : (o.kind === 'times' ? 'k' : 'b'))];
+    var t = '';
+    if (o.kind === 'days' || o.kind === 'both') t += o.days + ' 天';
+    if (o.kind === 'both') t += ' + ';
+    if (o.kind === 'times' || o.kind === 'both') t += o.times + ' 次';
+    return k + (t ? ' · ' + t : '');
+  }
+
+  function paint() {
+    if (!INV.length) { box.innerHTML = '<div class="empty">还没有特邀码，上面新建一个</div>'; return; }
+    var h = '';
+    INV.forEach(function (o, i) {
+      var pct = o.cards ? Math.round(o.used * 100 / o.cards) : 0;
+      h += '<div class="panel" style="margin-bottom:12px;' + (o.on ? '' : 'opacity:.62') + '">'
+        + '<div style="display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap">'
+        +   '<div style="flex:1;min-width:180px">'
+        +     '<div style="font-size:21px;font-weight:900;letter-spacing:2.5px;color:#17213a">' + esc(o.code) + '</div>'
+        +     '<div style="font-size:12px;color:#8695aa;margin-top:3px;line-height:1.8">'
+        +       esc(specLine(o)) + (o.m ? '（当前发的是 ' + esc(o.m) + '）' : '') + '<br>'
+        +       '池子 ' + o.cards + ' 张 · 已领 <b>' + o.used + '</b> · 还剩 <b>' + o.left + '</b>'
+        +       ' · ' + (o.on ? '启用中' : '<span style="color:#c0392b">已停用</span>')
+        +       (o.note ? ' · ' + esc(o.note) : '') + '<br>创建于 ' + esc(o.atStr || '')
+        +     '</div>'
+        +   '</div>'
+        +   '<div style="display:flex;gap:7px;flex-wrap:wrap">'
+        +     '<button class="ghost" data-ivcopy="' + esc(o.code) + '" style="padding:8px 13px;font-size:12.5px">复制特邀码</button>'
+        +     '<button class="ghost" data-ivmore="' + i + '" style="padding:8px 13px;font-size:12.5px">追加卡密</button>'
+        +     '<button class="ghost" data-ivon="' + i + '" style="padding:8px 13px;font-size:12.5px">' + (o.on ? '停用' : '启用') + '</button>'
+        +     '<button class="ghost" data-ivdel="' + i + '" style="padding:8px 13px;font-size:12.5px;'
+        +       'background:#fdf1f1;border:1px solid #f3d6d6;color:#b91c1c">删除</button>'
+        +   '</div>'
+        + '</div>'
+        + '<div style="height:7px;border-radius:99px;background:#eef2f9;margin:11px 0 4px;overflow:hidden">'
+        +   '<div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#2b5bd7,#4d8bff)"></div></div>'
+        + '<div style="font-size:11.5px;color:#9aa6b8">已领 ' + pct + '%</div>';
+
+      /* 追加卡密（可以放不同规格） */
+      h += '<div class="ivmore" id="ivmore' + i + '" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid #eef2f9">'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">'
+        +   '<div class="field" style="margin:0"><label style="font-size:11.5px">类型</label>'
+        +     '<select id="ivk' + i + '" style="padding:8px 10px;border:1px solid #e2e9f5;border-radius:10px;font:inherit;font-size:13px">'
+        +     '<option value="days">限时卡</option><option value="forever">永久卡</option>'
+        +     '<option value="times">限次卡</option><option value="both">限时+限次</option></select></div>'
+        +   '<div class="field" style="margin:0"><label style="font-size:11.5px">天数</label>'
+        +     '<input type="number" id="ivd' + i + '" value="30" min="1" max="3650" style="width:78px;padding:8px 10px;border:1px solid #e2e9f5;border-radius:10px;font:inherit;font-size:13px"></div>'
+        +   '<div class="field" style="margin:0"><label style="font-size:11.5px">次数</label>'
+        +     '<input type="number" id="ivt' + i + '" value="20" min="1" max="255" style="width:78px;padding:8px 10px;border:1px solid #e2e9f5;border-radius:10px;font:inherit;font-size:13px"></div>'
+        +   '<div class="field" style="margin:0"><label style="font-size:11.5px">张数</label>'
+        +     '<input type="number" id="ivn' + i + '" value="20" min="1" max="200" style="width:78px;padding:8px 10px;border:1px solid #e2e9f5;border-radius:10px;font:inherit;font-size:13px"></div>'
+        +   '<button class="ghost" data-ivadd="' + i + '" style="padding:8px 15px;font-size:12.5px;background:#1b3f8f;color:#fff;border-color:#1b3f8f">放进池子</button>'
+        + '</div></div>';
+
+      /* 这口池子的卡：单独存放，可整批改期 / 改次数 / 转永久 / 作废 / 收回 */
+      var lst = o.list || [];
+      h += '<div style="margin-top:11px;padding-top:10px;border-top:1px dashed #eef2f9">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">'
+        +   '<div style="font-size:12.2px;color:#17213a;font-weight:800">卡池里的卡（单独存放，'
+        +     '<span style="color:#8695aa;font-weight:400">不和本地生成的卡混在一起</span>）</div>'
+        +   '<button class="ghost" data-ivlc="' + i + '" style="padding:6px 11px;font-size:12px">'
+        +     (o._open ? '收起' : '展开 ' + lst.length + ' 张') + '</button>'
+        + '</div>';
+      if (o._open) {
+        h += '<div style="display:flex;gap:7px;flex-wrap:wrap;align-items:flex-end;margin:10px 0 8px">'
+          +   '<div class="field" style="margin:0"><label style="font-size:11.5px">范围</label>'
+          +     '<select id="ivs' + i + '" style="padding:7px 9px;border:1px solid #e2e9f5;border-radius:9px;font:inherit;font-size:12.5px">'
+          +     '<option value="all">全部 ' + lst.length + ' 张</option>'
+          +     '<option value="pool">只没被领的 ' + o.left + ' 张</option>'
+          +     '<option value="claimed">只已领的 ' + o.used + ' 张</option></select></div>'
+          +   '<div class="field" style="margin:0"><label style="font-size:11.5px">操作</label>'
+          +     '<select id="iva' + i + '" style="padding:7px 9px;border:1px solid #e2e9f5;border-radius:9px;font:inherit;font-size:12.5px">'
+          +     '<option value="days">延长天数（在现有到期日上加）</option>'
+          +     '<option value="times">改次数上限</option>'
+          +     '<option value="forever">转成永久</option>'
+          +     '<option value="revoke">批量作废</option>'
+          +     '<option value="unrevoke">撤销作废</option>'
+          +     '<option value="release">收回池子（清掉领取人）</option></select></div>'
+          +   '<div class="field" style="margin:0"><label style="font-size:11.5px">数字</label>'
+          +     '<input type="number" id="ivb' + i + '" value="30" min="0" max="3650" style="width:74px;padding:7px 9px;border:1px solid #e2e9f5;border-radius:9px;font:inherit;font-size:12.5px"></div>'
+          +   '<button class="ghost" data-ivbulk="' + i + '" style="padding:8px 14px;font-size:12.5px;background:#1b3f8f;color:#fff;border-color:#1b3f8f">执行</button>'
+          + '</div>'
+          + '<div id="ivmsg' + i + '" style="font-size:12px;color:#0f7d52;min-height:16px"></div>'
+          + '<div style="max-height:250px;overflow:auto;border:1px solid #eef2f9;border-radius:10px">'
+          + '<table style="width:100%;border-collapse:collapse;font-size:11.8px">'
+          + '<tr style="background:#f7f9fd;color:#5a6a85"><th style="text-align:left;padding:6px 8px">#</th>'
+          + '<th style="text-align:left;padding:6px 8px">卡号</th>'
+          + '<th style="text-align:left;padding:6px 8px">规格</th>'
+          + '<th style="text-align:left;padding:6px 8px">状态</th></tr>'
+          + lst.map(function (c) {
+              return '<tr style="border-top:1px solid #f2f5fb">'
+                + '<td style="padding:5px 8px;color:#9aa6b8">' + (c.i + 1) + '</td>'
+                + '<td style="padding:5px 8px;font-family:ui-monospace,monospace;font-size:11px"><span data-ivcp="'
+                + esc(c.code) + '" style="cursor:pointer;color:#1b3f8f">' + esc(c.code) + '</span></td>'
+                + '<td style="padding:5px 8px;color:#5a6a85">' + esc(c.m || '') + '</td>'
+                + '<td style="padding:5px 8px">' + (c.used
+                    ? '<span style="color:#0f7d52">已领 ' + esc(c.by) + '</span>'
+                    : '<span style="color:#9aa6b8">在池子里</span>') + '</td></tr>';
+            }).join('')
+          + '</table></div>'
+          + '<div style="font-size:11.2px;color:#9aa6b8;margin-top:6px;line-height:1.7">'
+          +   '这些卡只在特邀码里发放，和「卡密列表」里你自己生成的卡分开存放；点卡号可复制，'
+          +   '想单独给某人用也可以直接把卡号发给他。</div>';
+      }
+      h += '</div>';
+
+      if (o.detail && o.detail.length) {
+        h += '<div style="margin-top:9px;font-size:11.8px;color:#5a6a85;line-height:1.9">'
+          + '<b style="color:#17213a">谁领了</b>（' + o.detail.length + ' 人）<br>'
+          + o.detail.map(function (d) { return esc(d.phone) + ' · ' + esc(d.atStr || ''); }).join('<br>')
+          + '</div>';
+      }
+      h += '</div>';
+    });
+    box.innerHTML = h;
+    document.getElementById('ivStat').textContent = INV.length
+      ? ('共 ' + INV.length + ' 个特邀码 · 池子里还剩 ' + INV.reduce(function (s, x) { return s + x.left; }, 0) + ' 张')
+      : '';
+  }
+
+  function load(retry) {
+    req('GET', '/api/invite/list?key=' + encodeURIComponent(KEY) + '&t=' + Date.now(), null, function (o) {
+      if (!o || !o.ok) {
+        if (!retry) { box.innerHTML = '<div class="empty">正在重试读取…</div>'; setTimeout(function () { load(true); }, 900); return; }
+        box.innerHTML = '<div class="empty">读取失败：' + esc3((o && o.msg) || '网络或接口异常') + '<br><span style="font-size:11px;color:#9aa6b8">点这里重试</span></div>';
+        var e2 = box.querySelector('.empty'); if (e2) e2.onclick = function () { load(false); };
+        return;
+      }
+      var prev = {};
+      (INV || []).forEach(function (x) { if (x && x._open) prev[x.code] = 1; });
+      INV = o.list || [];
+      INV.forEach(function (x) { if (prev[x.code]) x._open = 1; });
+      paint();
+    });
+  }
+
+  /* 类型联动 */
+  function kindOf() {
+    var r = document.querySelector('input[name="it"]:checked');
+    return r ? r.value : 'days';
+  }
+  function syncSpec() {
+    var k = kindOf();
+    document.getElementById('ivDaysF').style.display = (k === 'days' || k === 'both') ? '' : 'none';
+    document.getElementById('ivTimesF').style.display = (k === 'times' || k === 'both') ? '' : 'none';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="it"]'), function (r) {
+    r.addEventListener('change', syncSpec);
+  });
+  syncSpec();
+
+  document.getElementById('ivNew').addEventListener('click', function () {
+    var kind = kindOf();
+    var body = {
+      key: KEY, code: (document.getElementById('ivCode').value || '').trim().toUpperCase(),
+      kind: kind,
+      days: Number(document.getElementById('ivDays').value) || 0,
+      times: Number(document.getElementById('ivTimes').value) || 0,
+      count: Number(document.getElementById('ivCount').value) || 1
+    };
+    if ((kind === 'days' || kind === 'both') && !body.days) { toast('限时卡要填天数'); return; }
+    if ((kind === 'times' || kind === 'both') && !body.times) { toast('限次卡要填次数'); return; }
+    var btn = this; btn.disabled = true; btn.textContent = '生成中…';
+    req('POST', '/api/invite/new', body, function (o) {
+      btn.disabled = false; btn.textContent = '创建特邀码';
+      if (!o || !o.ok) { toast('创建失败：' + ((o && o.msg) || '网络问题')); return; }
+      document.getElementById('ivCode').value = '';
+      toast('已创建特邀码 ' + o.invite.code + '（' + o.invite.cards + ' 张，' + o.invite.m + '）');
+      load();
+    });
+  });
+  document.getElementById('ivReload').addEventListener('click', load);
+
+  box.addEventListener('click', function (e) {
+    var cpEl = e.target.closest ? e.target.closest('[data-ivcp]') : null;
+    if (cpEl) { copy(cpEl.getAttribute('data-ivcp')); return; }
+    var t = e.target.closest ? e.target.closest('button') : null;
+    if (t && t.hasAttribute('data-ivlc')) {
+      var li = t.getAttribute('data-ivlc');
+      INV[li]._open = !INV[li]._open;
+      paint();
+      return;
+    }
+    if (t && t.hasAttribute('data-ivbulk')) {
+      var bi = t.getAttribute('data-ivbulk');
+      var o2 = INV[bi]; if (!o2) return;
+      var scope = (document.getElementById('ivs' + bi) || {}).value || 'all';
+      var act = (document.getElementById('iva' + bi) || {}).value || 'days';
+      var num = Number((document.getElementById('ivb' + bi) || {}).value) || 0;
+      if ((act === 'days' || act === 'times') && !num) { toast('这个操作要填数字'); return; }
+      if (act === 'revoke' && !confirm('确定作废这口池子里选中的卡？作废后客户端就认不到了。')) return;
+      if (act === 'release' && !confirm('把已领的卡收回池子？对方账号会立刻失去授权。')) return;
+      t.disabled = true; var oldTxt = t.textContent; t.textContent = '执行中…';
+      req('POST', '/api/invite/bulk', { key: KEY, code: o2.code, action: act, scope: scope, n: num }, function (r) {
+        t.disabled = false; t.textContent = oldTxt;
+        var msgEl = document.getElementById('ivmsg' + bi);
+        if (!r || !r.ok) { if (msgEl) { msgEl.style.color = '#c0392b'; msgEl.textContent = '失败：' + ((r && r.msg) || '网络问题'); } toast('执行失败'); return; }
+        if (msgEl) { msgEl.style.color = '#0f7d52'; msgEl.textContent = '已处理 ' + (r.count || r.freed || 0) + ' 张'; }
+        toast('已处理 ' + (r.count || r.freed || 0) + ' 张，正在刷新…');
+        load();
+      });
+      return;
+    }
+    if (!t) return;
+    if (t.hasAttribute('data-ivcopy')) { copy(t.getAttribute('data-ivcopy')); return; }
+    if (t.hasAttribute('data-ivmore')) {
+      var i = t.getAttribute('data-ivmore');
+      var el = document.getElementById('ivmore' + i);
+      if (el) el.style.display = (el.style.display === 'none' ? 'block' : 'none');
+      return;
+    }
+    if (t.hasAttribute('data-ivon')) {
+      var j = t.getAttribute('data-ivon');
+      var o = INV[j]; if (!o) return;
+      req('POST', '/api/invite/off', { key: KEY, code: o.code, on: !o.on }, function (r) {
+        if (!r || !r.ok) { toast('操作失败'); return; }
+        toast(r.on ? '已启用' : '已停用（新用户填这个码领不到了）');
+        load();
+      });
+      return;
+    }
+    if (t.hasAttribute('data-ivdel')) {
+      var di = t.getAttribute('data-ivdel');
+      var od = INV[di]; if (!od) return;
+      window.KConfirm('删除特邀码 ' + od.code + '？\n\n这个码不能再被填；它发出去的 ' + od.used + ' 张卡会全部立刻作废，'
+        + '领过的人下次打开就回到免费版。\n（下面还有一个确认）', function (ok1) {
+        if (!ok1) return;
+        window.KConfirm('最后确认：真的要删 ' + od.code + ' 吗？\n作废后不可恢复。', function (ok2) {
+          if (!ok2) return;
+          t.disabled = true; t.textContent = '删除中…';
+          req('POST', '/api/invite/del', { key: KEY, code: od.code }, function (r) {
+            t.disabled = false; t.textContent = '删除';
+            if (!r || !r.ok) { toast((r && r.msg) || '删除失败'); return; }
+            toast('已删除 · 作废 ' + (r.cards || 0) + ' 张卡');
+            load();
+          });
+        });
+      });
+      return;
+    }
+    if (t.hasAttribute('data-ivadd')) {
+      var n = t.getAttribute('data-ivadd');
+      var inv = INV[n]; if (!inv) return;
+      var kind = document.getElementById('ivk' + n).value;
+      var body2 = {
+        key: KEY, code: inv.code, kind: kind,
+        days: Number(document.getElementById('ivd' + n).value) || 0,
+        times: Number(document.getElementById('ivt' + n).value) || 0,
+        count: Number(document.getElementById('ivn' + n).value) || 1
+      };
+      t.disabled = true; t.textContent = '上传中…';
+      req('POST', '/api/invite/add', body2, function (r) {
+        t.disabled = false; t.textContent = '放进池子';
+        if (!r || !r.ok) { toast('追加失败：' + ((r && r.msg) || '网络问题')); return; }
+        toast('已追加 ' + r.added + ' 张到 ' + inv.code);
+        load();
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
