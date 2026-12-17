@@ -1213,9 +1213,9 @@ function viewRank(){var h="";h+="<div class=\"card\" style=\"padding:13px 14px\"
 var PLANS=ALLPLANS.slice();
 var BUY={plan:"t1"};
 function paidCount(){var n=0;try{n=parseInt(localStorage.getItem("gdzk_paidn")||"0",10)||0}catch(e){}return n}
-function buyStage(){var n=paidCount();return n<=0?1:(n<3?2:3)}
+function buyStage(){var n=paidCount(),N=(window.__STAGEN||3);if(PLANMODE==="all")return 1;if(n<=0)return 1;if(n<3)return Math.min(N,2);return Math.min(N,3+Math.floor((n-3)/2))}
 var PLANMODE="stage";
-function plansOfStage(st){if(PLANMODE==="all")return ALLPLANS.slice();return ALLPLANS.filter(function(p){return Number(p.stage)===0||Number(p.stage)===st})}
+function plansOfStage(st){if(PLANMODE==="all")return ALLPLANS.slice();return ALLPLANS.filter(function(p){var a=p.stages;if(a&&a.length)return a.indexOf(0)>=0||a.indexOf(Number(st))>=0;return Number(p.stage)===0||Number(p.stage)===st})}
 function planById(id){var r=null;ALLPLANS.forEach(function(p){if(p.id===id)r=p});return r}
 function priceStr(v){var n=Number(v)||0;return (Math.abs(n-Math.round(n))<0.001?String(Math.round(n)):n.toFixed(2))}
 function applyServerPlans(list){if(!list||!list.length)return;
@@ -1224,11 +1224,11 @@ function applyServerPlans(list){if(!list||!list.length)return;
       tag:(i===0?'首次体验':(i<3?'限时特惠':'超值加购')),
       label:(times>0?('查询 '+times+' 次 + 方案导出 '+times+' 次'):('有效 '+days+' 天')),
       desc:(times>1?('折合每次 ¥'+(amt/times).toFixed(2)):(i===0?'先试一轮，觉得好用再买':'快用完时最省的一档')),
-      stage:(x.stage===undefined||x.stage===null||x.stage===''?(i===0?1:(i<3?2:3)):(Number(x.stage)||0))};});}
+      stage:(x.stage===undefined||x.stage===null||x.stage===''?(i===0?1:(i<3?2:3)):(Number(x.stage)||0)),stages:(x.stages&&x.stages.length?x.stages.map(Number):null)};});}
 var PLAN_LOADED=false,PLAN_FETCHING=false,PLAN_AT=0,PLAN_CACHE_KEY="gdzk_plans_v1";
 function plansCacheSave(mode,plans){try{localStorage.setItem(PLAN_CACHE_KEY,JSON.stringify({at:Date.now(),mode:mode,plans:plans}))}catch(e){}}
 function plansCacheRead(){try{var o=JSON.parse(localStorage.getItem(PLAN_CACHE_KEY)||"null");if(o&&o.plans&&o.plans.length){PLANMODE=(o.mode==="all"?"all":"stage");applyServerPlans(o.plans);PLAN_AT=Number(o.at||0);PLAN_LOADED=true}}catch(e){}}
-function plansApply(d){if(d&&d.ok&&d.plans&&d.plans.length){PLANMODE=(d.mode==="all"?"all":"stage");applyServerPlans(d.plans);PLAN_LOADED=true;PLAN_AT=Date.now();plansCacheSave(PLANMODE,d.plans);return true}return false}
+function plansApply(d){if(d&&d.ok&&d.plans&&d.plans.length){PLANMODE=(d.mode==="all"?"all":"stage");try{window.__STAGEN=Math.max(1,Math.min(6,Number(d.stageN)||3))}catch(e){}applyServerPlans(d.plans);PLAN_LOADED=true;PLAN_AT=Date.now();plansCacheSave(PLANMODE,d.plans);return true}return false}
 function refreshPlans(){if(PLAN_FETCHING)return Promise.resolve(false);PLAN_FETCHING=true;
   return fetch(PAYAPI+"/api/plans",{cache:"no-store"}).then(function(r){return r.json()})
   .then(function(d){PLAN_FETCHING=false;try{return plansApply(d)}catch(e){return false}})
@@ -1358,7 +1358,7 @@ function invDo(mode,btn){var el=document.getElementById("invIn");var code=(el&&e
     try{render()}catch(e3){}
     try{toastMsg(q?"已排队，等前一张到期自动接上":(on?"已领取并启用":"已存入卡包，未启用"))}catch(e4){}
    }).catch(function(){if(btn){btn.disabled=false;btn.textContent=old}try{toastMsg("网络不通，稍后再试")}catch(e){}})}
-function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.59";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
+function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.60";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
 function webNotesHTML(l){
   var cl=(l&&l.webNotes)||[];
   if(!cl.length)return"";
