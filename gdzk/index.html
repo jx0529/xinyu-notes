@@ -1268,7 +1268,8 @@ function refundSheet(){
     h+='<div style="margin-top:12px">';
     list.slice(0,8).forEach(function(o){
       var st=o.status, tip='', btn='';
-      if(st==='refund_pending'){tip='<span style="color:#d98a00">退款待审核</span>';}
+      if(st==='refund_agreed'){tip='<span style="color:#d98a00">已同意 · 待统一退款'+(o.sched&&o.sched.due?('（'+esc(o.sched.due)+' 08:00 / 14:00 自动退）'):'')+'</span>';}
+      else if(st==='refund_pending'){tip='<span style="color:#d98a00">退款待审核</span>';}
       else if(st==='refunded'){tip='<span style="color:#0f7d52">已退款 ¥'+esc((o.refund&&o.refund.amount)||o.amount)+'</span>';}
       else if(st==='paid'&&o.rr&&o.rr.st==='no'){tip='<span style="color:#8b98aa">退款被驳回：'+esc(o.rr.note||'')+'</span>';btn='<button class="licghost" style="width:auto;padding:7px 12px;margin-top:8px" data-refapply="'+esc(o.no)+'">再申请一次</button>';}
       else if(st==='paid'){tip='<span style="color:#17213a">已付款</span>';btn='<button class="licghost" style="width:auto;padding:7px 12px;margin-top:8px" data-refapply="'+esc(o.no)+'">申请退款</button>';}
@@ -1357,7 +1358,7 @@ function invDo(mode,btn){var el=document.getElementById("invIn");var code=(el&&e
     try{render()}catch(e3){}
     try{toastMsg(q?"已排队，等前一张到期自动接上":(on?"已领取并启用":"已存入卡包，未启用"))}catch(e4){}
    }).catch(function(){if(btn){btn.disabled=false;btn.textContent=old}try{toastMsg("网络不通，稍后再试")}catch(e){}})}
-function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.58";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
+function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.59";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
 function webNotesHTML(l){
   var cl=(l&&l.webNotes)||[];
   if(!cl.length)return"";
