@@ -7,7 +7,7 @@
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 587108,
- "updatedAt": "2026-12-16",
+ "updatedAt": "2026-12-17",
  "note": "远程授权即时生效，但手动清除过的设备不再自动",
  "apkUrl": "https://xinyu828.asia/gdzk/gdzk-score-latest.apk",
  "force": false,
