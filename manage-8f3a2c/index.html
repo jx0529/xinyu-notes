@@ -1985,6 +1985,27 @@ document.addEventListener('click', function (e) {
   }
   window.__loadAsks = loadAsks;
 
+  /* 打开页面就静默拉一次云端使用记录：卡密列表的「已激活」分组和统计都靠它，不拉就会显示 0 */
+  (function autoUsage(tries) {
+    tries = tries || 0;
+    setTimeout(function () {
+      var url = API + '/api/usage?key=' + encodeURIComponent(KEY) + '&t=' + Date.now();
+      httpReq('GET', url, '', function (code, text) {
+        var d = null;
+        try { d = JSON.parse(text); } catch (e) { d = null; }
+        if (code !== 200 || !d || !d.ok) {
+          if (tries < 2) autoUsage(tries + 1);
+          return;
+        }
+        var list = d.list || [], U = {};
+        list.forEach(function (x) { if (x && x.code) U[normCode(x.code)] = x; });
+        window.__USED = U;
+        window.__USEDAT = Date.now();
+        try { render(); } catch (e2) {}
+      });
+    }, 600 + tries * 1200);
+  })();
+
   function refreshUsage(manual) {
     var box = document.getElementById('cmpbox');
     if (!box) return;
@@ -2701,7 +2722,7 @@ document.addEventListener('click', function (e) {
       ['网页用过', S ? S.webUsers : '—', 'acct:web'],
       ['App 用过', S ? S.appUsers : '—', 'acct:app'],
       ['多设备', S ? S.multi : '—', 'acct:multi'],
-      ['已激活卡', (window.__ACTIVE_CNT != null ? window.__ACTIVE_CNT : (S ? S.usedCards : '—')), 'cards:used'],
+      ['已激活卡', ((window.__ACTIVE_CNT || 0) || (S && S.usedCards) || 0), 'cards:used'],
       ['封禁中', S ? (S.bannedUsers || 0) : '—', 'acct:ban'],
       ['本机卡密', rowsN + ' 条', 'cards:all'],
       ['存档', sizeKb + ' KB', 'logs:all']
