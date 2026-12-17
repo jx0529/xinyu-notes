@@ -91,19 +91,42 @@
     return (d.toDateString() === n.toDateString() ? '' : (d.getMonth() + 1) + '/' + d.getDate() + ' ')
       + p(d.getHours()) + ':' + p(d.getMinutes());
   }
+  function urlP(k) {
+    try { var m = new RegExp('[?&]' + k + '=([^&]*)').exec(location.search || ''); return m ? decodeURIComponent(m[1]) : ''; }
+    catch (e) { return ''; }
+  }
   function token() {
+    /* 依次：App 桥 → 地址栏（原生页面直接带过来）→ 本机登录信息 */
+    try { if (window.CH && CH.token) { var t0 = CH.token(); if (t0) return t0; } } catch (e) {}
+    try { var t1 = urlP('token'); if (t1) return t1; } catch (e) {}
     try {
       return localStorage.getItem('gdzk_tk') || localStorage.getItem('gdzk_token')
-        || localStorage.getItem('gzw_tk') || '';
+        || localStorage.getItem('gzw_tk') || localStorage.getItem('gzw_token') || '';
     } catch (e) { return ''; }
   }
   function devId() {
     try { if (window.CH && CH.devId) return CH.devId(); } catch (e) {}
-    try { return localStorage.getItem('gdzk_dev') || ''; } catch (e) { return ''; }
+    try { var d1 = urlP('dev'); if (d1) return d1; } catch (e) {}
+    try {
+      return localStorage.getItem('gdzk_dev') || localStorage.getItem('gzw_dev_v1')
+        || localStorage.getItem('gdzk_dev_v1') || '';
+    } catch (e) { return ''; }
   }
-  function save() { try { localStorage.setItem(LS, JSON.stringify(MSGS.slice(-200))); } catch (e) {} }
+  /* 当前是谁：手机号优先；没有手机号就退到 token / 设备号。
+     本地聊天记录按这个分桶，换账号立刻换一套记录，绝不串上下文 */
+  function acctKey() {
+    var ph = '';
+    try {
+      var u = JSON.parse(localStorage.getItem('gdzk_user') || localStorage.getItem('gzw_user') || '{}') || {};
+      ph = String(u.phone || '');
+    } catch (e) {}
+    if (!ph) { var t = token(); ph = t ? ('t' + t.slice(-12)) : ('d' + (devId() || 'x')); }
+    return ph;
+  }
+  function LSK() { try { return 'gdzk_chat_log:' + acctKey(); } catch (e) { return 'gdzk_chat_log'; } }
+  function save() { try { localStorage.setItem(LSK(), JSON.stringify(MSGS.slice(-200))); } catch (e) {} }
   function load() {
-    try { var v = JSON.parse(localStorage.getItem(LS) || '[]'); return Array.isArray(v) ? v : []; }
+    try { var v = JSON.parse(localStorage.getItem(LSK()) || '[]'); return Array.isArray(v) ? v : []; }
     catch (e) { return []; }
   }
 
@@ -197,6 +220,12 @@
     var q = '?after=' + (full ? 0 : LAST) + '&t=' + Date.now();
     if (tk) q += '&token=' + encodeURIComponent(tk); else q += '&dev=' + encodeURIComponent(dv);
     req('GET', API + '/api/chat/history' + q, '', function (code, j) {
+      if (j && j.ok === false && j.needLogin) {
+        /* 不是「没登录」，是这次带的凭证已失效（换了账号 / 被别的设备顶掉） */
+        $('state').innerHTML = '登录状态已失效（可能换了账号或在别处登录）<br>'
+          + '<span data-retry="1" style="color:#2f5cf6;font-weight:700">点这里重新连接</span>';
+        return;
+      }
       if (!j || !j.ok) {
         FAILS++;
         if (FAILS >= 3 && !$('state').querySelector('[data-retry]')) {
@@ -286,8 +315,18 @@
     } catch (e) { dlg('打开相册失败'); }
   });
 
+  var ACCT0 = acctKey();
   MSGS = load();
   LAST = MSGS.length ? MSGS[MSGS.length - 1].at : 0;
+  /* 账号换了（同一台手机先后登录两个号）：立刻换一套记录，别把上一个人的对话带过来 */
+  setInterval(function () {
+    var now = acctKey();
+    if (now === ACCT0) return;
+    ACCT0 = now;
+    MSGS = load(); LAST = 0;
+    paint();
+    pull(true);
+  }, 4000);
   paint();
   setTimeout(function () { pull(true); loop(); autoSend(); }, 150);
 

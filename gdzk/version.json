@@ -1,32 +1,30 @@
 {
   "name": "择校雷达",
   "package": "com.gdzk.score",
-  "versionName": "1.2.19",
-  "versionCode": 137,
+  "versionName": "1.2.20",
+  "versionCode": 138,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
-  "size": 591204,
+  "size": 595300,
   "updatedAt": "2026-12-17",
-  "note": "热更新后版本页数字立即同步；授权校验改为本机离线，联网频率大幅降低",
-  "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.19.apk",
+  "note": "客服按账号区分记录，登录凭证直传客服页",
+  "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.20.apk",
   "force": false,
   "forceBelow": 40,
   "changelog": [
-    "版本页「界面版本」热更新后立即同步（不再显示旧补丁号）",
-    "卡密改为手机本地校验，不再每分钟联网",
-    "登录态与卡包同步由 45 秒改为 5 分钟一次",
-    "客服页轮询 5 秒改为 15 秒，省额度",
-    "账号页新增授权说明与联网频率说明"
+    "客服页按账号分开记录，不再串上下文",
+    "修复已登录却提示「请先登录」",
+    "登录失效时提示更明确",
+    "版本页界面版本热更新后立即同步"
   ],
   "date": "2026-12-17",
   "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
-  "webVersion": "v2026.12.17.40",
+  "webVersion": "v2026.12.17.41",
   "webAt": "2026-12-17",
   "webNotes": [
-    "客服聊天改为空闲退避：说话时 10 秒内到，安静后自动放慢",
-    "网页登录态同步改为 10 分钟一次",
-    "卡包与账号状态合并成一次请求",
-    "免费额度查询改为纯读，不再每次重写"
+    "客服记录按账号隔离",
+    "客服登录失效提示更明确",
+    "登录态同步 1 次请求/10 分钟"
   ]
 }
