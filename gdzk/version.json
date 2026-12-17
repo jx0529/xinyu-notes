@@ -19,9 +19,10 @@
   ],
   "date": "2026-12-16",
   "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
-  "webVersion": "v2026.12.17.13",
+  "webVersion": "v2026.12.17.14",
   "webAt": "2026-12-17",
   "webNotes": [
+    "中考（深圳）报考指引支持「保存长图」与「导出 PDF」",
     "院校卡片（中职 + 初中）统一显示最高分 / 最低分 / 平均分",
     "列表可按最低分、平均分、最高分切换排序",
     "修复设置页「退出该设备」无反应"
