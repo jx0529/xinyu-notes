@@ -749,6 +749,16 @@ W.__redeemInvite=redeemInvite;function isLogged(){var u=getUser();return!!(u&&u.
     document.body.appendChild(ov);
     return ov;
   }
+  /* 页面在 pointerdown 时会重渲染，click 可能落空，这里用 pointerup/touchend 兜底 */
+  function invDispatch(e){
+    var t=e.target;if(!t||!t.closest)return;
+    var b=t.closest("[data-invget],[data-invsave]");if(!b)return;
+    var now=Date.now();if(b.__invT&&now-b.__invT<1200)return;b.__invT=now;
+    try{e.preventDefault()}catch(x){}
+    window.__invRedeem(b,b.hasAttribute("data-invget")?1:0);
+  }
+  document.addEventListener("pointerup",invDispatch,true);
+  document.addEventListener("touchend",function(e){invDispatch({target:e.target,preventDefault:function(){}});},true);
   window.__invRedeem=function(btn,mode){
     var on=(mode===1||mode==="on");
     var input=document.getElementById("invIn");
@@ -1036,7 +1046,7 @@ function invDo(mode,btn){var el=document.getElementById("invIn");var code=(el&&e
     try{render()}catch(e3){}
     try{toastMsg(q?"已排队，等前一张到期自动接上":(on?"已领取并启用":"已存入卡包，未启用"))}catch(e4){}
    }).catch(function(){if(btn){btn.disabled=false;btn.textContent=old}try{toastMsg("网络不通，稍后再试")}catch(e){}})}
-function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.9";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
+function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.10";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
 function webNotesHTML(l){
   var cl=(l&&l.webNotes)||[];
   if(!cl.length)return"";
