@@ -1,29 +1,31 @@
 {
- "name": "择校雷达",
- "package": "com.gdzk.score",
- "versionName": "1.2.18",
- "versionCode": 136,
- "minSdk": 21,
- "targetSdk": 34,
- "apk": "gdzk-score-latest.apk",
- "size": 587108,
- "updatedAt": "2026-12-17",
- "note": "远程授权即时生效，但手动清除过的设备不再自动",
- "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.18.apk",
- "force": false,
- "forceBelow": 40,
- "changelog": [
-  "App 选项卡改名「设置」",
-  "清除授权码彻底生效，不再被云端拉回",
-  "修复弹层里「支付宝付款」点了没反应",
-  "授权码卡片：购买入口改为胶囊按钮"
- ],
- "date": "2026-12-16",
- "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
- "webVersion": "v2026.12.17.27",
- "webAt": "2026-12-17",
- "webNotes": [
-  "后台可给每档指定出现阶段（所有阶段/首次/回购/老客）",
-  "后台可切换「全部档一起显示，不按阶段」"
- ]
+  "name": "择校雷达",
+  "package": "com.gdzk.score",
+  "versionName": "1.2.18",
+  "versionCode": 136,
+  "minSdk": 21,
+  "targetSdk": 34,
+  "apk": "gdzk-score-latest.apk",
+  "size": 587108,
+  "updatedAt": "2026-12-17",
+  "note": "远程授权即时生效，但手动清除过的设备不再自动",
+  "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.18.apk",
+  "force": false,
+  "forceBelow": 40,
+  "changelog": [
+    "App 选项卡改名「设置」",
+    "清除授权码彻底生效，不再被云端拉回",
+    "修复弹层里「支付宝付款」点了没反应",
+    "授权码卡片：购买入口改为胶囊按钮"
+  ],
+  "date": "2026-12-16",
+  "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
+  "webVersion": "v2026.12.17.28",
+  "webAt": "2026-12-17",
+  "webNotes": [
+    "免费查询要确认才出结果，切年份/改分数都算新查询",
+    "免费额度用完切年份直接提示「查询次数已达上限」",
+    "未授权列表改为完全遮罩（校名/分数都看不到）",
+    "院校排名 / 专业列表未查询前不进数据"
+  ]
 }
