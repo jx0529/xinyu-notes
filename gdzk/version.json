@@ -1,30 +1,28 @@
 {
-  "name": "择校雷达",
-  "package": "com.gdzk.score",
-  "versionName": "1.2.12",
-  "versionCode": 130,
-  "minSdk": 21,
-  "targetSdk": 34,
-  "apk": "gdzk-score-latest.apk",
-  "size": 587108,
-  "updatedAt": "2026-12-16",
-  "note": "远程授权即时生效，但手动清除过的设备不再自动",
-  "apkUrl": "https://xinyu828.asia/gdzk/gdzk-score-latest.apk",
-  "force": false,
-  "forceBelow": 40,
-  "changelog": [
-    "后台远程发卡：没手动清除过的设备照旧自动生效，用户下次打开就能用",
-    "用户自己点过「清除授权码」的设备：任何来源都不再自动开通，必须他本人点「刷新授权」才回来",
-    "这条判断写在本机存储里，清除过就一直有效，重装/更新都不会被抹掉"
-  ],
-  "date": "2026-12-16",
-  "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
-  "webVersion": "v2026.12.17.14",
-  "webAt": "2026-12-17",
-  "webNotes": [
-    "中考（深圳）报考指引支持「保存长图」与「导出 PDF」",
-    "院校卡片（中职 + 初中）统一显示最高分 / 最低分 / 平均分",
-    "列表可按最低分、平均分、最高分切换排序",
-    "修复设置页「退出该设备」无反应"
-  ]
+ "name": "择校雷达",
+ "package": "com.gdzk.score",
+ "versionName": "1.2.12",
+ "versionCode": 130,
+ "minSdk": 21,
+ "targetSdk": 34,
+ "apk": "gdzk-score-latest.apk",
+ "size": 587108,
+ "updatedAt": "2026-12-16",
+ "note": "远程授权即时生效，但手动清除过的设备不再自动",
+ "apkUrl": "https://xinyu828.asia/gdzk/gdzk-score-latest.apk",
+ "force": false,
+ "forceBelow": 40,
+ "changelog": [
+  "后台远程发卡：没手动清除过的设备照旧自动生效，用户下次打开就能用",
+  "用户自己点过「清除授权码」的设备：任何来源都不再自动开通，必须他本人点「刷新授权」才回来",
+  "这条判断写在本机存储里，清除过就一直有效，重装/更新都不会被抹掉"
+ ],
+ "date": "2026-12-16",
+ "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
+ "webVersion": "v2026.12.17.15",
+ "webAt": "2026-12-17",
+ "webNotes": [
+  "网页版购买页接入支付宝在线付款（选套餐→付款→自动出卡密并激活）",
+  "修复支付宝付款后回跳 404"
+ ]
 }
