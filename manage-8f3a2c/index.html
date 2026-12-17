@@ -880,7 +880,7 @@ function nLoad() {
 /* ---------- 本机存档：退出再进也还在 ---------- */
 function persist(){
   var j = '[]';
-  try { j = JSON.stringify(rows); } catch (e) { return; }
+  try { j = JSON.stringify(rows.filter(function (r) { return !r || !r._pool; })); } catch (e) { return; }
   nSave(j);
   try { localStorage.setItem('kg_rows', j); } catch (e) {}
 }
@@ -1098,6 +1098,18 @@ function goneClear(code) {
 
 function render() {
   var out = $('#out');
+  /* 特邀码卡池里的卡也并进来显示（只在内存里，不写本机存档） */
+  if (window.__POOLROWS && window.__POOLROWS.length) {
+    var _seen = {};
+    rows.forEach(function (r) { if (r && r.code) _seen[normCode(r.code)] = 1; });
+    window.__POOLROWS.forEach(function (r) {
+      if (!r || !r.code) return;
+      var k = normCode(r.code);
+      if (_seen[k]) return;
+      _seen[k] = 1; rows.push(r);
+    });
+    window.__POOLROWS = [];
+  }
   if (!rows.length) {
     out.innerHTML = '<div class="empty">还没有生成</div>';
     ['#copy', '#csv', '#clear'].forEach(function (s) { $(s).disabled = true; });
@@ -1113,6 +1125,7 @@ function render() {
       : (r.ticket ? '<span class="tag">限次</span>'
         : (r.forever ? '<span class="tag p">永久</span>' : '<span class="tag">限时</span>'));
     var u = USED[normCode(r.code)];
+    if (r._pool) tag += '<span class="tag" style="background:#eef4ff;color:#1b3f8f">特邀码 ' + esc(String(r._inv || '')) + ' 池</span>';
     var meta = (r.both ? ('到期 ' + (r.exp ? r.exp + ' 00:00' : '—') + ' · 共 ' + (r.total || 0) + ' 次')
       : (r.ticket ? ('共 ' + (r.total || 0) + ' 次')
         : (r.forever ? '永久有效' : ('到期 ' + (r.exp ? r.exp + ' 00:00' : '—')))))
@@ -1135,7 +1148,7 @@ function render() {
       + '<span class="code" data-c="' + r.code + '" onclick="oneCopy(this)">' + r.code + '</span>'
       + tag + st
       + (gone ? '<button class="ghost" data-gback="' + r.code + '" style="padding:1px 8px;font-size:11px;border-radius:99px;box-shadow:none">重新启用</button>' : '')
-      + '<button class="del" data-del="' + i + '">\u2715</button>'
+      + (r._pool ? '<span class="cmeta" style="flex:none">池内卡·请到特邀码页管理</span>' : '<button class="del" data-del="' + i + '">\u2715</button>')
       + '</div>'
       + '<div class="cmeta">' + meta + (who ? ' · ' + who : '') + (gone ? ' · 已从账号移除，不再出现在授权列表' : '') + '</div>'
       + '<div class="cmeta" style="margin-top:2px">' + (u ? ('使用设备：' + (devLabel(u) || '未知')) : '还没人激活') + '</div>'
@@ -1163,6 +1176,7 @@ function render() {
     gr.forEach(function (x) { h += item(x.r, x.i); });
   }
   if (!h) h = '<div class="empty">这一栏暂时没有卡密</div>';
+  try { window.__ACTIVE_CNT = ga.length; } catch (e10) {}
   var bOn = document.querySelector('#segCards button[data-cf="on"]');
   if (bOn) bOn.textContent = (window.__USEDAT ? '已激活 ' : '已激活 ') + ga.length;
   var bOff = document.querySelector('#segCards button[data-cf="off"]');
@@ -2401,6 +2415,28 @@ document.addEventListener('click', function (e) {
       S = (r && r.ok) ? r : null;
       fin();
     });
+    /* 特邀码卡池里已被领走的卡：并进卡密列表，标好来自哪个池 */
+    httpReq('GET', API + '/api/invite/list?key=' + encodeURIComponent(KEY) + '&t=' + Date.now(), '', function (c3, t3) {
+      var out = [];
+      try {
+        var d3 = JSON.parse(t3);
+        (d3 && d3.list || []).forEach(function (inv) {
+          (inv.list || []).forEach(function (c4) {
+            if (!c4 || !c4.code || !c4.used) return;
+            var v4 = null; try { v4 = L.parse(c4.code); } catch (e4) { v4 = null; }
+            out.push({
+              code: c4.code, exp: (v4 && v4.exp) || c4.e || '',
+              forever: !!(v4 && v4.forever), ticket: !!(v4 && v4.ticket), both: !!(v4 && v4.both),
+              kind: inv.kind || 'd', total: (v4 && v4.total) || c4.n || 0, at: '',
+              _pool: 1, _inv: inv.code || '', _poolBy: c4.by || ''
+            });
+          });
+        });
+      } catch (e5) { out = []; }
+      window.__POOLROWS = out;
+      if (loaded) { try { render(); } catch (e6) {} }
+    });
+
     /* 任一接口卡住也不能让列表停在旧数据上 */
     setTimeout(function () {
       if (__rendered) return;
@@ -2665,7 +2701,7 @@ document.addEventListener('click', function (e) {
       ['网页用过', S ? S.webUsers : '—', 'acct:web'],
       ['App 用过', S ? S.appUsers : '—', 'acct:app'],
       ['多设备', S ? S.multi : '—', 'acct:multi'],
-      ['已激活卡', S ? S.usedCards : '—', 'cards:used'],
+      ['已激活卡', (window.__ACTIVE_CNT != null ? window.__ACTIVE_CNT : (S ? S.usedCards : '—')), 'cards:used'],
       ['封禁中', S ? (S.bannedUsers || 0) : '—', 'acct:ban'],
       ['本机卡密', rowsN + ' 条', 'cards:all'],
       ['存档', sizeKb + ' KB', 'logs:all']
@@ -2754,14 +2790,14 @@ document.addEventListener('click', function (e) {
           h += '<div style="display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid #eff2f9">'
             + '<span style="flex:1;min-width:0;font-family:ui-monospace,monospace;font-size:11.5px;'
             + 'color:#0f7d52;word-break:break-all">' + esc(c.code || ('仅指纹 ' + String(c.h || '').slice(0, 8))) + '</span>'
-            + '<button data-gone="' + i + '" style="flex:none;padding:5px 12px;font-size:12px;border-radius:99px;'
-            + 'background:#fdf1f1;border:1px solid #f3d6d6;color:#b91c1c;box-shadow:none">移除</button></div>';
+            + '<button data-gone="' + i + '" style="flex:none;padding:6px 13px;font-size:12px;font-weight:700;border-radius:99px;'
+            + 'background:#c81e1e;border:1px solid #a81616;color:#ffffff;box-shadow:none">移除</button></div>';
         });
         h += '<button data-all="1" style="width:100%;margin-top:14px;padding:11px;border-radius:12px;'
-          + 'background:#dc2626;color:#fff">全部移除（' + cards.length + ' 张）</button>';
+          + 'background:#c81e1e;color:#ffffff;font-weight:800">全部移除（' + cards.length + ' 张）</button>';
       }
-      h += '<button data-x="1" style="width:100%;margin-top:8px;padding:10px;border-radius:12px;border:1px solid #e6ebf5;'
-        + 'background:#fff;color:#7b889c;box-shadow:none;font-size:13px">关闭</button></div>';
+      h += '<button data-x="1" style="width:100%;margin-top:8px;padding:10px;border-radius:12px;border:1px solid #d6dfee;'
+        + 'background:#eef2fb;color:#243450;box-shadow:none;font-size:13px;font-weight:600">关闭</button></div>';
       d.innerHTML = h;
     }
     paint();
@@ -2897,9 +2933,9 @@ document.addEventListener('click', function (e) {
     return '<div style="margin-top:9px;padding:9px 10px;border-radius:13px;background:#eef3ff;border:1px solid #cfdcf7;'
       + 'display:flex;align-items:center;gap:7px;flex-wrap:wrap">'
       + '<b style="font-size:12.5px;color:#1b3f8f">已选 ' + n + ' 个</b>'
-      + '<button class="ghost" data-bulk="grant" style="padding:6px 12px;font-size:12.5px;background:#fff">批量授权</button>'
-      + '<button class="ghost" data-bulk="up" style="padding:6px 12px;font-size:12.5px;background:#fff">批量升级</button>'
-      + '<button class="ghost" data-bulk="clear" style="padding:6px 12px;font-size:12.5px;background:#fff;color:#7b889c">取消选择</button>'
+      + '<button class="ghost" data-bulk="grant" style="padding:6px 12px;font-size:12.5px;background:#fff;color:#243450">批量授权</button>'
+      + '<button class="ghost" data-bulk="up" style="padding:6px 12px;font-size:12.5px;background:#fff;color:#243450">批量升级</button>'
+      + '<button class="ghost" data-bulk="clear" style="padding:6px 12px;font-size:12.5px;background:#fff;color:#243450">取消选择</button>'
       + '</div>';
   }
   function acctOf(p) {
