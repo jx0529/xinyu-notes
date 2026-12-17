@@ -1,31 +1,31 @@
 {
   "name": "择校雷达",
   "package": "com.gdzk.score",
-  "versionName": "1.2.18",
-  "versionCode": 136,
+  "versionName": "1.2.19",
+  "versionCode": 137,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
-  "size": 587108,
+  "size": 591204,
   "updatedAt": "2026-12-17",
-  "note": "远程授权即时生效，但手动清除过的设备不再自动",
-  "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.18.apk",
+  "note": "热更新后版本页数字立即同步；授权校验改为本机离线，联网频率大幅降低",
+  "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.19.apk",
   "force": false,
   "forceBelow": 40,
   "changelog": [
-    "App 选项卡改名「设置」",
-    "清除授权码彻底生效，不再被云端拉回",
-    "修复弹层里「支付宝付款」点了没反应",
-    "授权码卡片：购买入口改为胶囊按钮"
+    "版本页「界面版本」热更新后立即同步（不再显示旧补丁号）",
+    "卡密改为手机本地校验，不再每分钟联网",
+    "登录态与卡包同步由 45 秒改为 5 分钟一次",
+    "客服页轮询 5 秒改为 15 秒，省额度",
+    "账号页新增授权说明与联网频率说明"
   ],
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
-  "webVersion": "v2026.12.17.38",
+  "webVersion": "v2026.12.17.39",
   "webAt": "2026-12-17",
   "webNotes": [
-    "授权卡片新增整行「购买卡密」按钮",
-    "去掉「¥4 起」价格字样",
-    "买过卡即长期可看院校与详情",
-    "定位查询需有效授权；本次查询扣次后仍完整显示"
+    "降消耗：登录态与卡包同步改为 5 分钟一次",
+    "客服页轮询 15 秒，后台不刷新时不请求",
+    "授权说明写明本机校验与同步时机"
   ]
 }
