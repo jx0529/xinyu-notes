@@ -1,29 +1,27 @@
 {
  "name": "择校雷达",
  "package": "com.gdzk.score",
- "versionName": "1.2.20",
- "versionCode": 138,
+ "versionName": "1.2.21",
+ "versionCode": 139,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 595300,
  "updatedAt": "2026-12-17",
- "note": "客服按账号区分记录，登录凭证直传客服页",
- "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.20.apk",
+ "note": "本科页改一行两个院校卡，公办民办都显示",
+ "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.21.apk",
  "force": false,
  "forceBelow": 40,
  "changelog": [
-  "客服只对登录用户开放",
-  "封禁账号可登录，但只能用客服申诉",
-  "客服记录按账号隔离，不再串上下文",
-  "修复已登录却提示「请先登录」"
+  "本科招生专业页改为一行两个院校卡",
+  "本科页公办、民办院校分开显示，都完整保留"
  ],
  "date": "2026-12-17",
  "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
- "webVersion": "v2026.12.17.45",
+ "webVersion": "v2026.12.17.46",
  "webAt": "2026-12-17",
  "webNotes": [
-  "已激活也能继续买卡（续费/加次），不再弹「你已经激活」挡路",
-  "限次卡文案修正：显示剩余次数，不再显示「有效期至 限次 00:00」"
+  "本科招生专业页一行两个院校卡",
+  "本科页公办、民办院校分区显示"
  ]
 }
