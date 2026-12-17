@@ -1135,18 +1135,21 @@ function invDo(mode,btn){var el=document.getElementById("invIn");var code=(el&&e
     try{render()}catch(e3){}
     try{toastMsg(q?"已排队，等前一张到期自动接上":(on?"已领取并启用":"已存入卡包，未启用"))}catch(e4){}
    }).catch(function(){if(btn){btn.disabled=false;btn.textContent=old}try{toastMsg("网络不通，稍后再试")}catch(e){}})}
-function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.18";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
+function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.19";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
 function webNotesHTML(l){
   var cl=(l&&l.webNotes)||[];
   if(!cl.length)return"";
   return'<div class="uvlog"><div class="uvlogt">这次更新了什么</div>'+cl.map(function(x){return'<div class="uvlogi">· '+esc(x)+'</div>'}).join("")+'</div>';
 }
-function webVerNewer(){var l=WEBUPD.latest;return !!(l&&l.webVersion&&String(l.webVersion)!==WEBVER);}
+function webVerNum(v){try{var m=String(v||"").match(/(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?/);if(!m)return 0;return (+m[1])*1e9+(+m[2])*1e7+(+m[3])*1e4+(+(m[4]||0));}catch(e){return 0;}}
+function webVerNewer(){var l=WEBUPD.latest;if(!l||!l.webVersion)return false;return webVerNum(l.webVersion)>webVerNum(WEBVER);}
+function webVerOlder(){var l=WEBUPD.latest;if(!l||!l.webVersion)return false;return webVerNum(l.webVersion)<webVerNum(WEBVER);}
 function webUpdCardHTML(){
   var l=WEBUPD.latest,h='<div class="card" style="padding:14px"><div id="webupdbox"><h2 style="margin-bottom:4px">网页版更新</h2>';
   h+='<div class="uvrow"><span class="muted">当前版本</span><b>'+esc(WEBVER)+'</b></div>';
   if(l&&l.webVersion)h+='<div class="uvrow"><span class="muted">线上最新</span><b>'+esc(l.webVersion)+'</b>'+(webVerNewer()?'':'<span class="muted" style="font-weight:400;font-size:11px">　已是最新</span>')+'</div>';
-  if(WEBUPD.busy)h+='<div class="uvstat">正在检查线上的最新版本…</div>';
+  if(webVerOlder())h+='<div class="uvstat">线上缓存里还是旧版 '+esc(l.webVersion)+'，服务器还在刷新（通常 1~10 分钟），过一会儿再点检查。你手上的 '+esc(WEBVER)+' 已经是最新的，<b>不用点刷新</b>。</div>';
+  else if(WEBUPD.busy)h+='<div class="uvstat">正在检查线上的最新版本…</div>';
   else if(WEBUPD.err)h+='<div class="uvstat err">'+esc(WEBUPD.err)+'</div>';
   else if(webVerNewer())h+='<div class="uvstat new"><b>发现新版本 '+esc(l.webVersion)+'</b>'+(l.webAt?'<div class="uvdate">发布：'+esc(l.webAt)+'</div>':'')+webNotesHTML(l)+'</div>';
   else if(WEBUPD.done||WEBUPD.checked)h+='<div class="uvstat new">已是最新版本，不用更新。</div>';
