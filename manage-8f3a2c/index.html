@@ -649,6 +649,15 @@ var L = module.exports;
       : { bg: '#0b1326', fg: '#f5f9ff', sub: '#b9c7e0', line: '#2a3a58', code: '#a8c8ff',
           codeBg: '#152a4d', ok: '#6ee7b7', danger: '#ff9d9d', item: '#16233c', btn: '#4b7bff', btnFg: '#ffffff' };
   }
+  /* 弹窗统一：白底 + 近黑色字，任何主题下都看得清 */
+  function card(inner) {
+    return '<div class="kg-pop" style="width:100%;max-width:380px;background:#ffffff;color:#0b1326;'
+      + 'border:1px solid #dfe6f2;border-radius:18px;padding:18px;box-shadow:0 26px 70px rgba(4,10,24,.5);'
+      + 'max-height:86vh;overflow:auto">' + inner + '</div>';
+  }
+  function body(msg) {
+    return '<div style="font-size:14.5px;line-height:1.85;color:#0b1326;white-space:pre-wrap">' + wrap(msg) + '</div>';
+  }
   function mask() {
     var d = document.createElement('div');
     d.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(8,14,28,.66);'
@@ -716,6 +725,7 @@ var L = module.exports;
   };
   /* 更新日志：内置最近几条，联网时用站点 changelog.json 刷新 */
   var CLOG_ADMIN = [
+    { v: '6.11', d: '2026-12-17', items: ['移除「改卡/销卡」：改造请用「批量删除卡」+「远程授权」两步，更快更稳', '所有确认弹层统一白底深黑字，夜间模式也看得清', '弹窗去掉半透明，字色与底色强制高对比'] },
     { v: '6.10', d: '2026-12-16', items: ['特邀码可「删除」：码直接消失，双确认后不可恢复', '删码时它发出去的所有卡密立刻作废，领过的人回到免费版', '作废记录进云端吊销清单，重装或换设备也认不回来'] },
     { v: '6.9', d: '2026-12-16', items: ['账号卡新增「改卡/销卡」：加/减天数、减次数、永久卡转有限卡、直接销卡', '改卡后换新卡自动顶替旧卡，对方刷新授权即生效', '特邀码发的卡与普通卡密走同一套改卡能力', '修掉「下载装了还是旧版」：安装包版本号不再固定写 6.6'] },
     { v: '6.7', d: '2026-12-16', items: ['新增「特邀码」页：一个码就是一口卡池，可一次批量生成 50 张放进池子', '池子里的卡规格可以不一样，领到哪张算哪张', '可查看每个特邀码的已领人数、剩余张数和领取明细'] },
@@ -812,7 +822,7 @@ var L = module.exports;
     d.innerHTML = card(body(msg)
       + '<div style="display:flex;gap:9px;margin-top:16px">'
       + '<button data-no="1" style="flex:1;padding:11px;border-radius:12px;border:1px solid #e6ebf5;background:#fff;'
-      + 'color:#5a6880;box-shadow:none;font-size:14px">取消</button>'
+      + 'color:#243450;box-shadow:none;font-size:14px;font-weight:600">取消</button>'
       + '<button data-yes="1" style="flex:1;padding:11px;border-radius:12px">确定</button></div>');
     document.body.appendChild(d);
     d.addEventListener('click', function (e) {
@@ -830,7 +840,7 @@ var L = module.exports;
       + 'background:#f7f9fd;font:inherit;font-size:15px;color:#17213a;outline:none;letter-spacing:.5px">'
       + '<div style="display:flex;gap:9px;margin-top:12px">'
       + '<button data-no="1" style="flex:1;padding:11px;border-radius:12px;border:1px solid #e6ebf5;background:#fff;'
-      + 'color:#5a6880;box-shadow:none;font-size:14px">取消</button>'
+      + 'color:#243450;box-shadow:none;font-size:14px;font-weight:600">取消</button>'
       + '<button data-yes="1" style="flex:1;padding:11px;border-radius:12px">确定</button></div>');
     document.body.appendChild(d);
     var inp = d.querySelector('#kpin');
@@ -1598,7 +1608,7 @@ document.addEventListener('click', function (e) {
       + 'display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(2px)';
     var kindTxt = lc.forever ? '永久' : (lc.both ? ('至 ' + lc.exp + ' · ' + lc.total + ' 次')
       : (lc.ticket ? ('限次 ' + lc.total + ' 次') : ('到期 ' + lc.exp)));
-    var h = '<div style="width:100%;max-width:390px;background:#fff;border-radius:18px;padding:18px;'
+    var h = '<div style="width:100%;max-width:390px;background:#fff;color:#0b1326;border-radius:18px;padding:18px;'
       + 'box-shadow:0 24px 60px rgba(10,25,60,.28);max-height:86vh;overflow:auto">'
       + '<div style="font-size:15.5px;font-weight:800;color:#17213a">升级 ' + esc2(nm || '这位用户') + ' 的卡密</div>'
       + '<div style="font-size:12px;color:#8695aa;margin:6px 0 12px;line-height:1.7">手机号 ' + esc2(phone)
@@ -1731,7 +1741,7 @@ document.addEventListener('click', function (e) {
     var d = document.createElement('div');
     d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(12,20,40,.55);'
       + 'display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(2px)';
-    var h = '<div style="width:100%;max-width:390px;background:#fff;border-radius:18px;padding:18px;'
+    var h = '<div style="width:100%;max-width:390px;background:#fff;color:#0b1326;border-radius:18px;padding:18px;'
       + 'box-shadow:0 24px 60px rgba(10,25,60,.28);max-height:86vh;overflow:auto">'
       + '<div style="font-size:15.5px;font-weight:800;color:#17213a">授权给 ' + esc2(nm || '这位用户') + '</div>'
       + '<div style="font-size:12px;color:#8695aa;margin:6px 0 12px;line-height:1.7">手机号 ' + esc2(phone)
@@ -2547,8 +2557,6 @@ document.addEventListener('click', function (e) {
         + ' style="padding:7px 12px;font-size:12.5px">设备限制</button>'
         + '<button class="ghost" data-grantx="' + esc(u.phone) + '" data-name="' + esc(u.name || '') + '"'
         + ' style="padding:7px 12px;font-size:12.5px;background:#eef3ff;border:1px solid #cfdcf7;color:#1b3f8f">远程授权</button>'
-        + '<button class="ghost" data-revise="' + esc(u.phone) + '" data-name="' + esc(u.name || '') + '"'
-        + ' style="padding:7px 12px;font-size:12.5px;background:#fff8ec;border:1px solid #f2e0c2;color:#8a5a12">改卡/销卡</button>'
         + '<button class="ghost" data-copy="' + esc(u.phone) + '"'
         + ' style="padding:7px 12px;font-size:12.5px">复制号</button>'
         + (cards.length
@@ -2725,161 +2733,6 @@ document.addEventListener('click', function (e) {
         say('已移除 ' + (u.name || '') + ' 的账号');
         if (window.__reloadAcct) window.__reloadAcct(); else render();
       });
-    });
-  }
-
-  /* 改卡 / 销卡：加天数、减天数、加次数、减次数、永久转有限、直接销卡 */
-  function reviseSheet(phone, nm) {
-    var d = document.createElement('div');
-    d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(12,20,40,.55);display:flex;'
-      + 'align-items:center;justify-content:center;padding:18px';
-    var SP = kgSkin();
-    var IN = 'style="flex:1;min-width:0;padding:10px 11px;border:1px solid ' + SP.line + ';border-radius:11px;background:' + SP.item + ';color:' + SP.fg + ';font:inherit;font-size:13px;outline:none"';
-    var h = '<div style="width:100%;max-width:400px;background:' + SP.bg + ';border:1px solid ' + SP.line + ';border-radius:18px;padding:18px;'
-      + '--kgFg:' + SP.fg + ';--kgSub:' + SP.sub + ';--kgItem:' + SP.item + ';--kgLine:' + SP.line + ';--kgCode:' + SP.code
-      + ';--kgDangerFg:' + SP.danger + ';--kgOk:' + SP.ok + ';color:' + SP.fg + ';box-shadow:0 26px 70px rgba(4,10,24,.5);max-height:88vh;overflow:auto">'
-      + '<div style="font-size:16px;font-weight:800;color:' + SP.fg + '">改卡 / 销卡</div>'
-      + '<div style="font-size:13px;color:#516078;margin:6px 0 12px;line-height:1.7">' + esc(nm || '') + ' · ' + esc(phone)
-      + (function () {
-          var cur = (USE[phone] || [])[0];
-          if (!cur) return '<br><b style="color:#8a5a12">当前名下没有卡</b>';
-          var ci2 = null;
-          try { ci2 = cardInfo(cur.code || '', cur.used, cur); } catch (e) { ci2 = null; }
-          return '<br>当前卡：<b style="font-family:ui-monospace,monospace;color:#12337f">' + esc(cur.code || '仅指纹') + '</b>'
-            + (ci2 ? ('　<span style="color:#0f7d52">' + esc(ci2.txt || '') + '</span>') : '');
-        })()
-      + '<br>改动会换一张新卡顶上去，旧卡自动作废；对方下次打开或点刷新授权就生效。</div>'
-      + '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px">'
-      + '<button data-op="plusDay" style="flex:1;min-width:calc(50% - 4px);padding:9px;border-radius:11px;font-size:12.5px">加 30 天</button>'
-      + '<button data-op="plusTime" style="flex:1;min-width:calc(50% - 4px);padding:9px;border-radius:11px;font-size:12.5px">加 10 次</button>'
-      + '</div>'
-      + '<div style="display:flex;gap:7px;margin-bottom:10px">'
-      + '<input id="rvDays" inputmode="numeric" maxlength="4" placeholder="要减掉多少天" '
-      + 'style="flex:1;min-width:0;padding:9px 11px;border:1px solid var(--kgLine);border-radius:11px;background:var(--kgItem);font:inherit;font-size:12.5px;outline:none">'
-      + '<button data-op="minusDay" style="width:auto;padding:9px 12px;font-size:12.5px;border-radius:11px">减天数</button></div>'
-      + '<div style="display:flex;gap:7px;margin-bottom:10px">'
-      + '<input id="rvTimes" inputmode="numeric" maxlength="3" placeholder="要减掉多少次" '
-      + 'style="flex:1;min-width:0;padding:9px 11px;border:1px solid var(--kgLine);border-radius:11px;background:var(--kgItem);font:inherit;font-size:12.5px;outline:none">'
-      + '<button data-op="minusTime" style="width:auto;padding:9px 12px;font-size:12.5px;border-radius:11px">减次数</button></div>'
-      + '<div style="border-top:1px dashed var(--kgLine);margin:12px 0 10px"></div>'
-      + '<div style="font-size:12.5px;font-weight:700;color:var(--kgFg);margin-bottom:7px">永久卡 → 改成有限卡</div>'
-      + '<div style="display:flex;gap:7px;margin-bottom:10px">'
-      + '<input id="rvLimDays" inputmode="numeric" maxlength="4" placeholder="剩余天数（可留空）" '
-      + 'style="flex:1;min-width:0;padding:9px 11px;border:1px solid var(--kgLine);border-radius:11px;background:var(--kgItem);font:inherit;font-size:12.5px;outline:none">'
-      + '<input id="rvLimTimes" inputmode="numeric" maxlength="3" placeholder="剩余次数（可留空）" '
-      + 'style="flex:1;min-width:0;padding:9px 11px;border:1px solid var(--kgLine);border-radius:11px;background:var(--kgItem);font:inherit;font-size:12.5px;outline:none">'
-      + '</div>'
-      + '<button data-op="limited" style="width:100%;padding:10px;border-radius:11px;font-size:12.5px">按上面数值转成有限卡</button>'
-      + '<div style="border-top:1px dashed var(--kgLine);margin:14px 0 10px"></div>'
-      + '<button data-op="kill" style="width:100%;padding:10px;border-radius:11px;font-size:12.5px;'
-      + 'background:var(--kgItem);border:1px solid var(--kgLine);color:var(--kgDangerFg);box-shadow:none">销卡（作废这张卡并从他名下摘掉）</button>'
-      + '<button data-x="1" style="width:100%;margin-top:8px;padding:10px;border-radius:11px;border:1px solid var(--kgLine);'
-      + 'background:var(--kgItem);color:var(--kgSub);box-shadow:none;font-size:13px">取消</button></div>';
-    d.innerHTML = h;
-    document.body.appendChild(d);
-
-    function post(body, done) {
-      body.key = KEY; body.phone = phone;
-      var send = function(url) {
-        httpReq('POST', url, body, function (c, t) {
-          var j = null; try { j = JSON.parse(t); } catch (e) { j = null; }
-          done(j, c, t, url);
-        });
-      };
-      send(API + '/api/acctadmin');
-    }
-    function run(label, body, btn) {
-      var old = btn ? btn.textContent : '';
-      if (btn) { btn.disabled = true; btn.textContent = '处理中…'; }
-      post(body, function (r, c, t, url) {
-        if (c !== 200) {
-          httpReq('POST', 'https://gdzk-cloud.qx13715318557.workers.dev/api/acctadmin', body, function (c2, t2) {
-            var j2 = null; try { j2 = JSON.parse(t2); } catch (e) { j2 = null; }
-            handle(j2, c2, t2, btn, old, label);
-          });
-          return;
-        }
-        handle(r, c, t, btn, old, label);
-      });
-    }
-    var op0 = '';
-    function handle(r, c, t, btn, old, label) {
-      if (btn) { btn.disabled = false; btn.textContent = old; }
-      if (c !== 200 || !r || !r.ok) {
-        window.KAlert(label + '失败：' + String((r && r.msg) || t || c).slice(0, 90));
-        return;
-      }
-      var _newCode = r.code || r.newCode || '';
-      var _kindTxt = (r.meta && r.meta.m) || r.m || '';
-      var _oldCode = (r.old && r.old.code) || (r.code && op0 === 'kill' ? r.code : '');
-      if (op0 === 'kill') {
-        USE[phone] = [];
-        d.remove();
-        try { render(); } catch (e) {}
-        window.KCode('已销卡', '', [
-          '<div>原卡 <b style="font-family:ui-monospace,monospace">' + cesc(_oldCode || '—') + '</b> 已作废</div>',
-          '<div>该账号名下已清空，客户端下次打开就是免费版</div>'
-        ]);
-        try { load(); } catch (e) {}
-        return;
-      }
-      /* 关键：先把云端返回的新卡直接写进本地列表，立刻显示，不等二次拉取 */
-      var _meta = r.meta || {};
-      USE[phone] = [{ code: _newCode, phone: phone, name: nm, used: 0,
-        meta: { k: _meta.k || '', n: _meta.n || 0, e: _meta.e || '', m: _meta.m || '' },
-        kind: _meta.k, times: _meta.n, exp: _meta.e }];
-      d.remove();
-      try { render(); } catch (e) {}
-      window.KCode(label + '完成', _newCode || '（云端未返回卡号）', [
-        '<div>卡型：<b>' + cesc(_kindTxt || '见账号卡片') + '</b></div>',
-        _oldCode ? ('<div>旧卡 <b style="font-family:ui-monospace,monospace">' + cesc(_oldCode) + '</b> 已作废并移出账号</div>') : '',
-        '<div style="color:#0f7d52">新卡已绑定到该账号，对方打开 App 或点刷新授权即生效</div>',
-        '<div style="color:#6b7a93;font-size:12.5px">列表已同步为这张新卡</div>'
-      ].filter(Boolean), function () { try { load(); } catch (e) {} });
-      try { window.__syncNow && window.__syncNow(function () {}); } catch (e) {}
-    }
-
-    d.addEventListener('click', function (e) {
-      if (e.target === d) { d.remove(); return; }
-      var b = e.target.closest ? e.target.closest('button') : null;
-      if (!b) return;
-      if (b.hasAttribute('data-x')) { d.remove(); return; }
-      var op = b.getAttribute('data-op');
-      if (!op) return;
-      op0 = op;
-      var dv = parseInt((document.getElementById('rvDays') || {}).value || '', 10);
-      var tv = parseInt((document.getElementById('rvTimes') || {}).value || '', 10);
-      if (op === 'plusDay') { run('加 30 天', { action: 'upgrade', add: 'days', n: 30 }, b); return; }
-      if (op === 'plusTime') { run('加 10 次', { action: 'upgrade', add: 'times', n: 10 }, b); return; }
-      if (op === 'minusDay') {
-        if (isNaN(dv) || dv < 1 || dv > 3650) { window.KAlert('要减的天数填 1～3650'); return; }
-        window.KConfirm('把这张卡的有效期减掉 ' + dv + ' 天？减到没有剩余时间就失效了。', function (ok) {
-          if (ok) run('减天数', { action: 'revise', op: 'minusDays', n: dv }, b);
-        });
-        return;
-      }
-      if (op === 'minusTime') {
-        if (isNaN(tv) || tv < 1 || tv > 255) { window.KAlert('要减的次数填 1～255'); return; }
-        window.KConfirm('把这张卡的剩余次数减掉 ' + tv + ' 次？', function (ok) {
-          if (ok) run('减次数', { action: 'revise', op: 'minusTimes', n: tv }, b);
-        });
-        return;
-      }
-      if (op === 'limited') {
-        var ld = parseInt((document.getElementById('rvLimDays') || {}).value || '', 10);
-        var lt = parseInt((document.getElementById('rvLimTimes') || {}).value || '', 10);
-        if (isNaN(ld) && isNaN(lt)) { window.KAlert('剩余天数、剩余次数至少填一个'); return; }
-        window.KConfirm('把这张卡改成有限卡：' + (isNaN(ld) ? '' : ('剩 ' + ld + ' 天 ')) + (isNaN(lt) ? '' : ('剩 ' + lt + ' 次')), function (ok) {
-          if (ok) run('转有限卡', { action: 'revise', op: 'limited', days: isNaN(ld) ? 0 : ld, times: isNaN(lt) ? 0 : lt }, b);
-        });
-        return;
-      }
-      if (op === 'kill') {
-        window.KConfirm('确认销卡？\n\n这张卡会立即作废，并从该账号名下摘掉；对方下次打开回到免费版，这张卡也不会再自动出现。', function (ok) {
-          if (ok) run('销卡', { action: 'revise', op: 'kill' }, b);
-        });
-        return;
-      }
     });
   }
 
@@ -3195,7 +3048,7 @@ document.addEventListener('click', function (e) {
       setTimeout(function () { b.textContent = '复制号'; }, 1200);
       return;
     }
-    var ph = b.getAttribute('data-dev') || b.getAttribute('data-revise') || b.getAttribute('data-grantx') || b.getAttribute('data-uncard')
+    var ph = b.getAttribute('data-dev') || b.getAttribute('data-grantx') || b.getAttribute('data-uncard')
       || b.getAttribute('data-rename') || b.getAttribute('data-setpwd') || b.getAttribute('data-undo')
       || b.getAttribute('data-ban') || b.getAttribute('data-delacct') || b.getAttribute('data-delmulti');
     if (!ph) return;
@@ -3223,7 +3076,6 @@ document.addEventListener('click', function (e) {
       return;
     }
     if (b.hasAttribute('data-dev')) { deviceSheet(u); return; }
-    if (b.hasAttribute('data-revise')) { reviseSheet(ph, u.name || ''); return; }
     if (b.hasAttribute('data-grantx')) {
       if (window.__grantPicker) window.__grantPicker(ph, u.name || '');
       else KAlert('请先在「记录」页刷新一次，再来授权');
