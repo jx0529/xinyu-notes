@@ -214,6 +214,7 @@
       var list = j.list || [];
       $('state').textContent = list.length ? '在线 · 有新消息' : '在线，一般当天回复';
       if (list.length) {
+        IDLE = 0;
         if (full && LAST === 0) MSGS = [];
         merge(list);
         LAST = MSGS.length ? MSGS[MSGS.length - 1].at : 0;
@@ -223,13 +224,18 @@
     });
   }
 
+  /* 空闲退避：刚有动静 10 秒一拉，没消息逐步放到 60 秒；
+     页面切到后台 2 分钟一拉。一天几千次空请求就是这么省下来的 */
+  var IDLE = 0;
   function loop() {
     if (TIMER) clearTimeout(TIMER);
     var hidden = document.hidden;
+    var wait = hidden ? 120000 : (IDLE <= 0 ? 10000 : (IDLE === 1 ? 20000 : (IDLE === 2 ? 40000 : 60000)));
     TIMER = setTimeout(function () {
       pull(false);
+      IDLE++;
       loop();
-    }, hidden ? 60000 : 15000);
+    }, wait);
   }
 
   function send() {
