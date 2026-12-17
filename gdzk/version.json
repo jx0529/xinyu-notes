@@ -1,31 +1,33 @@
 {
- "name": "择校雷达",
- "package": "com.gdzk.score",
- "versionName": "1.2.12",
- "versionCode": 130,
- "minSdk": 21,
- "targetSdk": 34,
- "apk": "gdzk-score-latest.apk",
- "size": 587108,
- "updatedAt": "2026-12-16",
- "note": "远程授权即时生效，但手动清除过的设备不再自动",
- "apkUrl": "https://xinyu828.asia/gdzk/gdzk-score-latest.apk",
- "force": false,
- "forceBelow": 40,
- "changelog": [
-  "后台远程发卡：没手动清除过的设备照旧自动生效，用户下次打开就能用",
-  "用户自己点过「清除授权码」的设备：任何来源都不再自动开通，必须他本人点「刷新授权」才回来",
-  "这条判断写在本机存储里，清除过就一直有效，重装/更新都不会被抹掉"
- ],
- "date": "2026-12-16",
- "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
- "webVersion": "2026.12.20.2",
- "webAt": "2026-12-17",
- "webNotes": [
-  "特邀码改成「领取到卡包」：领完不自动启用，弹窗问你现在启用还是先放着，以后可在「设置 → 授权码」里启用",
-  "卡密有效期改为从领取当天起算，领了先放着也不会白白消耗天数",
-  "修复特邀码点了没反应的问题（失败会明确提示原因）",
-  "设置页「已登录设备」能正常读取，可一键踢掉不认识的设备",
-  "安装包由云端分发，设置页「更新管理」用网页账号密码登录即可上传新版本，不再走 GitHub"
- ]
+  "name": "择校雷达",
+  "package": "com.gdzk.score",
+  "versionName": "1.2.12",
+  "versionCode": 130,
+  "minSdk": 21,
+  "targetSdk": 34,
+  "apk": "gdzk-score-latest.apk",
+  "size": 587108,
+  "updatedAt": "2026-12-16",
+  "note": "远程授权即时生效，但手动清除过的设备不再自动",
+  "apkUrl": "https://xinyu828.asia/gdzk/gdzk-score-latest.apk",
+  "force": false,
+  "forceBelow": 40,
+  "changelog": [
+    "后台远程发卡：没手动清除过的设备照旧自动生效，用户下次打开就能用",
+    "用户自己点过「清除授权码」的设备：任何来源都不再自动开通，必须他本人点「刷新授权」才回来",
+    "这条判断写在本机存储里，清除过就一直有效，重装/更新都不会被抹掉"
+  ],
+  "date": "2026-12-16",
+  "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
+  "webVersion": "2026.12.20.3",
+  "webAt": "2026-12-17",
+  "webNotes": [
+    "修复设置页「已登录设备」读取失败（接口返回被二次解析）",
+    "支付完成页显示卡密、订单号与复制按钮",
+    "特邀码改成「领取到卡包」：领完不自动启用，弹窗问你现在启用还是先放着，以后可在「设置 → 授权码」里启用",
+    "卡密有效期改为从领取当天起算，领了先放着也不会白白消耗天数",
+    "修复特邀码点了没反应的问题（失败会明确提示原因）",
+    "设置页「已登录设备」能正常读取，可一键踢掉不认识的设备",
+    "安装包由云端分发，设置页「更新管理」用网页账号密码登录即可上传新版本，不再走 GitHub"
+  ]
 }
