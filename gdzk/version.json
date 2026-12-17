@@ -20,11 +20,11 @@
   ],
   "date": "2026-12-17",
   "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
-  "webVersion": "v2026.12.17.42",
+  "webVersion": "v2026.12.17.43",
   "webAt": "2026-12-17",
   "webNotes": [
-    "客服需登录后使用",
-    "封禁账号可登录并联系客服",
-    "客服记录按账号隔离"
+    "查完分先在本机记次数，跨天/用满/超 6 小时才写一次云端",
+    "免费额度写云端从「每次查询」降到「每人每天一两次」",
+    "付费限次卡仍每次云端扣，防改本地存储"
   ]
 }
