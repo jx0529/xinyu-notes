@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>更新管理 · 择校雷达</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#eef3fb;color:#16213c}
+  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 60px}
+  h1{font-size:19px;margin:6px 0 2px}
+  .sub{font-size:12px;color:#7b879b;margin-bottom:14px;line-height:1.6}
+  .card{background:#fff;border-radius:16px;padding:16px 15px;box-shadow:0 6px 22px rgba(20,40,90,.07);margin-bottom:12px}
+  .card h2{font-size:14.5px;margin:0 0 12px}
+  label{display:block;font-size:12px;color:#68748c;font-weight:600;margin:10px 0 5px}
+  input[type=text],input[type=password],input[type=number],textarea{width:100%;border:1px solid #dde5f2;background:#f8fafe;border-radius:11px;padding:11px 12px;font:inherit;font-size:14px;color:#16213c;outline:none}
+  input:focus,textarea:focus{border-color:#7fa3ff;background:#fff}
+  textarea{min-height:88px;resize:vertical;line-height:1.6}
+  .row{display:flex;gap:10px}.row>div{flex:1}
+  button{border:0;border-radius:12px;font:inherit;font-size:15px;font-weight:700;padding:13px;cursor:pointer}
+  .pri{width:100%;background:linear-gradient(135deg,#2f5cf6,#1b3f8f);color:#fff;margin-top:14px}
+  .pri[disabled]{opacity:.55}
+  .ghost{background:#fff;border:1px solid #dce4f2;color:#455a7d;font-size:13px;padding:9px 12px}
+  .kv{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px dashed #eef2f9}
+  .kv:last-child{border-bottom:0}
+  .kv b{font-weight:700}
+  .muted{font-size:12px;color:#8b95a6;line-height:1.7}
+  .err{color:#d93f3f;font-size:12.5px;min-height:18px;margin-top:8px}
+  .ok{color:#0f9d58}
+  .file{display:block;width:100%;padding:12px;border:1px dashed #b9c8e6;border-radius:12px;background:#f7faff;font-size:13px;color:#4b5f80}
+  .hist{font-size:12.5px;padding:9px 0;border-bottom:1px solid #f0f4fa;display:flex;align-items:center;gap:8px}
+  .hist:last-child{border-bottom:0}
+  .hist .g{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hist .del{background:#fff;border:1px solid #efcccc;color:#c0392b;font-size:11.5px;font-weight:700;border-radius:8px;padding:5px 9px}
+  .prog{height:5px;background:#e8eefb;border-radius:5px;overflow:hidden;margin-top:10px;display:none}
+  .prog.on{display:block}
+  .prog i{display:block;height:100%;width:0;background:#2f5cf6;transition:width .2s}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>更新管理</h1>
+  <div class="sub">上传新的安卓安装包，App 与网页都会读到最新版本。账号密码与网页登录一致。</div>
+
+  <div class="card" id="loginCard">
+    <h2>登录</h2>
+    <label>手机号</label>
+    <input id="ph" type="text" inputmode="numeric" maxlength="11" placeholder="和网页登录一样的手机号">
+    <label>密码</label>
+    <input id="pw" type="password" placeholder="和网页登录一样的密码">
+    <button class="pri" id="loginBtn">登录</button>
+    <div class="err" id="loginErr"></div>
+    <div class="muted" style="margin-top:10px">只有管理员账号能上传；如果提示没有权限，把手机号发给作者添加。</div>
+  </div>
+
+  <div id="panel" class="hide">
+    <div class="card">
+      <h2>当前线上版本</h2>
+      <div class="kv"><span>版本名</span><b id="curName">—</b></div>
+      <div class="kv"><span>版本号</span><b id="curCode">—</b></div>
+      <div class="kv"><span>文件大小</span><b id="curSize">—</b></div>
+      <div class="kv"><span>更新时间</span><b id="curAt">—</b></div>
+      <div class="kv"><span>下载地址</span><a id="curUrl" href="#" target="_blank" style="font-size:12px;color:#2f5cf6">点此下载</a></div>
+      <div class="muted" style="margin-top:10px">App 里的「检查更新」和本页都会读这份信息，不用再去 GitHub 发 release。</div>
+    </div>
+
+    <div class="card">
+      <h2>上传新版本</h2>
+      <div class="row">
+        <div><label>版本号（整数，必须比上面大）</label><input id="vc" type="number" placeholder="例如 132"></div>
+        <div><label>版本名</label><input id="vn" type="text" placeholder="例如 1.2.13"></div>
+      </div>
+      <label>更新说明（每行一条）</label>
+      <textarea id="log" placeholder="修复 xxx&#10;新增 xxx"></textarea>
+      <label>备注（选填，只在管理页显示）</label>
+      <input id="note" type="text" placeholder="例如 修复 iOS 白屏">
+      <label>强制更新（低于某个版本号必须更新，填 0 表示不强制）</label>
+      <input id="fb" type="number" value="0">
+      <label>APK 文件</label>
+      <input id="file" class="file" type="file" accept=".apk,application/vnd.android.package-archive">
+      <button class="pri" id="upBtn">上传并发布</button>
+      <div class="prog" id="prog"><i id="progBar"></i></div>
+      <div class="err" id="upMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2>历史版本</h2>
+      <div id="hist" class="muted">读取中…</div>
+    </div>
+
+    <div style="text-align:center;margin-top:6px"><button class="ghost" id="logout">退出登录</button></div>
+  </div>
+</div>
+
+<script>
+var API='https://api.xinyu828.asia';
+var API2='https://gdzk-cloud.qx13715318557.workers.dev';
+var cred=null; /* {phone,password} 只存在内存里 */
+function $(id){return document.getElementById(id)}
+function api(path,body){
+  var opt=body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{};
+  return fetch(API+path,opt).then(function(r){return r.json()}).catch(function(){
+    var opt2=Object.assign({},opt); if(!body) opt2={};
+    return fetch(API2+path,opt2).then(function(r){return r.json()});
+  });
+}
+function sizeTxt(n){if(!n)return '—';return n>1048576?(n/1048576).toFixed(2)+' MB':Math.round(n/1024)+' KB'}
+function showPanel(v){$('panel').classList.toggle('hide',!v);$('loginCard').classList.toggle('hide',v)}
+function loadVer(){
+  return api('/api/apk/ver').then(function(d){
+    if(!d||!d.ok)return;
+    $('curName').textContent=d.versionName||'—';
+    $('curCode').textContent=d.versionCode||'—';
+    $('curSize').textContent=sizeTxt(d.size);
+    $('curAt').textContent=d.updatedAt||'—';
+    var a=$('curUrl'); if(d.apkUrl){a.href=d.apkUrl;a.textContent='下载 '+ (d.versionName||'');}else{a.removeAttribute('href');a.textContent='还没有安装包'}
+    if(d.versionCode){$('vc').value=Number(d.versionCode)+1}
+    var h=$('hist');
+    if(!d.hist||!d.hist.length){h.innerHTML='<div class="muted">还没有历史版本</div>';return}
+    h.innerHTML=d.hist.map(function(x){
+      var cur=x.code===d.versionCode;
+      return '<div class="hist"><span class="g">'+(x.name||'')+' · #'+x.code+' · '+sizeTxt(x.size)+' · '+(x.at||'')+'</span>'+
+        (cur?'<span class="muted">线上</span>':'<button class="del" data-del="'+x.code+'">删除</button>')+'</div>';
+    }).join('');
+  });
+}
+$('loginBtn').onclick=function(){
+  var ph=$('ph').value.trim(),pw=$('pw').value;
+  $('loginErr').textContent='';
+  if(!ph||!pw){$('loginErr').textContent='手机号和密码都要填';return}
+  $('loginBtn').disabled=true;$('loginBtn').textContent='登录中…';
+  api('/api/apk/check',{phone:ph,password:pw}).then(function(d){
+    $('loginBtn').disabled=false;$('loginBtn').textContent='登录';
+    if(!d||!d.ok){$('loginErr').textContent=(d&&d.msg)||'登录失败';return}
+    if(!d.admin){$('loginErr').textContent='这个账号没有更新管理权限';return}
+    cred={phone:ph,password:pw};
+    try{sessionStorage.setItem('gdzk_upd_ph',ph)}catch(e){}
+    showPanel(true);loadVer();
+  }).catch(function(){ $('loginBtn').disabled=false;$('loginBtn').textContent='登录';$('loginErr').textContent='网络不通，稍后再试' });
+};
+$('logout').onclick=function(){cred=null;showPanel(false);$('pw').value=''};
+$('upBtn').onclick=function(){
+  if(!cred){showPanel(false);return}
+  var f=$('file').files[0];
+  var vc=parseInt($('vc').value,10),vn=$('vn').value.trim();
+  var msg=$('upMsg');msg.className='err';msg.textContent='';
+  if(!f){msg.textContent='请选择 APK 文件';return}
+  if(!vc||vc<1){msg.textContent='请填版本号';return}
+  if(!vn){msg.textContent='请填版本名';return}
+  if(!/\.apk$/i.test(f.name)){msg.textContent='只支持 .apk 文件';return}
+  if(f.size>24*1024*1024){msg.textContent='文件超过 24MB，放不下';return}
+  var fr=new FileReader();
+  fr.onload=function(){
+    var b64=String(fr.result).split(',')[1]||'';
+    var body={phone:cred.phone,password:cred.password,versionCode:vc,versionName:vn,
+      changelog:$('log').value,note:$('note').value,forceBelow:parseInt($('fb').value,10)||0,
+      apkBase64:b64};
+    $('upBtn').disabled=true;$('upBtn').textContent='上传中…';
+    var prog=$('prog'),bar=$('progBar');prog.classList.add('on');bar.style.width='35%';
+    fetch(API+'/api/apk/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json()}).then(function(d){
+        bar.style.width='100%';$('upBtn').disabled=false;$('upBtn').textContent='上传并发布';
+        if(!d||!d.ok){msg.textContent=(d&&d.msg)||'上传失败';return}
+        msg.className='err ok';msg.textContent='发布成功：'+d.versionName+'（#'+d.versionCode+'，'+sizeTxt(d.size)+'）';
+        $('log').value='';$('note').value='';$('file').value='';
+        setTimeout(function(){prog.classList.remove('on');bar.style.width='0'},900);
+        loadVer();
+      }).catch(function(){
+        $('upBtn').disabled=false;$('upBtn').textContent='上传并发布';msg.textContent='网络不通，上传失败';prog.classList.remove('on');
+      });
+  };
+  fr.onerror=function(){msg.textContent='读取文件失败'};
+  fr.readAsDataURL(f);
+};
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-del]'):null;
+  if(!b||!cred)return;
+  var code=b.getAttribute('data-del');
+  if(!confirm('删除版本 #'+code+' 的安装包文件？'))return;
+  api('/api/apk/del',{phone:cred.phone,password:cred.password,versionCode:code}).then(function(d){
+    if(!d||!d.ok){alert((d&&d.msg)||'删除失败');return}
+    loadVer();
+  });
+});
+try{var ph=sessionStorage.getItem('gdzk_upd_ph');if(ph)$('ph').value=ph}catch(e){}
+loadVer();
+</script>
+</body>
+</html>
