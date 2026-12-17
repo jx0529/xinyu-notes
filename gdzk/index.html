@@ -1219,8 +1219,15 @@ function applyServerPlans(list){if(!list||!list.length)return;
       label:(times>0?('查询 '+times+' 次 + 方案导出 '+times+' 次'):('有效 '+days+' 天')),
       desc:(times>1?('折合每次 ¥'+(amt/times).toFixed(2)):(i===0?'先试一轮，觉得好用再买':'快用完时最省的一档')),
       stage:(x.stage===undefined||x.stage===null||x.stage===''?(i===0?1:(i<3?2:3)):(Number(x.stage)||0))};});}
-function loadServerPlans(){return fetch(PAYAPI+"/api/plans",{cache:"no-store"}).then(function(r){return r.json()})
-  .then(function(d){if(d&&d.ok&&d.plans&&d.plans.length){PLANMODE=(d.mode==="all"?"all":"stage");applyServerPlans(d.plans);return true}return false}).catch(function(){return false})}
+var PLAN_LOADED=false,PLAN_FETCHING=false,PLAN_AT=0,PLAN_CACHE_KEY="gdzk_plans_v1";
+function plansCacheSave(mode,plans){try{localStorage.setItem(PLAN_CACHE_KEY,JSON.stringify({at:Date.now(),mode:mode,plans:plans}))}catch(e){}}
+function plansCacheRead(){try{var o=JSON.parse(localStorage.getItem(PLAN_CACHE_KEY)||"null");if(o&&o.plans&&o.plans.length){PLANMODE=(o.mode==="all"?"all":"stage");applyServerPlans(o.plans);PLAN_AT=Number(o.at||0);PLAN_LOADED=true}}catch(e){}}
+function plansApply(d){if(d&&d.ok&&d.plans&&d.plans.length){PLANMODE=(d.mode==="all"?"all":"stage");applyServerPlans(d.plans);PLAN_LOADED=true;PLAN_AT=Date.now();plansCacheSave(PLANMODE,d.plans);return true}return false}
+function refreshPlans(){if(PLAN_FETCHING)return Promise.resolve(false);PLAN_FETCHING=true;
+  return fetch(PAYAPI+"/api/plans",{cache:"no-store"}).then(function(r){return r.json()})
+  .then(function(d){PLAN_FETCHING=false;try{return plansApply(d)}catch(e){return false}})
+  .catch(function(){PLAN_FETCHING=false;return false})}
+function loadServerPlans(){if(PLAN_LOADED){if(!PLAN_FETCHING&&Date.now()-(PLAN_AT||0)>60000)refreshPlans();return Promise.resolve(true)}return refreshPlans()}
 function syncPlansForStage(){var stg=buyStage();var list=plansOfStage(stg);if(!list.length)list=ALLPLANS.slice();PLANS.length=0;list.forEach(function(p){PLANS.push(p)});
   var ok=false;list.forEach(function(p){if(p.id===BUY.plan)ok=true});if(!ok)BUY.plan=list[0].id;return stg}
 function syncPaidCount(){var ph=myPhone();if(!ph)return Promise.resolve(paidCount());
@@ -1288,8 +1295,10 @@ setTimeout(function(){try{var q=String(location.search||"");
 function payByPhone(ph){fetch(PAYAPI+"/api/mylast?uid="+encodeURIComponent(ph)).then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&d.order&&d.order.card){payGranted(d.order.card,d.order.planName||"");return}if(d&&d.ok&&d.order&&d.order.status==="paid"){toastMsg("订单已付款，卡密生成中，稍等再点一次");return}toastMsg("这个手机号还没查到已付款并出卡的订单；付完等 10 秒再点，或用下面的「粘贴订单号领取」")}).catch(function(){toastMsg("网络不太好，等会儿再试")})}
 function __buyHook(e){var t=e.target;if(!t||!t.closest)return;var b=t.closest("[data-buy]");if(!b)return;e.preventDefault();e.stopPropagation();try{openBuy()}catch(x){}}
 try{document.addEventListener("click",__buyHook,true)}catch(e){}
+setTimeout(function(){ try{ plansCacheRead(); if(!PLAN_LOADED) loadServerPlans(); else if(Date.now()-(PLAN_AT||0)>60000) refreshPlans(); }catch(e){} }, 260);
 function openBuy(){try{window.__openBuy=openBuy}catch(e){}
   syncPaidCount();
+  if(PLAN_LOADED){try{openBuyRender()}catch(e){try{openSheet("<h3>获取授权码</h3><div class=\"note\">"+(e&&e.message||"打开失败")+"</div>")}catch(_){}}return}
   try{openSheet('<h3>获取授权码</h3><div class="note" style="margin-top:10px">正在读取最新价格…</div>')}catch(e){}
   loadServerPlans().then(function(){try{openBuyRender()}catch(e){try{openSheet("<h3>套餐读取出错</h3><div class=\"note\">"+e.message+"</div>")}catch(_){}}}).catch(function(){try{openBuyRender()}catch(e){}});
 }
@@ -1341,7 +1350,7 @@ function invDo(mode,btn){var el=document.getElementById("invIn");var code=(el&&e
     try{render()}catch(e3){}
     try{toastMsg(q?"已排队，等前一张到期自动接上":(on?"已领取并启用":"已存入卡包，未启用"))}catch(e4){}
    }).catch(function(){if(btn){btn.disabled=false;btn.textContent=old}try{toastMsg("网络不通，稍后再试")}catch(e){}})}
-function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.49";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
+function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.17.50";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
 function webNotesHTML(l){
   var cl=(l&&l.webNotes)||[];
   if(!cl.length)return"";
