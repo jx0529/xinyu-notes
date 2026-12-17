@@ -5,11 +5,11 @@
  "versionCode": 143,
  "minSdk": 21,
  "targetSdk": 34,
- "apk": "gdzk-score-latest.apk",
+ "apk": "gdzk-score-1.2.25.apk",
  "size": 599396,
  "updatedAt": "2026-12-17",
  "note": "平板竖屏可用；本科列表平板三列、手机两列",
- "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.23.apk",
+ "apkUrl": "https://xinyu828.asia/gdzk-score-1.2.25.apk",
  "force": false,
  "forceBelow": 40,
  "changelog": [
