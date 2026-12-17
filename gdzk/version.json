@@ -1,20 +1,19 @@
 {
  "name": "择校雷达",
  "package": "com.gdzk.score",
- "versionName": "1.2.24",
- "versionCode": 142,
+ "versionName": "1.2.23",
+ "versionCode": 141,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 599396,
  "updatedAt": "2026-12-17",
- "note": "修复「仅本科」筛选里混进专科院校的问题",
- "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.24.apk",
+ "note": "院校排名本科混排与筛选修复，已通过界面热更新下发（补丁 v6706），无需重装",
+ "apkUrl": "https://xinyu828.asia/gdzk/gdzk-1.2.23.apk",
  "force": false,
  "forceBelow": 40,
  "changelog": [
-  "修复：院校排名选「仅本科」时不再显示专科院校",
-  "「仅专科」「全部院校」筛选同步校正"
+  "界面更新走热更新补丁 v6705 / v6706，App 无需重新安装"
  ],
  "date": "2026-12-17",
  "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
