@@ -19,10 +19,10 @@
  ],
  "date": "2026-12-16",
  "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
- "webVersion": "v2026.12.17.15",
+ "webVersion": "v2026.12.17.16",
  "webAt": "2026-12-17",
  "webNotes": [
-  "网页版购买页接入支付宝在线付款（选套餐→付款→自动出卡密并激活）",
-  "修复支付宝付款后回跳 404"
+  "授权码卡片改版：购买入口收进试用次数那一行，改成胶囊按钮",
+  "购买页文案与自动发卡对齐"
  ]
 }
