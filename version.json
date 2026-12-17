@@ -1,15 +1,15 @@
 {
  "name": "择校雷达",
  "package": "com.gdzk.score",
- "versionName": "1.2.8",
- "versionCode": 126,
+ "versionName": "1.2.13",
+ "versionCode": 131,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
- "size": 583012,
- "updatedAt": "2026-12-16",
+ "size": 587108,
+ "updatedAt": "2026-12-17",
  "note": "彻底关掉自动授权 + 卡片等宽",
- "apkUrl": "https://xinyu828.asia/gdzk/gdzk-score-latest.apk",
+ "apkUrl": "https://api.xinyu828.asia/api/apk/latest",
  "force": false,
  "forceBelow": 40,
  "changelog": [
@@ -17,6 +17,5 @@
   "授权页会显示「已手动关闭自动授权」的提示，不会再出现莫名自己开通的情况",
   "平板/电脑上说明页的卡片改成等宽等高的两列，特邀码卡片单独占一行，边缘对齐不再参差"
  ],
- "date": "2026-12-16",
- "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk"
+ "date": "2026-12-16"
 }
