@@ -7,14 +7,13 @@
 <title>择校雷达 · 中职升学 / 初中升学</title>
 <link rel="canonical" href="https://xinyu828.asia/gdzk/">
 <script>
-  /* 老版本曾部署在站点根目录，这里统一跳到当前版本，避免旧链接打开老页面 */
+  /* 老版本曾部署在站点根目录，这里统一跳到当前版本，并带上时间戳绕开任何缓存 */
   (function () {
-    var q = location.search || '';
     var h = location.hash || '';
-    location.replace('/gdzk/' + q + h);
+    location.replace('/gdzk/?v=' + Date.now() + h);
   })();
 </script>
-<meta http-equiv="refresh" content="0;url=/gdzk/">
+<meta http-equiv="refresh" content="0;url=/gdzk/?v=1">
 <style>
   html,body{height:100%;margin:0}
   body{display:flex;align-items:center;justify-content:center;background:#eef2f8;
@@ -26,7 +25,7 @@
 <body>
   <div class="box">
     <div>正在打开择校雷达…</div>
-    <div>没自动跳转？<a href="/gdzk/">点这里进入</a></div>
+    <div>没自动跳转？<a href="/gdzk/?v=1">点这里进入</a></div>
   </div>
 </body>
 </html>
