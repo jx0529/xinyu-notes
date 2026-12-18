@@ -1228,7 +1228,7 @@ function paidCount(){var n=0;try{n=parseInt(localStorage.getItem("gdzk_paidn")||
 function buyStage(){var n=paidCount(),N=(window.__STAGEN||3);if(PLANMODE==="all")return 1;if(n<=0)return 1;if(n<3)return Math.min(N,2);return Math.min(N,3+Math.floor((n-3)/2))}
 var PLANMODE="stage";
 function plansOfStage(st){if(PLANMODE==="all")return ALLPLANS.slice();return ALLPLANS.filter(function(p){var a=p.stages;if(a&&a.length)return a.indexOf(0)>=0||a.indexOf(Number(st))>=0;return Number(p.stage)===0||Number(p.stage)===st})}
-function planById(id){var r=null;ALLPLANS.forEach(function(p){if(p.id===id)r=p});return r}
+function setPlan(id){id=String(id||"");if(!planById(id))return;BUY.plan=id;try{localStorage.setItem("gdzk_buy_plan",id)}catch(e){}try{openBuy()}catch(e2){try{openBuyRender()}catch(e3){}}}function planById(id){var r=null;ALLPLANS.forEach(function(p){if(p.id===id)r=p});return r}
 function priceStr(v){var n=Number(v)||0;return (Math.abs(n-Math.round(n))<0.001?String(Math.round(n)):n.toFixed(2))}
 function applyServerPlans(list){if(!list||!list.length)return;
   ALLPLANS=list.map(function(x,i){var times=Number(x.times||0),days=Number(x.days||0),amt=Number(x.amount||0);
@@ -1424,7 +1424,7 @@ function invDo(mode,btn){var el=document.getElementById("invIn");var code=(el&&e
     try{render()}catch(e3){}
     try{toastMsg(q?"已排队，等前一张到期自动接上":(on?"已领取并启用":"已存入卡包，未启用"))}catch(e4){}
    }).catch(function(){if(btn){btn.disabled=false;btn.textContent=old}try{toastMsg("网络不通，稍后再试")}catch(e){}})}
-function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.18.71";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
+function inviteTipHTML(){return invCardHTML()}var WEBVER="v2026.12.18.72";var WEBUPD={busy:false,checked:false,done:false,err:"",latest:null};
 function webNotesHTML(l){
   var cl=(l&&l.webNotes)||[];
   if(!cl.length)return"";
