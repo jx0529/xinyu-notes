@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+
+# 允许 AI / 搜索爬虫抓取
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Bytespider
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Baiduspider
+Allow: /
+
+Sitemap: https://xinyu828.asia/sitemap.xml
