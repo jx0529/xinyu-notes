@@ -296,9 +296,10 @@ nav{
   background:rgba(255,255,255,.985);
   border-top:1px solid #edf1f8;padding:6px 0 calc(5px + env(safe-area-inset-bottom))
 }
-nav button{
+nav button,nav a{
   flex:1;border:0;background:none;font:inherit;font-size:10.5px;color:#8d97a9;
-  display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 0
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 0;
+  text-decoration:none;cursor:pointer
 }
 nav button.on{color:var(--pri);font-weight:700}
 nav svg{width:21px;height:21px;display:block}
@@ -898,6 +899,9 @@ header .wrap{position:relative}
   <button data-v="more">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 11v5.5"/><circle cx="12" cy="8.2" r=".9" fill="currentColor" stroke="none"/></svg>
     更多</button>
+  <a href="/ziliao/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h7l5 5V20a.9.9 0 0 1-.9.9H6a.9.9 0 0 1-.9-.9V4.4A.9.9 0 0 1 6 3.5z"/><path d="M13 3.6V9h5"/><path d="M8.6 13h7M8.6 16.6h4.6"/></svg>
+    真题</a>
 </nav>
 
 <button id="chatFab" aria-label="在线客服">
