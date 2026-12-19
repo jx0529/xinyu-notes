@@ -1411,8 +1411,8 @@ function frHTML() {
   h += "<div class=\"note\" style=\"margin-top:10px;font-size:12.5px;line-height:1.75;background:#f7f5ff;border:1px solid #e3dbff;padding:10px 12px;border-radius:12px\">"
     + "邀请链接：<br><b style=\"word-break:break-all\">" + esc(FR.link) + "</b></div>";
   h += "<div style=\"display:flex;gap:8px;margin-top:12px\">"
-    + "<button class=\"licbtn\" data-frcopy=\"1\" style=\"margin-top:0\">复制邀请文案</button>"
-    + "<button class=\"licghost\" data-frcode=\"1\" style=\"margin-top:0;flex:none\">只复制码</button>"
+    + "<button class=\"licbtn\" onclick=\"__FRcopy()\" style=\"margin-top:0\">复制邀请文案</button>"
+    + "<button class=\"licghost\" onclick=\"__FRcopyCode()\" style=\"margin-top:0;flex:none\">只复制码</button>"
     + "</div>";
   h += "<div class=\"note\" style=\"margin-top:12px;font-size:11.5px;line-height:1.7;opacity:.8\">"
     + "· 双方都必须是登录账号；同一个手机号只能领一次邀请奖励。<br>"
@@ -1481,6 +1481,8 @@ function tryClaimInvite() {
     try { localStorage.removeItem(guard) } catch (e) { }
   });
 }
+window.__FRcopy = function(){ try{ copyText(FR.share||frShareText(FR.code)); toastMsg('邀请文案已复制，去班级群粘贴'); }catch(e){} };
+window.__FRcopyCode = function(){ try{ copyText(FR.code); toastMsg('邀请码已复制：'+FR.code); }catch(e){} };
 window.__tryClaimInvite = tryClaimInvite;
 function licActivate(){var el=document.getElementById("licIn");var v=el?el.value:"";if(!v){toastMsg("请先输入授权码");return}var tk="";try{tk=localStorage.getItem("gzw_tk")||localStorage.getItem("gdzk_token")||""}catch(e){}if(!tk||tk==="guest"||tk==="local"){openSheet("<h3>请先登录账号</h3><div class=\"note\" style=\"margin-top:10px;line-height:1.85\">"+"授权按<b>手机号</b>存在云端：登录哪个号，就用这个号名下的卡。<br><br>"+"没登录不能激活，否则一张卡会被别的账号白用。</div>"+"<div class=\"btnline\"><button class=\"pri\" data-gologin=\"1\">去登录</button></div>");return}openSheet("<h3>正在核对</h3><div class=\"note\" style=\"margin-top:10px\">正在确认这张授权码是否属于你的手机号…</div>");apiPost("/api/activate",{deviceId:"web|"+(navigator.userAgent||"").slice(0,50),code:v,from:"web",token:tk},function(d){if(d&&d.ok){try{LIC.activate(v)}catch(e){}render();openSheet("<h3>激活成功</h3><div class=\"note\" style=\"margin-top:10px;line-height:1.8\">"+(d.forever?"永久授权，完整功能已开放。":"有效期至 <b>"+esc(d.exp||"")+" 00:00</b>。")+"<br><br>这张卡已绑定到你的账号，换设备登录同一账号也能直接用。</div>");return}if(d&&d.code==="NEED_LOGIN"){openSheet("<h3>请先登录账号</h3><div class=\"note\" style=\"margin-top:10px\">授权只认登录的手机号，请登录后再激活。</div>"+"<div class=\"btnline\"><button class=\"pri\" data-gologin=\"1\">去登录</button></div>");return}if(d&&d.code==="BOUND_PHONE"){openSheet("<h3>这张卡属于别的手机号</h3><div class=\"note\" style=\"margin-top:10px;line-height:1.85\">"+esc(d&&d.msg||"")+"<br><br>如果是你买的卡、只是换了手机号，用「申请换绑」提交给管理员。</div>");return}try{LIC.clear()}catch(e){}render();openSheet("<h3>激活失败</h3><div class=\"note\" style=\"margin-top:10px\">"+esc(d&&d.msg||"授权码无效")+"</div>")})}function licClear(){openSheet("<h3>清除授权码</h3><div class=\"note\" style=\"margin-top:10px\">清除后完整功能会关闭，确定吗？</div>"+"<div style=\"display:flex;gap:8px;margin-top:14px\">"+"<button class=\"chip\" data-licdo=\"1\" style=\"background:#c0392b;color:#fff;border-color:#c0392b\">确定清除</button>"+"<button class=\"chip ghost\" data-licno=\"1\">再想想</button></div>")}function webEntryHTML(){return"<div class=\"card\"><h2>网页版（不用装 App）</h2><div class=\"note\">"+"手机浏览器打开 <b>xinyu828.asia</b> 就能用，界面和这里一样，数据和 App 同源更新。"+"</div><div class=\"btnline\"><button class=\"pri\" onclick=\"webEntryOpen('https://xinyu828.asia/')\">打开网页版</button></div></div>"}function webEntryOpen(u){try{if(window.Android&&Android.openUrl){Android.openUrl(u);return}}catch(e){}try{window.open(u,"_blank");return}catch(e2){}location.href=u}var DLVER={name:"7.18",code:82,size:402647,at:"2026-12-16"};function dlVerText(){return"当前版本 v"+DLVER.name+(DLVER.size?" · "+Math.round(DLVER.size/1024)+" KB":"")+(DLVER.at?" · 更新于 "+DLVER.at:"")}function fillDlVer(){
   apiJ("/api/apk/ver").then(function(d){
